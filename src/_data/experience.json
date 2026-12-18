@@ -1,18 +1,21 @@
 [
   {
     "co": "Immerse",
-    "role": "Freelance product designer",
+    "role": "Senior product designer",
     "from": "2025",
     "to": "2026",
     "now": false,
     "img": "/assets/images/about/experience/immerse.jpg",
     "k": "#2FB3AE",
-    "long": "Placeholder: a few lines on the product design work you are doing for Immerse.",
+    "long": "Language learning on phones, desktops, VR headsets and AI glasses. I redesigned the product as a mobile and desktop app, reworked the marketing site and drew plenty along the way. It’s also where AI became part of how I work.",
     "tags": [
       "Product design",
-      "UI/UX"
+      "Mobile",
+      "VR and AI glasses",
+      "Web design",
+      "Illustration"
     ],
-    "_todo": "TODO(adam): replace the placeholder What I did copy for Immerse"
+    "_todo": "TODO(adam): confirm what the Immerse contract lets you show"
   },
   {
     "co": "CLT",
@@ -22,12 +25,13 @@
     "now": false,
     "img": "/assets/images/about/experience/clt.jpg",
     "k": "#FD521F",
-    "long": "Placeholder: a few lines on the product design work you did for CLT.",
+    "long": "Classic Learning Test brought me in when there was nothing on the screen yet. I designed their standardized testing experience and their analytics dashboard. Loads of data, made easy to digest.",
     "tags": [
       "Product design",
-      "UI/UX"
+      "UX/UI",
+      "Dashboards"
     ],
-    "_todo": "TODO(adam): replace the placeholder What I did copy for CLT"
+    "_todo": "TODO(adam): confirm what the CLT contract lets you show"
   },
   {
     "co": "Skuid",
@@ -37,7 +41,7 @@
     "now": false,
     "img": "/assets/images/about/experience/skuid.jpg",
     "k": "#CEAC12",
-    "long": "Skuid helps teams build Salesforce apps with less code. I rebuilt their dated demo with a new layout, a fresh color palette and a clear hierarchy, then kept going with social assets, marketing collateral and whatever else they needed.",
+    "long": "Skuid helps teams build Salesforce apps with less code. I rebuilt their dated demo with a new layout, fresh colors and a clear hierarchy. Then I stuck around for social, marketing and whatever else came up.",
     "tags": [
       "Web design",
       "Graphic design",
@@ -46,31 +50,32 @@
   },
   {
     "co": "NativeMade",
-    "role": "Designer",
+    "role": "Founder and designer",
     "from": "2016",
     "to": "",
     "now": true,
     "img": "/assets/images/about/experience/nativemade.webp",
     "k": "#CEAC12",
-    "long": "NativeMade is a billboard for Chattanooga: a piece of the city you get to bring with you. I design the brand, the website and the apparel that people wear and share with the world.",
+    "long": "My own brand, and a billboard for Chattanooga you get to wear. I design the identity, the website and the shirts, and our gear has made it into REI. The client is very easy to reach.",
     "tags": [
       "Branding",
       "Web design",
       "Apparel",
       "Illustration"
-    ]
+    ],
+    "_todo": "TODO(adam): confirm NativeMade gear is, or was, sold at REI"
   },
   {
     "co": "Ultracart",
-    "role": "UI/UX designer",
+    "role": "UX/UI designer",
     "from": "2014",
     "to": "2021",
     "now": false,
     "img": "/assets/images/about/experience/ultracart.jpg",
     "k": "#2FB3AE",
-    "long": "Worked alongside the Ultracart team for years to make their frontend and backend more user focused, and designed their new point of sale app: a simple, item-focused tool that talks straight to Ultracart inventory.",
+    "long": "I spent years with the Ultracart team making both sides of their platform easier to use. I also designed their point of sale app, a simple tool that talks straight to their inventory.",
     "tags": [
-      "UI/UX",
+      "UX/UI",
       "Web design",
       "Point of sale"
     ]
@@ -83,13 +88,14 @@
     "now": false,
     "img": "/assets/images/about/experience/l2d.webp",
     "k": "#FD521F",
-    "long": "Placeholder: a few lines on leading design at L2D, the kinds of projects, teams and clients you worked with.",
+    "long": "My first design job, and I stayed nine years. I oversaw projects from first idea to final result: university websites, VR experiences and interactive exhibits. Clients included the FBI, Google, Microsoft and The North Face.",
     "tags": [
-      "Branding",
+      "Art direction",
       "Web design",
-      "Art direction"
+      "VR",
+      "Interactive exhibits"
     ],
-    "_todo": "TODO(adam): replace the placeholder What I did copy for L2D"
+    "_todo": "TODO(adam): confirm L2D was your first design job, and that the FBI, Google, Microsoft and The North Face can be named"
   },
   {
     "co": "Baby Adam",

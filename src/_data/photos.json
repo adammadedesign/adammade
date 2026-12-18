@@ -18,7 +18,7 @@
     "alt": "A dog in a swimming pool",
     "cap": "The studio dog",
     "pos": "object-position: 50% 30%",
-    "_todo": "TODO(adam): confirm photo caption"
+    "_todo": "TODO(adam): if this is Bear, change the caption to \"Bear, studio dog\""
   },
   {
     "src": "/assets/images/about/photos/kayaking.jpg",
