@@ -170,6 +170,9 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .site-logo{perspective:600px}
 .logo-flip{position:relative;display:block;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
 .logo-flip>.logo-glass,.logo-flip>.logo-badge{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.logo-badge{position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%) rotateX(180deg)}
+.logo-badge{position:absolute;left:50%;top:50%;height:30px;aspect-ratio:311/103;background:var(--off-white);-webkit-mask:url(../images/brand/am-badge-light.svg) center/contain no-repeat;mask:url(../images/brand/am-badge-light.svg) center/contain no-repeat;transform:translate(-50%,-50%) rotateX(180deg)}
+/* Over light backgrounds the logo and badge turn dark (header.js sets .on-light) */
+.logo-glass,.logo-badge{transition:background-color .3s ease}
+.site-logo.on-light .logo-glass,.site-logo.on-light .logo-badge{background:#02161E}
 .site-logo:hover .logo-flip,.site-logo:focus-visible .logo-flip{transform:rotateX(180deg)}
 @media (prefers-reduced-motion:reduce){.site-logo:hover .logo-flip,.site-logo:focus-visible .logo-flip{transform:none}}

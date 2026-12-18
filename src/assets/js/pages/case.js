@@ -2,6 +2,7 @@
 // sticky image stack, dark ground past the hero, and the pull into the next case study.
 import { pointer, onFrame, reduce, bezier } from '../core.js';
 import '../cursor.js';
+import '../header.js';
 import { swiping } from '../transition.js';
 import { initReveal } from '../reveal.js';
 
