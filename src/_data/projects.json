@@ -1051,19 +1051,6 @@
               }
             }
           ]
-        },
-        {
-          "label": "Alt Route Meals",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/alt-route-meals/quotation-mark-tan-1.svg",
-                "alt": "Alt Route Meals: project image 9",
-                "altTodo": true
-              }
-            }
-          ]
         }
       ],
       "quote": {
