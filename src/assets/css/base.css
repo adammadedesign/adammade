@@ -62,8 +62,8 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @media (prefers-reduced-motion:reduce){[data-reveal] .w{opacity:1;transform:none;transition:none}}
 .hi{position:relative;overflow:hidden}
 .hi .hi-chev{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .2s ease}
-.hi-wave{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;line-height:1;transform:translateY(110%);opacity:0;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .2s ease}
-.hi-wave>img{display:block;width:21px;height:21px;transform-origin:62% 88%}
+.hi-wave{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;line-height:1;transform:translateY(110%);opacity:0;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .2s ease}
+.hi-wave>img{display:block;width:17px;height:17px;transform-origin:62% 88%}
 .btn:hover .hi .hi-chev{transform:translateX(140%);opacity:0}
 .btn:hover .hi-wave{transform:none;opacity:1}
 .btn:hover .hi-wave>img{animation:hiwave 1.6s ease-in-out .2s infinite}
@@ -132,18 +132,17 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .cta-r{left:74%;top:7.125%;width:26%}
 @media (max-width:860px){.cta-art{opacity:.3}}
 /* ---------- Inline styles from the prototypes, moved into classes ---------- */
-.site-head{position:sticky;top:0;z-index:900;height:104px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-head{position:sticky;top:0;z-index:900;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .site-logo{display:flex}
-.site-logo img{height:24px;width:auto}
-.hb{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;font-size:14px;font-weight:500;color:var(--off-white)}
-.hb .hi{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
-.hb--lg{display:inline-flex;gap:14px;padding:6px 24px 6px 6px;font-size:15px}
-.hb--lg .hi{width:48px;height:48px}
+.site-logo img{height:18px;width:auto}
+.hb{display:flex;align-items:center;gap:12px;padding:4px 16px 4px 4px;border-radius:999px;font-size:14px;font-weight:500;color:var(--off-white)}
+.hb .hi{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.hb--lg{display:inline-flex}
 .site-foot{margin-top:112px}
-.pill-btn{display:inline-flex;align-items:center;gap:14px;padding:6px 24px 6px 6px;border-radius:999px;color:var(--off-white);font-size:15px;font-weight:500}
-.pill-btn>.pb-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
-.pill-btn.more{padding-right:26px}
-.pill-btn.more>.pb-ic{width:48px;height:48px;background:var(--teal)}
+.pill-btn{display:inline-flex;align-items:center;gap:12px;padding:4px 16px 4px 4px;border-radius:999px;color:var(--off-white);font-size:14px;font-weight:500}
+.pill-btn>.pb-ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.pill-btn.more{padding-right:16px}
+.pill-btn.more>.pb-ic{background:var(--teal)}
 :focus-visible{outline:3px solid var(--off-white);outline-offset:3px}
 /* footer on phones (same on every page) */
 @media (max-width:600px){
@@ -156,6 +155,14 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .fsoc{padding:0 12px}
 }
 /* Header backdrop: fades in once the sticky header is pinned and the page has scrolled */
-.site-head::before{content:"";position:absolute;top:0;bottom:-28px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(to bottom,var(--hdr-bg,var(--bg)) 0,var(--hdr-bg,var(--bg)) 68%,transparent);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:-1}
+.site-head::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:color-mix(in srgb,var(--hdr-bg,var(--bg)) 70%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:-1}
 .site-head.stuck::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.site-head::before{transition:none}}
+/* Page swipe between pages (transition.js): one bar in the project's colour */
+.swipe{position:fixed;inset:0;z-index:5000;pointer-events:none;overflow:hidden}
+.swipe i{position:absolute;inset:0;transform:translateY(100%);background:var(--swipe-c,var(--bg));will-change:transform}
+.swipe-cover .swipe{pointer-events:auto}
+.swipe-cover .swipe i{transform:none;transition:transform .56s cubic-bezier(.77,0,.18,1)}
+.swipe-in .swipe i{transform:none;transition:none}
+.swipe-in.swipe-out .swipe i{transform:translateY(-100%);transition:transform .56s cubic-bezier(.77,0,.18,1)}
+@media (prefers-reduced-motion:reduce){.swipe{display:none}}

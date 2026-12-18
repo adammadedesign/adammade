@@ -28,7 +28,7 @@ js: work
 <section class="wg" aria-label="Projects">
 {%- for p in projects %}
 {%- set sp = spans[loop.index0] or [4, 480] %}
-<a class="wg-card{% if sp[0] >= 12 %} big{% elif sp[0] <= 3 %} small{% endif %}" href="{{ p.url | url }}" data-cursor="view" data-cat="{{ p.cat | join(' ') }}" style="--k: {{ p.k }}; --span: {{ sp[0] }}; --h: {{ sp[1] }}px" aria-label="{{ p.name }}, {{ p.year }}">
+<a class="wg-card{% if sp[0] >= 12 %} big{% elif sp[0] <= 3 %} small{% endif %}" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" data-cat="{{ p.cat | join(' ') }}" style="--k: {{ p.k }}; --span: {{ sp[0] }}; --h: {{ sp[1] }}px" aria-label="{{ p.name }}, {{ p.year }}">
 <div class="wg-tilt">
 <div class="wg-meta">
 <div class="wg-pills">{% for g in p.tags %}<span class="wg-pill">{{ g }}</span>{% endfor %}</div>
