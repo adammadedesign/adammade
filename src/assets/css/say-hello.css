@@ -394,3 +394,16 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .tf-fallback a{color:var(--off-white);text-decoration:underline}
 @media (max-width:600px){.tf-embed,.tf-live,.tf-live>*,.tf-live .tf-v1-widget,.tf-live iframe{min-height:520px}}
 .faq-list[hidden]{display:none}
+/* Experience dates and the "Meet the maker" eyebrow as pills, matching the site's tag pills */
+.tl-dates,.sh-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;border-radius:999px;font-size:11px;line-height:1;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:rgba(253,249,231,.14);color:var(--off-white)}
+.tl-now{gap:5px}
+.tl-now i{width:6px;height:6px;margin-top:-2px}
+.tl-vp.still .tl-card.act .tl-front .tl-dates,.tl-back .tl-dates{background:rgba(2,22,30,.12);color:var(--bg)}
+.sh-eyebrow::before{display:none}
+/* Section titles rise in with the same springy word-up as the homepage hero */
+.rise-h[data-reveal] .w{opacity:0;transform:translateY(100%);transition:none}
+.rise-h[data-reveal].in .w{animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){.rise-h[data-reveal] .w{opacity:1;transform:none;animation:none}}
+/* Photo caption: same pill as the dates and tags, on a blurred glass fill so it reads over any photo */
+.sh-pic-tag{gap:0;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:rgba(2,22,30,.32);color:var(--off-white);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.sh-pic-tag::before{display:none}
