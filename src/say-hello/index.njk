@@ -30,7 +30,7 @@ js: say-hello
 </div>
 </div>
 {#- TODO(adam): set the step colors in the Typeform theme (#03252A, #043D3C, #0B6664, then #FD521F on the thank-you screen) so they match the design. -#}
-<div class="tf tf-embed" id="form" aria-label="Your project form">
+<div class="tf tf-embed" id="form" aria-label="Your project form" data-cursor-hide>
 <div class="tf-live" data-tf-live="{{ site.typeformId }}" data-tf-iframe-props="title=Your project form"></div>
 <noscript><p class="tf-fallback"><a href="https://form.typeform.com/to/{{ site.typeformId }}">Open the project form</a></p></noscript>
 </div>

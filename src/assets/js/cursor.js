@@ -21,7 +21,21 @@ export const cursor = {
 if (el && finePointer) {
   document.documentElement.classList.add('cursor-on');
   document.body.classList.add('cursor-on');
-  addEventListener('mousemove', () => { if (el.hasAttribute('data-hidden')) { cx = pointer.tx; cy = pointer.ty; el.removeAttribute('data-hidden'); } }, { passive: true });
+  // Near an embed (the Typeform) the custom cursor hides and the normal one shows.
+  // An iframe sends no mouse moves to the page, so the switch happens in a band
+  // around it, before the pointer crosses in, instead of leaving the cursor stuck at the edge.
+  const zones = [...document.querySelectorAll('[data-cursor-hide]')];
+  const near = (x, y) => zones.some((z) => { const r = z.getBoundingClientRect(); return x > r.left - 40 && x < r.right + 40 && y > r.top - 40 && y < r.bottom + 40; });
+  let native = false;
+  const check = () => {
+    if (!pointer.pm) return;
+    const n = zones.length > 0 && near(pointer.tx, pointer.ty);
+    if (n !== native) { native = n; document.documentElement.classList.toggle('cursor-native', n); }
+    if (n) { el.setAttribute('data-hidden', 'true'); return; }
+    if (el.hasAttribute('data-hidden')) { cx = pointer.tx; cy = pointer.ty; el.removeAttribute('data-hidden'); }
+  };
+  addEventListener('mousemove', check, { passive: true });
+  if (zones.length) addEventListener('scroll', check, { passive: true });
   document.addEventListener('mouseleave', () => el.setAttribute('data-hidden', 'true'));
   document.addEventListener('mouseover', (e) => {
     if (lock) return;
