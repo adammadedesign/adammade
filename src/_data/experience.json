@@ -10,7 +10,7 @@
     "long": "Placeholder: a few lines on the product design work you are doing for Immerse.",
     "tags": [
       "Product design",
-      "UX/UI"
+      "UI/UX"
     ],
     "_todo": "TODO(adam): replace the placeholder What I did copy for Immerse"
   },
@@ -25,7 +25,7 @@
     "long": "Placeholder: a few lines on the product design work you did for CLT.",
     "tags": [
       "Product design",
-      "UX/UI"
+      "UI/UX"
     ],
     "_todo": "TODO(adam): replace the placeholder What I did copy for CLT"
   },
@@ -36,8 +36,8 @@
     "to": "2024",
     "now": false,
     "img": "/assets/images/about/experience/skuid.jpg",
-    "k": "#B3AB88",
-    "long": "Skuid helps teams build Salesforce apps with less code. I rebuilt their dated demo with a new layout, a fresh colour palette and a clear hierarchy, then kept going with social assets, marketing collateral and whatever else they needed.",
+    "k": "#CEAC12",
+    "long": "Skuid helps teams build Salesforce apps with less code. I rebuilt their dated demo with a new layout, a fresh color palette and a clear hierarchy, then kept going with social assets, marketing collateral and whatever else they needed.",
     "tags": [
       "Web design",
       "Graphic design",
@@ -62,7 +62,7 @@
   },
   {
     "co": "Ultracart",
-    "role": "UX/UI designer",
+    "role": "UI/UX designer",
     "from": "2014",
     "to": "2021",
     "now": false,
@@ -70,7 +70,7 @@
     "k": "#2FB3AE",
     "long": "Worked alongside the Ultracart team for years to make their frontend and backend more user focused, and designed their new point of sale app: a simple, item-focused tool that talks straight to Ultracart inventory.",
     "tags": [
-      "UX/UI",
+      "UI/UX",
       "Web design",
       "Point of sale"
     ]

@@ -72,6 +72,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
   eleventyConfig.addFilter("pillBg", (ink) => (ink === "#02161E" ? "rgba(255,255,255,.24)" : "rgba(253,249,231,.14)"));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+  eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

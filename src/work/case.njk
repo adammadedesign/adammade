@@ -9,14 +9,14 @@ pagination:
 permalink: "{{ p.url }}"
 eleventyComputed:
   title: "{{ p.name }} · adammade"
-  description: "{{ p.line }}"
+  description: "{{ p.line | safe }}"
 ---
 {%- set c = p.case -%}
 {%- set dark = (p.ink == '#02161E') -%}
 {%- set nx = projects | find('slug', p.next) -%}
 {%- set nxDark = (nx.ink == '#02161E') -%}
 {%- set colIdx = (p.featured - 1) if p.featured else -1 -%}
-<div class="cs-root" id="top" data-col="{{ colIdx }}" style="background: {{ p.bg }}; color: {{ p.ink }}; --cbg: {{ p.bg }}; --ink: {{ p.ink }}; --accent: {{ p.accent }}; --pill: {{ 'rgba(255,255,255,.24)' if dark else 'rgba(253,249,231,.14)' }}; --pill2: {{ 'rgba(255,255,255,.4)' if dark else 'rgba(253,249,231,.24)' }}; --line: {{ 'rgba(2,22,30,.2)' if dark else 'rgba(253,249,231,.2)' }}; --logoF: {{ 'brightness(0) opacity(.86)' if dark else 'none' }}">
+<div class="cs-root" id="top" data-col="{{ colIdx }}" style="background: {{ p.bg }}; color: {{ p.ink }}; --cbg: {{ p.bg }}; --hdr-bg: {{ p.bg }}; --ink: {{ p.ink }}; --accent: {{ p.accent }}; --pill: {{ 'rgba(255,255,255,.24)' if dark else 'rgba(253,249,231,.14)' }}; --pill2: {{ 'rgba(255,255,255,.4)' if dark else 'rgba(253,249,231,.24)' }}; --line: {{ 'rgba(2,22,30,.2)' if dark else 'rgba(253,249,231,.2)' }}; --logoF: {{ 'brightness(0) opacity(.86)' if dark else 'none' }}">
 <div class="cs-wrap">
 {%- set hdr = { id: 'work-start', cls: 'intro-head', project: p } %}
 {% include "partials/header.njk" %}
