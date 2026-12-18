@@ -725,19 +725,6 @@
           "label": "Copper Caverns",
           "items": [
             {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/copper-caverns/copper-caverns-wall.jpeg",
-                "alt": "Copper Caverns: project image 2",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Copper Caverns",
-          "items": [
-            {
               "type": "pair",
               "images": [
                 {
@@ -1110,19 +1097,6 @@
           "label": "Skuid",
           "items": [
             {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/skuid/skuid-double.jpeg",
-                "alt": "Skuid: project image 2",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Skuid",
-          "items": [
-            {
               "type": "pair",
               "images": [
                 {
@@ -1233,19 +1207,6 @@
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/intended-link/intended-link-banner.jpg",
-                "alt": "Intended Link: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Intended Link",
-          "items": [
-            {
-              "type": "full",
-              "image": {
                 "src": "/assets/images/work/intended-link/intended-link.jpg",
                 "alt": "Intended Link: project image 2",
                 "altTodo": true
@@ -1336,19 +1297,6 @@
               "image": {
                 "src": "/assets/images/work/brown-academy/brown-test.jpg",
                 "alt": "Brown Academy: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Brown Academy",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/brown-academy/brown-image-1.jpeg",
-                "alt": "Brown Academy: project image 2",
                 "altTodo": true
               }
             }
@@ -1453,19 +1401,6 @@
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/ultracart/ultracart-project-banner.jpg",
-                "alt": "Ultracart: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Ultracart",
-          "items": [
-            {
-              "type": "full",
-              "image": {
                 "src": "/assets/images/work/ultracart/ultracart-1.jpg",
                 "alt": "Ultracart: project image 2",
                 "altTodo": true
@@ -1557,19 +1492,6 @@
       "statement": "Listerhill Credit Union needed a website that complemented their brand and more effectively communicated their values.",
       "live": "https://listerhill.com/",
       "gallery": [
-        {
-          "label": "Listerhill Credit Union",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/listerhill-credit-union/listerhill-banner.jpg",
-                "alt": "Listerhill Credit Union: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
         {
           "label": "Listerhill Credit Union",
           "items": [
