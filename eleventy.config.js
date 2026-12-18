@@ -29,6 +29,7 @@ export default function (eleventyConfig) {
   }
   // Non-raster images are served as they are.
   eleventyConfig.addPassthroughCopy("src/assets/images/**/*.{gif,svg,webp}");
+  eleventyConfig.addPassthroughCopy("src/assets/images/3d/wave.png");
   eleventyConfig.addWatchTarget("src/assets/");
 
   // {% img "/assets/images/x.jpg", "Alt text", { cls: "par", sizes: "100vw", eager: true, attrs: 'style="…"' } %}
