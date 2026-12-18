@@ -134,7 +134,9 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 /* ---------- Inline styles from the prototypes, moved into classes ---------- */
 .site-head{position:sticky;top:0;z-index:900;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .site-logo{display:flex}
-.site-logo img{height:18px;width:auto}
+.site-logo{color:var(--off-white);transition:color .3s ease}
+.site-logo.on-light{color:var(--bg)}
+.site-logo svg{display:block;height:18px;width:auto}
 .hb{display:flex;align-items:center;gap:12px;padding:4px 16px 4px 4px;border-radius:999px;font-size:14px;font-weight:500;color:var(--off-white)}
 .hb .hi{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
 .hb--lg{display:inline-flex}
@@ -154,10 +156,6 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .foot-bottom{padding:16px 20px 0}
 .fsoc{padding:0 12px}
 }
-/* Header backdrop: fades in once the sticky header is pinned and the page has scrolled */
-.site-head::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:color-mix(in srgb,var(--hdr-bg,var(--bg)) 70%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:-1}
-.site-head.stuck::before{opacity:1}
-@media (prefers-reduced-motion:reduce){.site-head::before{transition:none}}
 /* Page swipe between pages (transition.js): one bar in the project's colour */
 .swipe{position:fixed;inset:0;z-index:5000;pointer-events:none;overflow:hidden}
 .swipe i{position:absolute;inset:0;transform:translateY(100%);background:var(--swipe-c,var(--bg));will-change:transform}
