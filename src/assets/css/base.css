@@ -134,10 +134,11 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 /* ---------- Inline styles from the prototypes, moved into classes ---------- */
 .site-head{position:sticky;top:0;z-index:900;height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .site-logo{display:flex}
-.site-logo{color:var(--off-white);transition:color .3s ease;align-items:center;height:40px;box-sizing:border-box;padding:0 14px;margin-left:-14px;border-radius:999px;background:rgba(253,249,231,.08);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)}
-.site-logo.on-light{background:rgba(2,22,30,.08)}
-.site-logo.on-light{color:var(--bg)}
-.site-logo svg{display:block;height:22px;width:auto}
+/* Logo as frosted glass: the logo shape blurs whatever is behind it, lightly tinted
+   light over dark backgrounds and dark over light ones (header.js sets .on-light) */
+.site-logo{align-items:center}
+.logo-glass{display:block;height:22px;aspect-ratio:233/49;background:rgba(253,249,231,.6);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);-webkit-mask:url(../images/brand/am-logo-gold.svg) center/contain no-repeat;mask:url(../images/brand/am-logo-gold.svg) center/contain no-repeat;transition:background-color .3s ease}
+.site-logo.on-light .logo-glass{background:rgba(2,22,30,.6)}
 .hb{display:flex;align-items:center;gap:12px;padding:4px 16px 4px 4px;border-radius:999px;font-size:14px;font-weight:500;color:var(--off-white)}
 .hb .hi{width:32px;height:32px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
 .hb--lg{display:inline-flex}
