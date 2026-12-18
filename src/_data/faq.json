@@ -3,47 +3,36 @@
     "name": "Business",
     "items": [
       {
-        "q": "What is your typical design process?",
-        "a": "We start with a conversation about you, your goals and what’s not working. I look into your industry and competitors, then show you ideas. We refine the best one, and I build it, launch it or package it up, depending on the project."
+        "q": "What is your design process?",
+        "a": "It starts with a conversation about you, your goals and what’s not working. Then I do my homework on your industry and competitors. What you see first depends on the project: a brand might start with a few concepts, an app with a prototype you can click. We refine it together, then I finish it and launch it or hand it over."
       },
       {
-        "q": "What services do you offer?",
-        "a": "Websites, apps and products, brand identity, design audits, and creative solutions for things that don’t fit a category. If you’re not sure which one you need, just describe the problem.",
-        "_todo": "TODO(adam): say whether you still offer Webflow and Shopify; this answer leaves them out"
-      },
-      {
-        "q": "Do you offer web development?",
-        "a": "Yes. I design and build websites and apps, and I can take them all the way to launch. If you have your own developers, I can hand over coded designs instead. For bigger builds I may bring in a developer I trust, and I’ll tell you up front.",
-        "_todo": "TODO(adam): say whether you still offer Webflow and Shopify"
+        "q": "Do you build what you design?",
+        "a": "Yes. Marketing sites, online stores, web apps, internal tools and mobile apps. If it lives online and people need to get to it, I can usually design it, build it and launch it. If it has to plug into a complicated existing system, I’ll tell you early if that part needs a specialist."
       },
       {
         "q": "Do you use AI?",
-        "a": "Yes, as a tool. The ideas are mine, and so are the years of designing from scratch behind them. AI helps me build those ideas faster and dream a little bigger."
+        "a": "Yes, to deepen the work, not cheapen it. The ideas are mine, and so are the years of designing from scratch. AI helps me explore ideas faster and take on more technical builds. One firm rule: I never use it to create a logo."
       },
       {
-        "q": "Do you offer 3D / animation design?",
-        "a": "Not personally, but I know people who are great at it. If your project needs 3D or animation, I’ll include their work in the proposal."
-      },
-      {
-        "q": "What tools do you use?",
-        "a": "Figma, Illustrator and Photoshop for design. Code, GitHub and Claude for building. A notebook for the first bad ideas."
+        "q": "Do you offer 3D or animation?",
+        "a": "Yes. I can create 3D graphics for plenty of projects myself. When something needs a more hands-on touch, I bring in friends who do it for a living and include them in your proposal."
       },
       {
         "q": "How long will my project take?",
-        "a": "Most branding projects take 1 to 2 months from the day we start. Websites and apps vary a lot with size, so you’ll get a timeline with your proposal."
-      },
-      {
-        "q": "Do you take rush jobs?",
-        "a": "Sometimes, if my schedule allows. Rush jobs carry a rush fee. I guarantee a finished result, as long as feedback and communication are timely."
+        "a": "Once we start, most brands and websites take 2 to 3 weeks. That depends on my workload and how quickly you get back to me with feedback. Apps vary more, so you’ll get a timeline with your proposal. Need it in a week? I can do that. It’s just gonna cost ya."
       },
       {
         "q": "What do you need from me to get started?",
-        "a": "A signed contract and a 50% deposit, unless we’ve agreed to split the project into phases. Then the business stuff is done and we get to the fun stuff."
+        "a": "Four things: a signed contract, a 50% deposit, your content, logins and brand files, and one main person to talk to. Then the business stuff is done and we get to the fun stuff."
       },
       {
-        "q": "How do you send final files?",
-        "a": "Design projects come as a Figma file and an organized Dropbox folder (JPG, PNG, SVG, AI, PDF). Brands also get a PDF on how to use everything. For websites and apps, you get the live thing and the code.",
-        "_todo": "TODO(adam): confirm that website and app clients receive the code"
+        "q": "What do I get at the end?",
+        "a": "It depends on the project. For a brand, you get an organized folder with all your files and a guide to using them. For a website or app, you get the live thing, the code and the design files behind it."
+      },
+      {
+        "q": "How long have you been designing?",
+        "a": "Professionally since 2012. Before that, a BFA in Graphic Design from the University of Tennessee at Chattanooga. Before that, crayons."
       }
     ]
   },
@@ -51,50 +40,18 @@
     "name": "Pricing",
     "items": [
       {
-        "q": "How much do your services cost?",
-        "a": "It depends on the size of the job. A 3-page site costs less than a 50-page one, and one logo costs less than twelve. Say hello, tell me about the project, and I’ll give you a real number."
+        "q": "How much does a project cost?",
+        "a": "Projects start at $5,000. From there, it depends on the size and complexity of the job. Tell me about yours and I’ll give you a real number."
       },
       {
         "q": "How do you charge?",
-        "a": "Most projects are a fixed price, so I know what I’m delivering and you know what you’re spending. For ongoing work, I offer a monthly retainer.",
-        "_todo": "TODO(adam): confirm what a month of retainer includes, and whether hourly is gone for good"
+        "a": "Most projects are a fixed price, with 50% up front, so we both know what we’re getting into. For ongoing work, I offer a monthly retainer with a set number of hours.",
+        "_todo": "TODO(adam): decide the retainer's monthly hours and price"
       },
       {
-        "q": "Do you require a deposit?",
-        "a": "Yes, 50% of the project total up front, unless we’ve split the project into larger phases. In special cases I can set up a custom payment plan."
-      }
-    ]
-  },
-  {
-    "name": "General",
-    "items": [
-      {
-        "q": "What is your favorite part of your job?",
-        "a": "Meeting new people and bringing their ideas to life. The process stays about the same. The outcome never does."
-      },
-      {
-        "q": "Why adammade?",
-        "a": "Sometimes we overthink things. My name is Adam and I make stuff. It just made sense."
-      },
-      {
-        "q": "How long have you been designing?",
-        "a": "Professionally since 2012. Unprofessionally since crayons."
-      },
-      {
-        "q": "What is your educational background?",
-        "a": "I have a BFA in Graphic Design from the University of Tennessee at Chattanooga. Since then I’ve worked on rebrands, university websites, virtual reality experiences and interactive exhibits."
-      },
-      {
-        "q": "What are some of your hobbies?",
-        "a": "Hiking with my dog Bear, kayaking, biking around town and snowboarding when I get the chance. I used to play soccer and rugby. Now I play Rocket League, which is easier on the knees. I also run NativeMade, a small apparel company."
-      },
-      {
-        "q": "What is your favorite TV show?",
-        "a": "When it was still on Netflix you could find my wife and I watching The Office on repeat. I think one of my favorite quotes is, “I'm not superstitious, but I am a little stitious.” - Michael Scott"
-      },
-      {
-        "q": "How do you take your coffee?",
-        "a": "Cold morning: hot and black. Nice weather: vanilla iced latte with oat milk."
+        "q": "Can you host and look after my site?",
+        "a": "Yes. For a monthly fee, I’ll handle the hosting and domain setup, keep an eye on things, fix what breaks, run security and software updates, and make small content changes. You get to never think about it.",
+        "_todo": "TODO(adam): decide the care plan's monthly price"
       }
     ]
   }
