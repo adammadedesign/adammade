@@ -15,6 +15,8 @@ export function initArc() {
   // Shortest signed distance around the ring, in (-n/2, n/2], and the card index for a position.
   const wrap = (d) => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
   const idx = (t) => ((Math.round(t) % n) + n) % n;
+  const dots = [...arc.querySelectorAll('.arc-dot')];
+  let dotOn = -1;
   const goTo = (i) => { T = Math.round(T) + wrap(i - Math.round(T)); };
 
   const tilt = (e) => {
@@ -29,7 +31,8 @@ export function initArc() {
   // The cards only move by dragging (or keys and clicks); hovering just tilts the card.
   arc.addEventListener('mousemove', (e) => { tilt(e); });
   arc.addEventListener('mouseleave', () => { zone = null; wait = false; tilt({ target: arc }); });
-  arc.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x0: e.clientX, t0: T, lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId }; });
+  dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); flipIdx = -1; }));
+  arc.addEventListener('pointerdown', (e) => { if (e.button !== 0 || e.target.closest('.arc-dot')) return; drag = { x0: e.clientX, t0: T, lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId }; });
   arc.addEventListener('pointermove', (e) => {
     const d = drag; if (!d) return; const dx = e.clientX - d.x0;
     if (!d.moved && Math.abs(dx) > 6) { d.moved = true; cursor.lock('drag'); arc.classList.add('dragging'); try { arc.setPointerCapture(d.id); } catch (err) {} }
@@ -74,6 +77,9 @@ export function initArc() {
         el.style.pointerEvents = Math.abs(d) > n / 2 - 0.3 ? 'none' : '';
       });
     }
+    // The line under the front card fills with that card's colour.
+    const front = idx(A);
+    if (front !== dotOn) { dotOn = front; dots.forEach((d, i) => { d.classList.toggle('on', i === front); d.setAttribute('aria-current', i === front ? 'true' : 'false'); }); }
     if (flipIdx >= 0 && (idx(T) !== flipIdx || (drag && drag.moved))) flipIdx = -1;
     if (flipIdx !== flipShown) {
       flipShown = flipIdx;
