@@ -109,7 +109,6 @@
 .foot-big.in{transform:none;opacity:1}
 .foot-big>span{display:inline-block}
 @media (prefers-reduced-motion:reduce){.foot-big{transform:none;opacity:1;transition:none}}
-.foot-bottom .foot-logo img{width:96px}
 @media (max-width:860px){.foot-bottom{grid-template-columns:1fr !important;justify-items:center;row-gap:20px}.foot-bottom .foot-logo{order:-1}.foot-bottom .foot-soc{justify-self:center}}
 .foot-shop{max-width:1284px;margin:0 auto 64px;padding:0 32px;box-sizing:border-box}
 .foot-shop .sec-h{font-size:96px}
