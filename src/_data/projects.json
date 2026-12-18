@@ -863,7 +863,7 @@
       "brand"
     ],
     "k": "#B3AB88",
-    "cover": "/assets/images/work/covers/hsd.jpg",
+    "cover": "/assets/images/work/homeless-services-division/billboard.jpeg",
     "line": "A mark for the City of Chattanooga that shows people, housing and outreach.",
     "url": "/work/homeless-services-division/",
     "bg": "#B3AB88",
@@ -876,24 +876,11 @@
         "Branding"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/hsd.jpg",
-        "alt": "Homeless Services Division project cover"
+        "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
+        "alt": "Homeless Services Division billboard on a brick wall"
       },
       "statement": "The City of Chattanooga needed help creating a logo for the Homeless Services Division. They needed a mark that clearly communicated what services they provided. I worked alongside their team to build a logo that represented their three main types of outreach: serving people, providing housing, and community outreach.",
       "gallery": [
-        {
-          "label": "Homeless Services Division",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
-                "alt": "Homeless Services Division: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
         {
           "label": "Homeless Services Division",
           "items": [
