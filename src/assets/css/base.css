@@ -137,13 +137,12 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .site-logo img{height:24px;width:auto}
 .hb{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;font-size:14px;font-weight:500;color:var(--off-white)}
 .hb .hi{width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
-.hb--lg{display:inline-flex;gap:14px;padding:6px 24px 6px 6px;font-size:15px}
-.hb--lg .hi{width:48px;height:48px}
+.hb--lg{display:inline-flex}
 .site-foot{margin-top:112px}
-.pill-btn{display:inline-flex;align-items:center;gap:14px;padding:6px 24px 6px 6px;border-radius:999px;color:var(--off-white);font-size:15px;font-weight:500}
-.pill-btn>.pb-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
-.pill-btn.more{padding-right:26px}
-.pill-btn.more>.pb-ic{width:48px;height:48px;background:var(--teal)}
+.pill-btn{display:inline-flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;color:var(--off-white);font-size:14px;font-weight:500}
+.pill-btn>.pb-ic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.pill-btn.more{padding-right:20px}
+.pill-btn.more>.pb-ic{background:var(--teal)}
 :focus-visible{outline:3px solid var(--off-white);outline-offset:3px}
 /* footer on phones (same on every page) */
 @media (max-width:600px){
