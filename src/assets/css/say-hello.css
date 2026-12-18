@@ -404,3 +404,6 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .rise-h[data-reveal] .w{opacity:0;transform:translateY(100%);transition:none}
 .rise-h[data-reveal].in .w{animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.1s}
 @media (prefers-reduced-motion:reduce){.rise-h[data-reveal] .w{opacity:1;transform:none;animation:none}}
+/* Photo caption: same pill as the dates and tags, on a blurred glass fill so it reads over any photo */
+.sh-pic-tag{gap:0;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;font-size:11px;line-height:1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:rgba(2,22,30,.32);color:var(--off-white);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.sh-pic-tag::before{display:none}
