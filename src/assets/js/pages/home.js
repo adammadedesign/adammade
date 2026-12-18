@@ -1,5 +1,6 @@
 import '../cursor.js';
 import '../header.js';
+import '../transition.js';
 import { initReveal } from '../reveal.js';
 import { initFooter } from '../footer.js';
 import { initHero } from '../home-hero.js';

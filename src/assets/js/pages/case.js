@@ -3,6 +3,7 @@
 import { pointer, onFrame, reduce, bezier } from '../core.js';
 import '../cursor.js';
 import '../header.js';
+import { swiping } from '../transition.js';
 import { initReveal } from '../reveal.js';
 
 const root = document.querySelector('.cs-root');
@@ -31,6 +32,8 @@ try {
   if (t && Date.now() - t < 4000) arrive = true;
   sessionStorage.removeItem('am-cs-arrive');
 } catch (err) { /* ignore */ }
+// Arrived behind the colour-bar swipe: no column grow, the hero reveals as the bars leave.
+if (swiping) from = null;
 
 const eGrow = bezier(0.77, 0, 0.18, 1), eOut = bezier(0.19, 1, 0.22, 1);
 const lin = (e0, e1, x) => Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
@@ -69,8 +72,8 @@ function start() {
   setVars(0, 0, 0);
   runOpen(t0);
 }
-if ('scrollRestoration' in history && (from || arrive)) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
-start();
+if ('scrollRestoration' in history && (from || arrive || swiping)) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
+if (swiping && !reduce) { setVars(0, 0, 0); setTimeout(start, 380); } else start();
 
 // Cover: pointer parallax like the homepage column cover.
 let ptx = 0, pty = 0, pxv = 0, pyv = 0;
