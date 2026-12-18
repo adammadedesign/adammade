@@ -1,0 +1,1910 @@
+[
+  {
+    "slug": "studioscopic",
+    "name": "StudioScopic",
+    "year": "2023",
+    "tags": [
+      "Branding"
+    ],
+    "cat": [
+      "brand"
+    ],
+    "k": "#2FB3AE",
+    "cover": "/assets/images/work/covers/studioscopic.jpg",
+    "line": "A sleek, modern rebrand for a 3D, animation and visual production studio.",
+    "url": "/work/studioscopic/",
+    "featured": 4,
+    "num": "04",
+    "colTags": [
+      "Branding"
+    ],
+    "bg": "#043D3C",
+    "ink": "#FDF9E7",
+    "cta": "View case study",
+    "accent": "#2FB3AE",
+    "case": {
+      "kicker": "Case study 04 · 2023",
+      "tags": [
+        "Branding"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/studioscopic.jpg",
+        "alt": "StudioScopic logo and wordmark on a purple gradient"
+      },
+      "statement": "We revamped StudioScopic's brand with a sleek, modern style to better communicate their 3D, animation, and visual production services.",
+      "live": "https://www.studioscopicimagery.com/",
+      "gallery": [
+        {
+          "label": "Merch and mark",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/studioscopic/ss-2.jpg",
+                  "alt": "Dark tee with the orange StudioScopic mark"
+                },
+                {
+                  "src": "/assets/images/work/studioscopic/ss-3.jpg",
+                  "alt": "Close crop of the StudioScopic S mark in purple and orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Logo rounds",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/studioscopic/ss-4.jpg",
+                "alt": "Three rounds of the S mark, the final one on the right"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Mark",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/studioscopic/ss-9.png",
+                "alt": "StudioScopic S mark with a purple to orange gradient"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Palette and lockups",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/studioscopic/ss-5.jpg",
+                  "alt": "StudioScopic colour palette: Sunrise, Orange Peel, Golden Hour, Purple Haze, Storm"
+                },
+                {
+                  "src": "/assets/images/work/studioscopic/ss-6.jpg",
+                  "alt": "StudioScopic logo lockups on an orange gradient"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Brand in use",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/studioscopic/ss-7.jpg",
+                "alt": "StudioScopic banner with a person in a retro TV headset"
+              }
+            }
+          ]
+        }
+      ],
+      "quote": {
+        "text": "Adam is an absolute wizard. He transformed my idea into a slick stylish brand that all my friends wish I would stop talking about. If you are looking for some top tier brand work I would highly recommend my man Adammade.",
+        "who": "Caleb Spykstra",
+        "role": "Founder, StudioScopic"
+      }
+    },
+    "prev": "nativemade",
+    "next": "logos"
+  },
+  {
+    "slug": "self-walk-imaging",
+    "name": "Self Walk Imaging",
+    "year": "2022",
+    "tags": [
+      "Design audit",
+      "UI/UX",
+      "Product design"
+    ],
+    "cat": [
+      "product",
+      "web"
+    ],
+    "k": "#0B6664",
+    "cover": "/assets/images/work/covers/selfwalk.jpg",
+    "line": "Rethinking a virtual tour product into one cohesive experience.",
+    "url": "/work/self-walk-imaging/",
+    "featured": 1,
+    "num": "01",
+    "colTags": [
+      "Design audit",
+      "UI/UX",
+      "Product design"
+    ],
+    "bg": "#0B6664",
+    "ink": "#FDF9E7",
+    "cta": "View case study",
+    "accent": "#2FB3AE",
+    "case": {
+      "kicker": "Case study 01 · 2022",
+      "tags": [
+        "Design audit",
+        "UI/UX",
+        "Product design"
+      ],
+      "hero": {
+        "src": "/assets/images/shared/selfwalk-banner-v2.jpeg",
+        "alt": "A Self Walk virtual tour of a hotel atrium open on a laptop"
+      },
+      "statement": "Self Walk Imaging turns your space into an interactive virtual tour. I helped them rethink their existing product and turn it into a more cohesive user experience.",
+      "live": "https://selfwalksheratongrandnashville.web.app/",
+      "gallery": [
+        {
+          "label": "Design audit",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/self-walk-imaging/selfwalk-1-p-1600.jpeg",
+                "alt": "Annotated audit pages of the existing Self Walk tour screens"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Components and colour",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/self-walk-imaging/selfwalk-2.jpeg",
+                  "alt": "Button and icon component states for the Self Walk interface"
+                },
+                {
+                  "src": "/assets/images/work/self-walk-imaging/selfwalk-3.jpeg",
+                  "alt": "Self Walk colour palette: Bone, Charleston Green, Eerie Black, Rust and Orange"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Desktop and mobile",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/self-walk-imaging/selfwalk-4.png",
+                "alt": "The redesigned tour on a desktop browser and a phone"
+              }
+            }
+          ]
+        },
+        {
+          "label": "The tour",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/self-walk-imaging/selfwalk-5-p-1600.jpeg",
+                "alt": "Self Walk Sheraton Grand Nashville welcome screen"
+              }
+            },
+            {
+              "type": "stack",
+              "images": [
+                {
+                  "src": "/assets/images/work/self-walk-imaging/selfwalk-6-p-1600.jpeg",
+                  "alt": "Tour welcome panel explaining how to explore the space",
+                  "cap": "Welcome"
+                },
+                {
+                  "src": "/assets/images/work/self-walk-imaging/selfwalk-7-p-1600.jpeg",
+                  "alt": "Boardroom view with a capacities panel by seating layout",
+                  "cap": "Capacities"
+                },
+                {
+                  "src": "/assets/images/work/self-walk-imaging/selfwalk-8-p-1600.jpeg",
+                  "alt": "Suite view with a more-info panel and photo strip",
+                  "cap": "Room details"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mobile tour",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/self-walk-imaging/selfwalk-9-p-1600.png",
+                "alt": "Three phone screens of the mobile tour: splash, room view and capacities"
+              }
+            }
+          ]
+        }
+      ],
+      "quote": {
+        "text": "Highly recommend Adam! He did an amazing job with our designs and is gifted in explaining his train of thought and overall vision for the project. He nailed every timeline we set and we could not be happier with the results. Look no further than adammade.",
+        "who": "Matt Henley",
+        "role": "Founder, Self Walk"
+      }
+    },
+    "prev": "logos",
+    "next": "pie-hole-marketing"
+  },
+  {
+    "slug": "pie-hole-marketing",
+    "name": "Pie Hole Marketing",
+    "year": "2022",
+    "tags": [
+      "Branding",
+      "Web",
+      "Icons"
+    ],
+    "cat": [
+      "brand",
+      "web"
+    ],
+    "k": "#FD521F",
+    "cover": "/assets/images/work/covers/piehole.jpg",
+    "line": "A facelift, well, more like a lip job, for a playful marketing agency.",
+    "url": "/work/pie-hole-marketing/",
+    "featured": 2,
+    "num": "02",
+    "colTags": [
+      "Branding",
+      "Web design",
+      "Iconography"
+    ],
+    "bg": "#FD521F",
+    "ink": "#02161E",
+    "cta": "View case study",
+    "accent": "#FD521F",
+    "case": {
+      "kicker": "Case study 02 · 2022",
+      "tags": [
+        "Branding",
+        "Web design",
+        "Iconography"
+      ],
+      "hero": {
+        "src": "/assets/images/shared/banner-v3.jpg",
+        "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
+      },
+      "statement": "Pie Hole Marketing needed a facelift... Well, more like a lip job. We helped them refresh their brand by modernizing their mark and leaning into the playfulness of their name.",
+      "live": "https://www.pieholemarketing.com/",
+      "gallery": [
+        {
+          "label": "Pie Hole logo, lockups and lips mark",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-2.jpg",
+                "alt": "Pie Hole logo, lockups and lips mark"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Merch",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/group-3.jpeg",
+                  "alt": "Enamel mug with the Pie Hole badge"
+                },
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/phm-paper.jpeg",
+                  "alt": "Pie Hole badge on crumpled paper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pink Pie Hole business cards on a blue background",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-4-1.jpeg",
+                "alt": "Pink Pie Hole business cards on a blue background"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Palette",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/selfwalk-mockup-cups.jpeg",
+                  "alt": "Pie Hole coffee cups"
+                },
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/selfwalk-colors.jpeg",
+                  "alt": "Pie Hole colour palette: Soda, Raisin Black, Denim, Light Denim, Sweet Tooth, Bubble Gum"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pie Hole website pages laid out together",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-9.jpg",
+                "alt": "Pie Hole website pages laid out together"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Website",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/phm-left-2.jpeg",
+                  "alt": "Pie Hole homepage with the Shut your pie hole headline"
+                },
+                {
+                  "src": "/assets/images/work/pie-hole-marketing/phm-right-2.jpeg",
+                  "alt": "Sourcing, kitting and fulfillment steps on the Pie Hole site"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pie Hole homepage with a large lips illustration",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-8-1.jpeg",
+                "alt": "Pie Hole homepage with a large lips illustration"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Pie Hole values cards: People, Planet, Profit",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/values-1.png",
+                "alt": "Pie Hole values cards: People, Planet, Profit"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Row of custom Pie Hole service icons",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/icons.png",
+                "alt": "Row of custom Pie Hole service icons"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Pie Hole billboard on a city street",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-14-1.jpeg",
+                "alt": "Pie Hole billboard on a city street"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Animated lips mark in the Shut your pie hole wordmark",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/pie-hole-marketing/phm-mouths.gif",
+                "alt": "Animated lips mark in the Shut your pie hole wordmark"
+              }
+            }
+          ]
+        }
+      ],
+      "quote": {
+        "text": "I had the chance to work with Adam to do a complete brand refresh and new website for my marketing company. Adam was really easy to work with and was able to translate my rough idea into an actual beautiful design and website. I am so, so happy with the final product.",
+        "who": "Marco Rios",
+        "role": "Founder, Pie Hole Marketing",
+        "_todo": "TODO(adam): confirm the spelling Marco Rios"
+      }
+    },
+    "prev": "self-walk-imaging",
+    "next": "nativemade"
+  },
+  {
+    "slug": "nativemade",
+    "name": "NativeMade",
+    "year": "2022",
+    "tags": [
+      "Branding",
+      "Web",
+      "Apparel"
+    ],
+    "cat": [
+      "brand",
+      "web"
+    ],
+    "k": "#CEAC12",
+    "cover": "/assets/images/work/covers/nativemade.jpg",
+    "line": "A billboard for Chattanooga you get to wear.",
+    "url": "/work/nativemade/",
+    "featured": 3,
+    "num": "03",
+    "colTags": [
+      "Web design",
+      "Branding",
+      "Illustration"
+    ],
+    "bg": "#CEAC12",
+    "ink": "#02161E",
+    "cta": "View case study",
+    "accent": "#CEAC12",
+    "case": {
+      "kicker": "Case study 03 · 2022",
+      "tags": [
+        "Web design",
+        "Branding",
+        "Illustration"
+      ],
+      "hero": {
+        "src": "/assets/images/shared/1-banner-image.jpg",
+        "alt": "Two friends in NativeMade tees above the Tennessee River Gorge"
+      },
+      "statement": "NativeMade is a billboard for Chattanooga. It’s a piece of this city you get to bring with you. It’s a way to connect with those in your community or even outside of it. It’s a super soft time capsule you get to wear and share with the world.",
+      "live": "https://nativemade.co/",
+      "gallery": [
+        {
+          "label": "Logo",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nativemade-1.jpeg",
+                "alt": "NativeMade NM monogram logo"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Merch",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/nativemade/koozie.jpeg",
+                  "alt": "NativeMade koozie in the grass"
+                },
+                {
+                  "src": "/assets/images/work/nativemade/nm-sign.jpeg",
+                  "alt": "NativeMade sign on a dark storefront"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Business cards",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/cards.jpeg",
+                "alt": "NativeMade business cards in orange, gold and navy"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Type and badges",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/nativemade/koozie-1.jpeg",
+                  "alt": "Custom NativeMade alphabet"
+                },
+                {
+                  "src": "/assets/images/work/nativemade/nm-badge.jpeg",
+                  "alt": "NativeMade monogram variations and badges"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Colour palette",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nm-colors.jpeg",
+                "alt": "NativeMade colour palette: Rock City, Cardboard Hill, Chattanooga, Walnut Street"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Website",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/nativemade/nm-website.jpeg",
+                  "alt": "NativeMade homepage on desktop"
+                },
+                {
+                  "src": "/assets/images/work/nativemade/nm-skate-small.gif",
+                  "alt": "Animated phone showing a skatepark"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Mobile",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nm-mobile-light.png",
+                "alt": "NativeMade product pages on two phones"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Website pages",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nm-website-grid.jpeg",
+                "alt": "NativeMade website pages laid out together"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ads",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nm-ads.jpeg",
+                "alt": "Grid of NativeMade social ads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Shirt designs",
+          "items": [
+            {
+              "type": "stack",
+              "images": [
+                {
+                  "src": "/assets/images/work/nativemade/design-4.jpeg",
+                  "alt": "Signal Mountain shirt design"
+                },
+                {
+                  "src": "/assets/images/work/nativemade/design-5.jpeg",
+                  "alt": "Mountain and river shirt design"
+                },
+                {
+                  "src": "/assets/images/work/nativemade/design-2.jpeg",
+                  "alt": "Long-sleeve shirt with a circular badge print"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Print ads",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/magazine-ads.jpeg",
+                "alt": "NativeMade magazine ads"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Love where you live",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/nativemade/nm-final.jpeg",
+                "alt": "Love where you live campaign image"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "pie-hole-marketing",
+    "next": "studioscopic"
+  },
+  {
+    "slug": "copper-caverns",
+    "name": "Copper Caverns",
+    "year": "2022",
+    "tags": [
+      "Branding",
+      "Packaging"
+    ],
+    "cat": [
+      "brand",
+      "pack"
+    ],
+    "k": "#B3AB88",
+    "cover": "/assets/images/work/covers/copper-caverns.jpg",
+    "line": "Branding and packaging for Chattanooga's favorite new distillery.",
+    "url": "/work/copper-caverns/",
+    "bg": "#B3AB88",
+    "ink": "#02161E",
+    "accent": "#B3AB88",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2022",
+      "tags": [
+        "Branding",
+        "Package design"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/copper-caverns.jpg",
+        "alt": "Copper Caverns project cover"
+      },
+      "statement": "Branding and packaging for Chattanooga's favorite new distillery.",
+      "gallery": [
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/copper-caverns---banner-cloth.jpg",
+                "alt": "Copper Caverns: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/copper-caverns-wall.jpeg",
+                "alt": "Copper Caverns: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/copper-caverns/copper-caverns-cup.jpeg",
+                  "alt": "Copper Caverns: project image 3",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/copper-caverns/copper-caverns-3.jpeg",
+                  "alt": "Copper Caverns: project image 4",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "type": "text",
+              "text": "Copper Caverns is the main brand that will house a number of different sub brands including \"Chattanooga Shine\" a 100% Tennessee Moonshine."
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/moonshine-bottles.jpeg",
+                "alt": "Copper Caverns: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/copper-caverns/bottle-labels.jpeg",
+                  "alt": "Copper Caverns: project image 6",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/copper-caverns/jar-lids.jpeg",
+                  "alt": "Copper Caverns: project image 7",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/copper-caverns---10.jpeg",
+                "alt": "Copper Caverns: project image 8",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/moonshine-bottles-1.jpeg",
+                "alt": "Copper Caverns: project image 9",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/moonshine-bottles-2.jpeg",
+                "alt": "Copper Caverns: project image 10",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Copper Caverns",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/copper-caverns/moonshine-bottles-1.jpeg",
+                "alt": "Copper Caverns: project image 11",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "listerhill-credit-union",
+    "next": "homeless-services-division"
+  },
+  {
+    "slug": "homeless-services-division",
+    "name": "Homeless Services Division",
+    "year": "2022",
+    "tags": [
+      "Branding"
+    ],
+    "cat": [
+      "brand"
+    ],
+    "k": "#2FB3AE",
+    "cover": "/assets/images/work/covers/hsd.jpg",
+    "line": "A mark for the City of Chattanooga that shows people, housing and outreach.",
+    "url": "/work/homeless-services-division/",
+    "bg": "#2FB3AE",
+    "ink": "#02161E",
+    "accent": "#2FB3AE",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2022",
+      "tags": [
+        "Branding"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/hsd.jpg",
+        "alt": "Homeless Services Division project cover"
+      },
+      "statement": "The City of Chattanooga needed help creating a logo for the Homeless Services Division. They needed a mark that clearly communicated what services they provided. I worked alongside their team to build a logo that represented their three main types of outreach: serving people, providing housing, and community outreach.",
+      "gallery": [
+        {
+          "label": "Homeless Services Division",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
+                "alt": "Homeless Services Division: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Homeless Services Division",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/homeless-services-division/logo.jpeg",
+                  "alt": "Homeless Services Division: project image 2",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/homeless-services-division/colors.jpeg",
+                  "alt": "Homeless Services Division: project image 3",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Homeless Services Division",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/homeless-services-division/van.jpeg",
+                "alt": "Homeless Services Division: project image 4",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Homeless Services Division",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/homeless-services-division/paper.jpeg",
+                  "alt": "Homeless Services Division: project image 5",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/homeless-services-division/lanyard.jpeg",
+                  "alt": "Homeless Services Division: project image 6",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "copper-caverns",
+    "next": "alt-route-meals"
+  },
+  {
+    "slug": "alt-route-meals",
+    "name": "Alt Route Meals",
+    "year": "2021",
+    "tags": [
+      "Branding",
+      "Packaging"
+    ],
+    "cat": [
+      "brand",
+      "pack"
+    ],
+    "k": "#FD521F",
+    "cover": "/assets/images/work/covers/alt-route-meals.jpg",
+    "line": "Trail meals built for exploration need a brand that is up for the adventure.",
+    "url": "/work/alt-route-meals/",
+    "bg": "#FD521F",
+    "ink": "#02161E",
+    "accent": "#FD521F",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2021",
+      "tags": [
+        "Branding",
+        "Marketing",
+        "Illustration"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/alt-route-meals.jpg",
+        "alt": "Alt Route Meals project cover"
+      },
+      "statement": "High quality trail meals designed to fuel exploration call for a brand that is up for the adventure.",
+      "gallery": [
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/self-walk-imaging/mockup-new.jpg",
+                "alt": "Alt Route Meals: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/alt-route-meals/alt-route-meals.jpeg",
+                "alt": "Alt Route Meals: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/alt-route-meals/arm-colors.jpeg",
+                  "alt": "Alt Route Meals: project image 3",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/alt-route-meals/arm-right.jpeg",
+                  "alt": "Alt Route Meals: project image 4",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/alt-route-meals/logo-image.jpeg",
+                "alt": "Alt Route Meals: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/alt-route-meals/bag-1.jpeg",
+                  "alt": "Alt Route Meals: project image 6",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/alt-route-meals/bag-2.jpeg",
+                  "alt": "Alt Route Meals: project image 7",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/alt-route-meals/floating-pouches.png",
+                "alt": "Alt Route Meals: project image 8",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Alt Route Meals",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/alt-route-meals/quotation-mark-tan-1.svg",
+                "alt": "Alt Route Meals: project image 9",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ],
+      "quote": {
+        "text": "...I wanted a more elevated, timeless and professional look. Adam was very receptive to what I was going for. I trusted his process and we ended with a final design that I am super happy with! Adam was a great communicator and he turned this project around in record time with a tight deadline. I would highly recommend him to anyone who is looking for the next level of their image. Keep up the great work Adam!",
+        "who": "Hope Westall",
+        "role": "Founder, Alt Route Meals"
+      }
+    },
+    "prev": "homeless-services-division",
+    "next": "skuid"
+  },
+  {
+    "slug": "skuid",
+    "name": "Skuid",
+    "year": "2021",
+    "tags": [
+      "Web design"
+    ],
+    "cat": [
+      "web",
+      "product"
+    ],
+    "k": "#CEAC12",
+    "cover": "/assets/images/work/covers/skuid.jpg",
+    "line": "A cleaner demo, a fresh palette and a clear hierarchy for a low-code platform.",
+    "url": "/work/skuid/",
+    "bg": "#CEAC12",
+    "ink": "#02161E",
+    "accent": "#CEAC12",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2021",
+      "tags": [
+        "Web design"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/skuid.jpg",
+        "alt": "Skuid project cover"
+      },
+      "statement": "Skuid provides tools that allow users to create Salesforce apps faster all while using less code. Their current demo solution looked dated and inconsistent so I worked up a new layout, a fresh color palette, and a cohesive hierarchy across buttons and fonts.",
+      "live": "https://www.skuid.com/",
+      "gallery": [
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/skuid/skuid-grid.jpg",
+                "alt": "Skuid: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/skuid/skuid-double.jpeg",
+                "alt": "Skuid: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/skuid/skuid-desktop.jpeg",
+                  "alt": "Skuid: project image 3",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/skuid/skuid-mobile.jpeg",
+                  "alt": "Skuid: project image 4",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "type": "text",
+              "text": "I have continued to work with Skuid on an on-going bases to create engaging social media assets, marketing collateral, and pretty much whatever else they might need."
+            }
+          ]
+        },
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/skuid/skuid-social.jpeg",
+                "alt": "Skuid: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/skuid/skuid-cards-split-2.jpeg",
+                  "alt": "Skuid: project image 6",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/skuid/skuid-mobile-1.jpeg",
+                  "alt": "Skuid: project image 7",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Skuid",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/skuid/edinburgh-release.jpeg",
+                "alt": "Skuid: project image 8",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "alt-route-meals",
+    "next": "intended-link"
+  },
+  {
+    "slug": "intended-link",
+    "name": "Intended Link",
+    "year": "2021",
+    "tags": [
+      "Web design"
+    ],
+    "cat": [
+      "web"
+    ],
+    "k": "#0B6664",
+    "cover": "/assets/images/work/covers/intended-link.jpg",
+    "line": "Share messages and files securely, and secretly.",
+    "url": "/work/intended-link/",
+    "bg": "#0B6664",
+    "ink": "#FDF9E7",
+    "accent": "#2FB3AE",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2021",
+      "tags": [
+        "Web design"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/intended-link.jpg",
+        "alt": "Intended Link project cover"
+      },
+      "statement": "With Intended Link you can easily share messages and files securely and secretly.",
+      "gallery": [
+        {
+          "label": "Intended Link",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/intended-link/intended-link-banner.jpg",
+                "alt": "Intended Link: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intended Link",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/intended-link/intended-link.jpg",
+                "alt": "Intended Link: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intended Link",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/intended-link/intended-link-3.0.jpg",
+                "alt": "Intended Link: project image 3",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intended Link",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/intended-link/intended-link-grid.jpeg",
+                "alt": "Intended Link: project image 4",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Intended Link",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/intended-link/intended-link-mobile.png",
+                "alt": "Intended Link: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "skuid",
+    "next": "brown-academy"
+  },
+  {
+    "slug": "brown-academy",
+    "name": "Brown Academy",
+    "year": "2020",
+    "tags": [
+      "Branding"
+    ],
+    "cat": [
+      "brand"
+    ],
+    "k": "#B3AB88",
+    "cover": "/assets/images/work/covers/brown-academy.jpg",
+    "line": "Playful but professional for a STEM school in Chattanooga.",
+    "url": "/work/brown-academy/",
+    "bg": "#B3AB88",
+    "ink": "#02161E",
+    "accent": "#B3AB88",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2020",
+      "tags": [
+        "Branding",
+        "Marketing"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/brown-academy.jpg",
+        "alt": "Brown Academy project cover"
+      },
+      "statement": "Brown Academy is a STEM school in Chattanooga, TN. They wanted something playful, but professional to convey where the school was headed.",
+      "gallery": [
+        {
+          "label": "Brown Academy",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/brown-academy/brown-test.jpg",
+                "alt": "Brown Academy: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brown Academy",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/brown-academy/brown-image-1.jpeg",
+                "alt": "Brown Academy: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brown Academy",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/brown-academy/brown-badge.jpeg",
+                  "alt": "Brown Academy: project image 3",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/brown-academy/brown-colors.jpeg",
+                  "alt": "Brown Academy: project image 4",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Brown Academy",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/brown-academy/brown-flag.jpeg",
+                "alt": "Brown Academy: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brown Academy",
+          "items": [
+            {
+              "type": "pair",
+              "images": [
+                {
+                  "src": "/assets/images/work/brown-academy/brown-business-cards.jpeg",
+                  "alt": "Brown Academy: project image 6",
+                  "altTodo": true
+                },
+                {
+                  "src": "/assets/images/work/brown-academy/brown-pens.jpeg",
+                  "alt": "Brown Academy: project image 7",
+                  "altTodo": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "intended-link",
+    "next": "ultracart"
+  },
+  {
+    "slug": "ultracart",
+    "name": "Ultracart",
+    "year": "2020",
+    "tags": [
+      "Web",
+      "UI/UX"
+    ],
+    "cat": [
+      "web",
+      "product"
+    ],
+    "k": "#2FB3AE",
+    "cover": "/assets/images/work/covers/ultracart.jpg",
+    "line": "A more user-focused frontend, backend and point of sale.",
+    "url": "/work/ultracart/",
+    "bg": "#2FB3AE",
+    "ink": "#02161E",
+    "accent": "#2FB3AE",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2020",
+      "tags": [
+        "Web design",
+        "Marketing",
+        "Illustration"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/ultracart.jpg",
+        "alt": "Ultracart project cover"
+      },
+      "statement": "I've worked alongside the Ultracart team for many years and have helped to create a more user focused design experience for their frontend and backend system.",
+      "live": "https://www.ultracart.com/",
+      "gallery": [
+        {
+          "label": "Ultracart",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/ultracart/ultracart-project-banner.jpg",
+                "alt": "Ultracart: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ultracart",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/ultracart/ultracart-1.jpg",
+                "alt": "Ultracart: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "type": "text",
+              "text": "I also helped design their new point of sale application for in person sales. The challenge was to create a simplified item focused application that was intended to communicate directly with item inventory from the Ultracart system."
+            }
+          ]
+        },
+        {
+          "label": "Ultracart",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/ultracart/ultracart-pos.jpg",
+                "alt": "Ultracart: project image 3",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ultracart",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/ultracart/ultracart-4.jpg",
+                "alt": "Ultracart: project image 4",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ultracart",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/ultracart/ultracart-6.jpg",
+                "alt": "Ultracart: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "brown-academy",
+    "next": "listerhill-credit-union"
+  },
+  {
+    "slug": "listerhill-credit-union",
+    "name": "Listerhill Credit Union",
+    "year": "2018",
+    "tags": [
+      "Web",
+      "Icons"
+    ],
+    "cat": [
+      "web"
+    ],
+    "k": "#FD521F",
+    "cover": "/assets/images/work/covers/listerhill.jpg",
+    "line": "A website that matches the brand and says what they value.",
+    "url": "/work/listerhill-credit-union/",
+    "bg": "#FD521F",
+    "ink": "#02161E",
+    "accent": "#FD521F",
+    "case": {
+      "legacy": true,
+      "kicker": "Case study · 2018",
+      "tags": [
+        "Web design",
+        "Iconography"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/listerhill.jpg",
+        "alt": "Listerhill Credit Union project cover"
+      },
+      "statement": "Listerhill Credit Union needed a website that complemented their brand and more effectively communicated their values.",
+      "live": "https://listerhill.com/",
+      "gallery": [
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/listerhill-banner.jpg",
+                "alt": "Listerhill Credit Union: project image 1",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/listerhill-1.jpg",
+                "alt": "Listerhill Credit Union: project image 2",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/listerhill-2.jpg",
+                "alt": "Listerhill Credit Union: project image 3",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/listerhill-3.png",
+                "alt": "Listerhill Credit Union: project image 4",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/project-banner-listerhill.jpg",
+                "alt": "Listerhill Credit Union: project image 5",
+                "altTodo": true
+              }
+            }
+          ]
+        },
+        {
+          "label": "Listerhill Credit Union",
+          "items": [
+            {
+              "type": "full",
+              "image": {
+                "src": "/assets/images/work/listerhill-credit-union/listerhill-3.jpg",
+                "alt": "Listerhill Credit Union: project image 6",
+                "altTodo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "prev": "ultracart",
+    "next": "copper-caverns"
+  },
+  {
+    "slug": "logos",
+    "name": "Logos",
+    "year": "Ongoing",
+    "tags": [
+      "Marks",
+      "Badges",
+      "Wordmarks"
+    ],
+    "cat": [
+      "brand"
+    ],
+    "k": "#CEAC12",
+    "cover": "/assets/images/work/covers/logos.jpg",
+    "line": "A running collection of marks, badges and wordmarks.",
+    "url": "/logos/",
+    "featured": 5,
+    "num": "05",
+    "colTags": [
+      "Marks, badges and wordmarks"
+    ],
+    "bg": "#B3AB88",
+    "ink": "#02161E",
+    "cta": "See all logos",
+    "accent": "#B3AB88",
+    "case": {
+      "kicker": "Logos · Ongoing",
+      "tags": [
+        "Marks, badges and wordmarks"
+      ],
+      "hero": {
+        "src": "/assets/images/work/covers/logos.jpg",
+        "alt": "A selection of adammade logos"
+      },
+      "gallery": [],
+      "logos": [
+        {
+          "a": "/assets/images/logos/adventure-onward.png",
+          "alt": "Adventure Onward logo",
+          "b": "/assets/images/logos/adventure-onward-hover.png"
+        },
+        {
+          "a": "/assets/images/logos/pie-hole-marketing.png",
+          "alt": "Pie Hole Marketing mouth mark logo",
+          "b": "/assets/images/logos/pie-hole-marketing-hover.png"
+        },
+        {
+          "a": "/assets/images/logos/pie-hole-marketing-1.png",
+          "alt": "Pie Hole Marketing badge logo",
+          "b": "/assets/images/logos/pie-hole-marketing-1-1.png"
+        },
+        {
+          "a": "/assets/images/logos/ma.png",
+          "alt": "MA monogram logo",
+          "b": "/assets/images/logos/ma-1.png"
+        },
+        {
+          "a": "/assets/images/logos/astec.png",
+          "alt": "Astec logo",
+          "b": "/assets/images/logos/astec-1.png"
+        },
+        {
+          "a": "/assets/images/logos/smallbox.png",
+          "alt": "Smallbox logo",
+          "b": "/assets/images/logos/smallbox-1.png"
+        },
+        {
+          "a": "/assets/images/logos/alt-route-meals.png",
+          "alt": "Alt Route Meals logo",
+          "b": "/assets/images/logos/alt-route-meals-1.png"
+        },
+        {
+          "a": "/assets/images/logos/brown-academy.png",
+          "alt": "Brown Academy seal logo",
+          "b": "/assets/images/logos/brown-academy-1.png"
+        },
+        {
+          "a": "/assets/images/logos/chipper-harbin-tattoo.png",
+          "alt": "Chipper Harbin Tattoo logo",
+          "b": "/assets/images/logos/chipper-harbin-tattoo-1.png"
+        },
+        {
+          "a": "/assets/images/logos/guillermos-hot-sauce.png",
+          "alt": "Guillermo’s Hot Sauce logo",
+          "b": "/assets/images/logos/guillermos-hot-sauce-1.png"
+        },
+        {
+          "a": "/assets/images/logos/shoal-studio-1.png",
+          "alt": "Shoal Studio logo",
+          "b": "/assets/images/logos/shoal-studio.png"
+        },
+        {
+          "a": "/assets/images/logos/chattanooga-homeless-services-division.png",
+          "alt": "City of Chattanooga Homeless Services Division logo",
+          "b": "/assets/images/logos/chattanooga-homeless-services-division-1.png"
+        },
+        {
+          "a": "/assets/images/logos/nativemade.png",
+          "alt": "NativeMade logo",
+          "b": "/assets/images/logos/nativemade-1.png"
+        },
+        {
+          "a": "/assets/images/logos/fg-primary.png",
+          "alt": "Financial Gardener logo",
+          "b": "/assets/images/logos/fg-primary-1.png"
+        },
+        {
+          "a": "/assets/images/logos/om-grown.png",
+          "alt": "Om Grown logo",
+          "b": "/assets/images/logos/om-grown-1.png"
+        },
+        {
+          "a": "/assets/images/logos/abstract-box.png",
+          "alt": "Abstract chevron mark logo",
+          "b": "/assets/images/logos/abstract-box-1.png"
+        },
+        {
+          "a": "/assets/images/logos/abstract-s.png",
+          "alt": "Abstract S mark logo",
+          "b": "/assets/images/logos/abstract-s-1.png"
+        },
+        {
+          "a": "/assets/images/logos/legacy-made.png",
+          "alt": "Legacy Made logo",
+          "b": "/assets/images/logos/legacy-made-1.png"
+        },
+        {
+          "a": "/assets/images/logos/abstract-diamond.png",
+          "alt": "Abstract diamond mark logo",
+          "b": "/assets/images/logos/abstract-diamond-1.png"
+        },
+        {
+          "a": "/assets/images/logos/deer-run-media.png",
+          "alt": "Deer Run Media logo",
+          "b": "/assets/images/logos/deer-run-media-1.png"
+        },
+        {
+          "a": "/assets/images/logos/copper-caverns---7.png",
+          "alt": "Copper Caverns Distillery badge logo",
+          "b": "/assets/images/logos/copper-caverns---7-1.png"
+        },
+        {
+          "a": "/assets/images/logos/big-tree.png",
+          "alt": "Big Tree logo",
+          "b": "/assets/images/logos/big-tree-1.png"
+        },
+        {
+          "a": "/assets/images/logos/bridge---2.png",
+          "alt": "Bridge logo",
+          "b": "/assets/images/logos/bridge---2-1.png"
+        },
+        {
+          "a": "/assets/images/logos/copper-caverns-1-1.png",
+          "alt": "Copper Caverns C mark logo",
+          "b": "/assets/images/logos/copper-caverns-1.png"
+        },
+        {
+          "a": "/assets/images/logos/l2d-badge-1.png",
+          "alt": "L2D badge logo",
+          "b": "/assets/images/logos/l2d-badge.png"
+        },
+        {
+          "a": "/assets/images/logos/abstract-s-pattern.png",
+          "alt": "Abstract S pattern logo",
+          "b": "/assets/images/logos/abstract-s-pattern-1.png"
+        },
+        {
+          "a": "/assets/images/logos/release-the-hacken-1.png",
+          "alt": "Release the Hacken logo",
+          "b": "/assets/images/logos/release-the-hacken.png"
+        },
+        {
+          "a": "/assets/images/logos/hi-from-camp.png",
+          "alt": "Hi From Camp logo",
+          "b": "/assets/images/logos/hi-from-camp-1.png"
+        },
+        {
+          "a": "/assets/images/logos/between-x-and-y.png",
+          "alt": "Between X & Y logo",
+          "b": "/assets/images/logos/between-x-and-y-1.png"
+        },
+        {
+          "a": "/assets/images/logos/drink-local-beer-1.png",
+          "alt": "Drink Local Beer logo",
+          "b": "/assets/images/logos/drink-local-beer.png"
+        },
+        {
+          "a": "/assets/images/logos/valkyrie-axe-throwing.png",
+          "alt": "Valkyrie Axe Throwing logo",
+          "b": "/assets/images/logos/valkyrie-axe-throwing-1.png"
+        },
+        {
+          "a": "/assets/images/logos/axel-marshall.png",
+          "alt": "Axel Marshall logo",
+          "b": "/assets/images/logos/axel-marshall-1.png"
+        },
+        {
+          "a": "/assets/images/logos/n7-coffee-lab-1.png",
+          "alt": "N7 Coffee Lab logo",
+          "b": "/assets/images/logos/n7-coffee-lab.png"
+        },
+        {
+          "a": "/assets/images/logos/brown-academy-wordmark.png",
+          "alt": "Brown Academy wordmark logo",
+          "b": "/assets/images/logos/brown-academy-1-1.png"
+        },
+        {
+          "a": "/assets/images/logos/tenn-badge-1.png",
+          "alt": "Tenn badge logo",
+          "b": "/assets/images/logos/tenn-badge.png"
+        },
+        {
+          "a": "/assets/images/logos/true-north-1.png",
+          "alt": "True North Therapeutic Solutions logo",
+          "b": "/assets/images/logos/true-north.png"
+        },
+        {
+          "a": "/assets/images/logos/red-bank-makers-market-1.png",
+          "alt": "Red Bank Makers Market logo",
+          "b": "/assets/images/logos/red-bank-makers-market.png"
+        },
+        {
+          "a": "/assets/images/logos/cafe-disco-1.png",
+          "alt": "Cafe Disco logo",
+          "b": "/assets/images/logos/cafe-disco-4.png"
+        }
+      ]
+    },
+    "prev": "studioscopic",
+    "next": "self-walk-imaging"
+  }
+]
