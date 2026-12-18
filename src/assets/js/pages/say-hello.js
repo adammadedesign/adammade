@@ -102,7 +102,7 @@ const openItem = (panel, item) => panel.querySelectorAll('.faq-item').forEach((i
 });
 const pickTab = (k, focus) => {
   tabs.forEach((t, i) => { const on = i === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
-  openItem(panels[k], panels[k].querySelector('.faq-item'));
+  openItem(panels[k], null);
   if (focus) tabs[k].focus();
 };
 tabs.forEach((t, i) => {

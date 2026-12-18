@@ -112,7 +112,7 @@ js: say-hello
 {%- set ti = loop.index0 %}
 <div class="faq-list" role="tabpanel" id="faq-panel-{{ ti }}" aria-labelledby="faq-tab-{{ ti }}"{% if not loop.first %} hidden{% endif %}>
 {%- for q in t.items %}
-<div class="faq-item{% if loop.first %} open{% endif %}"><button class="faq-q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faq-a-{{ ti }}-{{ loop.index0 }}" data-cursor="button"><span>{{ q.q }}</span><span class="faq-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.9" stroke-linecap="round"><path d="M8 2v12M2 8h12"></path></svg></span></button><div class="faq-a" id="faq-a-{{ ti }}-{{ loop.index0 }}"><div><p>{{ q.a }}</p></div></div></div>
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-{{ ti }}-{{ loop.index0 }}" data-cursor="button"><span>{{ q.q }}</span><span class="faq-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.9" stroke-linecap="round"><path d="M8 2v12M2 8h12"></path></svg></span></button><div class="faq-a" id="faq-a-{{ ti }}-{{ loop.index0 }}"><div><p>{{ q.a }}</p></div></div></div>
 {%- endfor %}
 </div>
 {%- endfor %}
