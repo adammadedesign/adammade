@@ -10,15 +10,16 @@ const STAGGER = 0, DUR = 560;
 
 const setColour = (c) => { if (wrap && c) wrap.style.setProperty('--swipe-c', c); };
 
-// Arriving: the head script already marked the page as covered. Wait a beat for the
-// first paint, then let the bar leave.
+// Arriving: the head script already marked the page as covered and set the bar's colour
+// before the first paint, so it never shows the default colour first. Wait a beat, then
+// let the bar leave.
 export const swiping = root.classList.contains('swipe-in');
 if (swiping && wrap) {
   try { setColour(JSON.parse(sessionStorage.getItem(KEY) || '{}').c); } catch (err) { /* ignore */ }
   try { sessionStorage.removeItem(KEY); } catch (err) { /* ignore */ }
   const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
     root.classList.add('swipe-out');
-    setTimeout(() => root.classList.remove('swipe-in', 'swipe-out'), DUR + STAGGER * 2 + 60);
+    setTimeout(() => { root.classList.remove('swipe-in', 'swipe-out'); root.style.removeProperty('--swipe-c'); }, DUR + STAGGER * 2 + 60);
   }));
   if (document.readyState === 'complete') setTimeout(go, 120); else addEventListener('load', () => setTimeout(go, 60), { once: true });
   // Never leave the page covered if loading stalls.
