@@ -143,3 +143,18 @@
 @media (max-width:860px){.cs-pull-peek{padding:0 40px}.cs-pull-name{font-size:32px}.cs-pull-hint{display:none}}
 /* phone: switcher floats at the bottom centre of the screen */
 @media (max-width:600px){.cs-sw{position:fixed;left:50%;top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:950;box-shadow:0 12px 32px rgba(2,22,30,.45)}}
+/* ---------- Layout pieces that were inline styles in the prototype ---------- */
+.cs-root{min-height:100vh;overflow-x:clip;font-family:'IP Expanded',system-ui,sans-serif;font-size:16px;line-height:1.55}
+.cs-hero-head{display:flex;flex-direction:column;gap:22px}
+.cs-kick-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cs-pills{display:flex;flex-wrap:wrap;gap:6px;padding-top:28px}
+.cs-title-mask{position:relative;z-index:2}
+.cs-ov{display:flex;flex-direction:column;align-items:flex-start;gap:32px;padding:96px 0 0}
+.cs-ov .cs-state{max-width:1180px}
+.cs-live{display:inline-flex;align-items:center;gap:14px;padding:6px 24px 6px 6px;border-radius:999px;color:var(--off-white);font-size:15px;font-weight:500}
+.cs-live-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.cs-review{padding-top:120px}
+.cs-quote blockquote p{margin:0}
+.cs-peek-k{opacity:.8}
+.cs-note{margin:96px 0;max-width:1100px;font-family:'League Gothic','IP Condensed',sans-serif;font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:.4px;text-transform:uppercase}
+@media (max-width:600px){.cs-ov{padding-top:64px}.cs-review{padding-top:80px}.cs-note{margin:64px 0;font-size:30px}}
