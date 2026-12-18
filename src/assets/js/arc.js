@@ -77,7 +77,7 @@ export function initArc() {
         el.style.pointerEvents = Math.abs(d) > n / 2 - 0.3 ? 'none' : '';
       });
     }
-    // The line under the front card fills with that card's colour.
+    // The line under the front card lights up.
     const front = idx(A);
     if (front !== dotOn) { dotOn = front; dots.forEach((d, i) => { d.classList.toggle('on', i === front); d.setAttribute('aria-current', i === front ? 'true' : 'false'); }); }
     if (flipIdx >= 0 && (idx(T) !== flipIdx || (drag && drag.moved))) flipIdx = -1;
