@@ -123,7 +123,7 @@
 @media (prefers-reduced-motion:reduce){.lg-card::before,.lg-card img{transition:none}}
 /* ---------- scroll to next case study ---------- */
 .cs-pull{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:min(100vh,1000px);margin-top:120px}
-.cs-pull-panel{position:absolute;inset:0;display:block;clip-path:inset(0 32px 0 32px round 28px 28px 0 0);will-change:clip-path}
+.cs-pull-panel{position:absolute;inset:0;display:block;overflow:hidden;clip-path:inset(0 32px 0 32px round 28px 28px 0 0);will-change:clip-path}
 .cs-pull-panel:focus-visible{outline:3px solid var(--off-white);outline-offset:-6px}
 .cs-pull-inner{max-width:1440px;margin:0 auto;padding:128px 32px 0;box-sizing:border-box}
 .cs-pull-head{display:flex;flex-direction:column;gap:22px}

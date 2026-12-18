@@ -688,13 +688,13 @@
       "brand",
       "pack"
     ],
-    "k": "#B3AB88",
+    "k": "#2FB3AE",
     "cover": "/assets/images/work/covers/copper-caverns.jpg",
     "line": "Branding and packaging for Chattanooga's favorite new distillery.",
     "url": "/work/copper-caverns/",
-    "bg": "#B3AB88",
+    "bg": "#2FB3AE",
     "ink": "#02161E",
-    "accent": "#B3AB88",
+    "accent": "#2FB3AE",
     "case": {
       "legacy": true,
       "kicker": "Case study · 2022",
@@ -716,19 +716,6 @@
               "image": {
                 "src": "/assets/images/work/copper-caverns/copper-caverns---banner-cloth.jpg",
                 "alt": "Copper Caverns: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Copper Caverns",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/copper-caverns/copper-caverns-wall.jpeg",
-                "alt": "Copper Caverns: project image 2",
                 "altTodo": true
               }
             }
@@ -862,13 +849,13 @@
     "cat": [
       "brand"
     ],
-    "k": "#2FB3AE",
-    "cover": "/assets/images/work/covers/hsd.jpg",
+    "k": "#B3AB88",
+    "cover": "/assets/images/work/homeless-services-division/billboard.jpeg",
     "line": "A mark for the City of Chattanooga that shows people, housing and outreach.",
     "url": "/work/homeless-services-division/",
-    "bg": "#2FB3AE",
+    "bg": "#B3AB88",
     "ink": "#02161E",
-    "accent": "#2FB3AE",
+    "accent": "#B3AB88",
     "case": {
       "legacy": true,
       "kicker": "Case study · 2022",
@@ -876,24 +863,11 @@
         "Branding"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/hsd.jpg",
-        "alt": "Homeless Services Division project cover"
+        "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
+        "alt": "Homeless Services Division billboard on a brick wall"
       },
       "statement": "The City of Chattanooga needed help creating a logo for the Homeless Services Division. They needed a mark that clearly communicated what services they provided. I worked alongside their team to build a logo that represented their three main types of outreach: serving people, providing housing, and community outreach.",
       "gallery": [
-        {
-          "label": "Homeless Services Division",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
-                "alt": "Homeless Services Division: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
         {
           "label": "Homeless Services Division",
           "items": [
@@ -966,7 +940,7 @@
       "pack"
     ],
     "k": "#FD521F",
-    "cover": "/assets/images/work/covers/alt-route-meals.jpg",
+    "cover": "/assets/images/work/alt-route-meals/logo-image.jpeg",
     "line": "Trail meals built for exploration need a brand that is up for the adventure.",
     "url": "/work/alt-route-meals/",
     "bg": "#FD521F",
@@ -981,8 +955,8 @@
         "Illustration"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/alt-route-meals.jpg",
-        "alt": "Alt Route Meals project cover"
+        "src": "/assets/images/work/alt-route-meals/logo-image.jpeg",
+        "alt": "Alt Route Meals wordmark over a hiker on a rocky ridge at sunrise"
       },
       "statement": "High quality trail meals designed to fuel exploration call for a brand that is up for the adventure.",
       "gallery": [
@@ -1036,19 +1010,6 @@
           "label": "Alt Route Meals",
           "items": [
             {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/alt-route-meals/logo-image.jpeg",
-                "alt": "Alt Route Meals: project image 5",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Alt Route Meals",
-          "items": [
-            {
               "type": "pair",
               "images": [
                 {
@@ -1073,19 +1034,6 @@
               "image": {
                 "src": "/assets/images/work/alt-route-meals/floating-pouches.png",
                 "alt": "Alt Route Meals: project image 8",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Alt Route Meals",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/alt-route-meals/quotation-mark-tan-1.svg",
-                "alt": "Alt Route Meals: project image 9",
                 "altTodo": true
               }
             }
@@ -1140,19 +1088,6 @@
               "image": {
                 "src": "/assets/images/work/skuid/skuid-grid.jpg",
                 "alt": "Skuid: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Skuid",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/skuid/skuid-double.jpeg",
-                "alt": "Skuid: project image 2",
                 "altTodo": true
               }
             }
@@ -1272,19 +1207,6 @@
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/intended-link/intended-link-banner.jpg",
-                "alt": "Intended Link: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Intended Link",
-          "items": [
-            {
-              "type": "full",
-              "image": {
                 "src": "/assets/images/work/intended-link/intended-link.jpg",
                 "alt": "Intended Link: project image 2",
                 "altTodo": true
@@ -1375,19 +1297,6 @@
               "image": {
                 "src": "/assets/images/work/brown-academy/brown-test.jpg",
                 "alt": "Brown Academy: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Brown Academy",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/brown-academy/brown-image-1.jpeg",
-                "alt": "Brown Academy: project image 2",
                 "altTodo": true
               }
             }
@@ -1492,19 +1401,6 @@
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/ultracart/ultracart-project-banner.jpg",
-                "alt": "Ultracart: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
-        {
-          "label": "Ultracart",
-          "items": [
-            {
-              "type": "full",
-              "image": {
                 "src": "/assets/images/work/ultracart/ultracart-1.jpg",
                 "alt": "Ultracart: project image 2",
                 "altTodo": true
@@ -1596,19 +1492,6 @@
       "statement": "Listerhill Credit Union needed a website that complemented their brand and more effectively communicated their values.",
       "live": "https://listerhill.com/",
       "gallery": [
-        {
-          "label": "Listerhill Credit Union",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/listerhill-credit-union/listerhill-banner.jpg",
-                "alt": "Listerhill Credit Union: project image 1",
-                "altTodo": true
-              }
-            }
-          ]
-        },
         {
           "label": "Listerhill Credit Union",
           "items": [
