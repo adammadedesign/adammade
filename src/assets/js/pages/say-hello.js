@@ -80,27 +80,12 @@ mts.forEach((m) => m.addEventListener('click', () => {
 
 initTimeline();
 
-// FAQ: tabs switch topics; one answer open at a time.
-const tabs = [...document.querySelectorAll('.faq-tab')];
-const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-const openItem = (panel, item) => panel.querySelectorAll('.faq-item').forEach((it) => {
+// FAQ: one answer open at a time.
+const faqItems = [...document.querySelectorAll('.sh-faq .faq-item')];
+const openItem = (item) => faqItems.forEach((it) => {
   const on = it === item; it.classList.toggle('open', on); it.querySelector('.faq-q').setAttribute('aria-expanded', on ? 'true' : 'false');
 });
-const pickTab = (k, focus) => {
-  tabs.forEach((t, i) => { const on = i === k; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on; });
-  openItem(panels[k], null);
-  if (focus) tabs[k].focus();
-};
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => pickTab(i));
-  t.addEventListener('keydown', (e) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    e.preventDefault(); pickTab((i + d + tabs.length) % tabs.length, true);
-  });
-});
-panels.forEach((p) => p.querySelectorAll('.faq-item').forEach((it) => it.querySelector('.faq-q').addEventListener('click', () => {
-  openItem(p, it.classList.contains('open') ? null : it);
-})));
+faqItems.forEach((it) => it.querySelector('.faq-q').addEventListener('click', () => openItem(it.classList.contains('open') ? null : it)));
 
 initReveal();
 initFooter();
