@@ -31,7 +31,7 @@
         "src": "/assets/images/work/covers/studioscopic.jpg",
         "alt": "StudioScopic logo and wordmark on a purple gradient"
       },
-      "statement": "I revamped StudioScopic's brand with a sleek, modern style to better communicate their 3D, animation, and visual production services.",
+      "statement": "StudioScopic makes 3D, animation and visual productions. Their brand needed to look like it. I gave them a sleek, modern identity that keeps up with the work.",
       "live": "https://www.studioscopicimagery.com/",
       "gallery": [
         {
@@ -155,7 +155,7 @@
         "src": "/assets/images/shared/selfwalk-banner-v2.jpeg",
         "alt": "A Self Walk virtual tour of a hotel atrium open on a laptop"
       },
-      "statement": "Self Walk Imaging turns your space into an interactive virtual tour. I helped them rethink their existing product and turn it into a more cohesive user experience.",
+      "statement": "Self Walk Imaging turns your space into a virtual tour. The product worked, but the pieces didn’t feel like one thing. I audited it, rethought it and pulled it together.",
       "live": "https://selfwalksheratongrandnashville.web.app/",
       "gallery": [
         {
@@ -249,7 +249,8 @@
         "text": "Highly recommend Adam! He did an amazing job with our designs and is gifted in explaining his train of thought and overall vision for the project. He nailed every timeline we set and we could not be happier with the results. Look no further than adammade.",
         "who": "Matt Henley",
         "role": "Founder, Self Walk Imaging"
-      }
+      },
+      "statementTodo": "TODO(adam): confirm the new Self Walk statement matches what happened"
     },
     "prev": "logos",
     "next": "pie-hole-marketing"
@@ -293,7 +294,7 @@
         "src": "/assets/images/shared/banner-v3.jpg",
         "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
       },
-      "statement": "Pie Hole Marketing needed a facelift... Well, more like a lip job. I helped them refresh their brand by modernizing their mark and leaning into the playfulness of their name.",
+      "statement": "Pie Hole Marketing needed a facelift. Well, more like a lip job. I modernized the mark, built the brand around it and leaned all the way into the name.",
       "live": "https://www.pieholemarketing.com/",
       "gallery": [
         {
@@ -452,7 +453,8 @@
         "who": "Marco Rios",
         "role": "Founder, Pie Hole Marketing",
         "_todo": "TODO(adam): confirm the spelling Marco Rios"
-      }
+      },
+      "statementTodo": "TODO(adam): confirm the new Pie Hole statement matches what happened"
     },
     "prev": "self-walk-imaging",
     "next": "nativemade"
@@ -496,7 +498,7 @@
         "src": "/assets/images/shared/1-banner-image.jpg",
         "alt": "Two friends in NativeMade tees above the Tennessee River Gorge"
       },
-      "statement": "NativeMade is a billboard for Chattanooga. It’s a piece of this city you get to bring with you. It’s a way to connect with those in your community or even outside of it. It’s a super soft time capsule you get to wear and share with the world.",
+      "statement": "NativeMade is my own brand, and a billboard for Chattanooga. It’s a piece of this city you get to take with you. A super soft time capsule, available in your size.",
       "live": "https://nativemade.co/",
       "gallery": [
         {

@@ -31,6 +31,7 @@ eleventyComputed:
 </section>
 
 {%- if c.statement %}
+{% if c.statementTodo %}<!-- {{ c.statementTodo }} -->{% endif %}
 <section aria-label="Overview" class="cs-ov">
 <p class="cs-state" data-reveal style="--st: 0.012s">{{ c.statement | words | safe }}</p>
 {%- if c.live %}

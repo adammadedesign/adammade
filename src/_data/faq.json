@@ -4,39 +4,46 @@
     "items": [
       {
         "q": "What is your typical design process?",
-        "a": "Every project starts with a conversation. In doing so I will gain insight into who you are, what your goals are, and your specific project needs. I will then spend some time researching and exploring your industry, looking at competitors, and finding general inspiration (depending on the size of your project this could be a simple or fairly detailed step). From here the process can vary based on which services you are needing, but generally I present you with concepts, make revisions if needed, and package up all of your completed designs."
+        "a": "We start with a conversation about you, your goals and what’s not working. I look into your industry and competitors, then show you ideas. We refine the best one, and I build it, launch it or package it up, depending on the project."
       },
       {
         "q": "What services do you offer?",
-        "a": "I offer a wide range of design services including:\n\nUI/UX design: wireframing, prototyping, layouts, sitemapping, desktop and mobile design, Webflow, Shopify.\nDesign auditing: user testing, design analysis, consulting.\nBrand design: logo design, brand research, moodboards, brand guides, collateral.\nGraphic design: iconography, illustration, typography, marketing, packaging, apparel design."
+        "a": "Websites, apps and products, brand identity, design audits, and creative solutions for things that don’t fit a category. If you’re not sure which one you need, just describe the problem.",
+        "_todo": "TODO(adam): say whether you still offer Webflow and Shopify; this answer leaves them out"
       },
       {
         "q": "Do you offer web development?",
-        "a": "I am personally not a developer, but have worked closely with a few developers that can come on board and help code out most designs.\n\nIf you are interested in custom development let me know, and I can include any dev work into an initial proposal."
+        "a": "Yes. I design and build websites and apps, and I can take them all the way to launch. If you have your own developers, I can hand over coded designs instead. For bigger builds I may bring in a developer I trust, and I’ll tell you up front.",
+        "_todo": "TODO(adam): say whether you still offer Webflow and Shopify"
+      },
+      {
+        "q": "Do you use AI?",
+        "a": "Yes, as a tool. The ideas are mine, and so are the years of designing from scratch behind them. AI helps me build those ideas faster and dream a little bigger."
       },
       {
         "q": "Do you offer 3D / animation design?",
-        "a": "I am personally not a 3D designer or animator, but have worked closely with a few experts that can come on board and help add those types of elements to any project.\n\nIf you are interested in custom 3D or animation let me know, and I can include any work into an initial proposal."
+        "a": "Not personally, but I know people who are great at it. If your project needs 3D or animation, I’ll include their work in the proposal."
       },
       {
-        "q": "What design programs do you use?",
-        "a": "My primary design tools are Figma, Adobe Illustrator, Adobe Photoshop and Webflow."
+        "q": "What tools do you use?",
+        "a": "Figma, Illustrator and Photoshop for design. Code, GitHub and Claude for building. A notebook for the first bad ideas."
       },
       {
         "q": "How long will my project take?",
-        "a": "There are a lot of factors that can affect a project timeline. For most branding projects I estimate around 1-2 months from when we officially start the project. Website designs are a bit harder to estimate because the scale can be so drastically different."
+        "a": "Most branding projects take 1 to 2 months from the day we start. Websites and apps vary a lot with size, so you’ll get a timeline with your proposal."
       },
       {
-        "q": "Do you do any last-minute designs or quick-turnaround jobs?",
-        "a": "Depending on my availability I do consider taking on rush jobs from time to time, however quick-turnaround projects are subject to a rush fee. I will even guarantee a finished result (provided that feedback and communication are timely)."
+        "q": "Do you take rush jobs?",
+        "a": "Sometimes, if my schedule allows. Rush jobs carry a rush fee. I guarantee a finished result, as long as feedback and communication are timely."
       },
       {
-        "q": "I'd like to work with you. What do you need from me to get my project started?",
-        "a": "All projects, except for hourly work, require a 50% upfront deposit for the total project cost (unless we have agreed to break the project up into larger phases). This is to ensure that both parties are committed to working together. I will also send over a contract for us both to sign. Once all the business stuff is behind us we can get rolling on the fun stuff."
+        "q": "What do you need from me to get started?",
+        "a": "A signed contract and a 50% deposit, unless we’ve agreed to split the project into phases. Then the business stuff is done and we get to the fun stuff."
       },
       {
-        "q": "How do you send final project files?",
-        "a": "Most projects will consist of a Figma file, and an organized Dropbox folder with all of your assets (JPG, PNG, SVG, AI, PDF). I will also send over a PDF that helps you get started using your new brand.\n\nEach project is unique so there may be additional items that need to be included in the final project folder."
+        "q": "How do you send final files?",
+        "a": "Design projects come as a Figma file and an organized Dropbox folder (JPG, PNG, SVG, AI, PDF). Brands also get a PDF on how to use everything. For websites and apps, you get the live thing and the code.",
+        "_todo": "TODO(adam): confirm that website and app clients receive the code"
       }
     ]
   },
@@ -45,15 +52,16 @@
     "items": [
       {
         "q": "How much do your services cost?",
-        "a": "Well it depends. There are a lot of factors that go into pricing a project including: what services you are looking for? Are you needing a 3 page website designed or a 50 page website? Do you want a simple brand with only one logo or one with twelve variations? When are you needing the project completed by? If you would like to discuss pricing further I will need some more information from you, so say hello and tell me about your project."
+        "a": "It depends on the size of the job. A 3-page site costs less than a 50-page one, and one logo costs less than twelve. Say hello, tell me about the project, and I’ll give you a real number."
       },
       {
-        "q": "Do you charge hourly or by a fixed rate?",
-        "a": "I prefer to work within a fixed budget when possible. That way we can come up with a clear roadmap for your project. In the end I know what I need to deliver and you know exactly what you're going to spend.\n\nI do also work with clients on an ongoing basis. In these cases it makes more sense to approach the relationship at an hourly rate."
+        "q": "How do you charge?",
+        "a": "Most projects are a fixed price, so I know what I’m delivering and you know what you’re spending. For ongoing work, I offer a monthly retainer.",
+        "_todo": "TODO(adam): confirm what a month of retainer includes, and whether hourly is gone for good"
       },
       {
         "q": "Do you require a deposit?",
-        "a": "All projects, except for hourly work, require a 50% upfront deposit for the total project cost (unless we have agreed to break the project up into larger phases). This is to ensure that both parties are committed to working together.\n\nI am open to creating custom payment plans in special cases."
+        "a": "Yes, 50% of the project total up front, unless we’ve split the project into larger phases. In special cases I can set up a custom payment plan."
       }
     ]
   },
@@ -62,23 +70,23 @@
     "items": [
       {
         "q": "What is your favorite part of your job?",
-        "a": "I'd say one of my favorite things about my job is getting to meet new people and bring their ideas to life. Every project is different and has its own set of challenges and while the process doesn't change dramatically, the outcome always does. It's a really rewarding and fun job to have."
+        "a": "Meeting new people and bringing their ideas to life. The process stays about the same. The outcome never does."
       },
       {
         "q": "Why adammade?",
-        "a": "You know, sometimes in life we overthink and we end up making things more complicated than they have to be. My name is Adam and I make stuff. It just made sense."
+        "a": "Sometimes we overthink things. My name is Adam and I make stuff. It just made sense."
       },
       {
         "q": "How long have you been designing?",
-        "a": "I've been designing for over a decade. I got my first design job in 2012 and have been doing it ever since."
+        "a": "Professionally since 2012. Unprofessionally since crayons."
       },
       {
         "q": "What is your educational background?",
-        "a": "I graduated from the University of Tennessee at Chattanooga with a BFA in Graphic Design. Since then, I've become a well-rounded designer with experience in UI/UX design, branding, and illustration. Over the years, I've worked on all sorts of projects, from rebranding companies and creating university websites to designing virtual reality experiences and interactive exhibits."
+        "a": "I have a BFA in Graphic Design from the University of Tennessee at Chattanooga. Since then I’ve worked on rebrands, university websites, virtual reality experiences and interactive exhibits."
       },
       {
         "q": "What are some of your hobbies?",
-        "a": "Living in Chattanooga I am super fortunate to have access to the best of the outdoors. In my very little free time, I love hiking with my dog Bear, kayaking, cruising my bike around town and snowboarding (when I get the chance). I used to play soccer and rugby but now I've settled for playing Rocket League instead. I also own a small company called NativeMade where I enjoy creating locally inspired apparel and goods."
+        "a": "Hiking with my dog Bear, kayaking, biking around town and snowboarding when I get the chance. I used to play soccer and rugby. Now I play Rocket League, which is easier on the knees. I also run NativeMade, a small apparel company."
       },
       {
         "q": "What is your favorite TV show?",
@@ -86,7 +94,7 @@
       },
       {
         "q": "How do you take your coffee?",
-        "a": "On a cold morning I like to enjoy a hot cup of black coffee, but when the weather is nice you can find me sipping on a vanilla iced latte with oat milk."
+        "a": "Cold morning: hot and black. Nice weather: vanilla iced latte with oat milk."
       }
     ]
   }

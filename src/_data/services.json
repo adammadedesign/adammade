@@ -1,82 +1,90 @@
 [
   {
-    "key": "ui-ux",
+    "key": "websites",
     "num": "01",
-    "name": "UI/UX design",
-    "desc": "Your website or app doesn’t just need to look good, it also needs to be easy to use.",
-    "long": "How your customers interact with your product in the digital space is important. It can affect sales, engagement, and whether or not they will return. Your website or app doesn’t just need to look good, it also needs to be easy to use. I help make those complicated concepts simple, unique, and beautiful so your customers keep coming back.",
+    "name": "Websites",
+    "desc": "Designed, built and launched. No handoff, no shrugging.",
+    "long": "Your website should sound like you, work on a phone and not need a manual. I plan it, design it, help with the words, build it and get it live. You get a site, not a folder of pictures of a site.",
     "tags": [
-      "Wireframing",
-      "Prototyping",
-      "Layouts",
-      "Sitemapping",
-      "Desktop",
-      "Mobile"
+      "Strategy",
+      "Web design",
+      "Development",
+      "Copy",
+      "SEO"
     ],
     "fill": "#0B6664",
     "ink": "#FDF9E7",
-    "art": "/assets/images/icons/service-ui-ux.svg"
+    "art": "/assets/images/icons/service-graphic-design.svg",
+    "_todo": "TODO(adam): choose art for Websites (reusing the old Graphic design icon for now)"
+  },
+  {
+    "key": "apps-and-products",
+    "num": "02",
+    "name": "Apps and products",
+    "desc": "From rough idea to something people can click.",
+    "long": "I design products people can use without a tutorial. That covers flows, screens and prototypes, plus living design systems your team and your AI tools can both work from. Then I take it into code, ready for your developers or ready to launch.",
+    "tags": [
+      "UI/UX",
+      "Prototyping",
+      "Dashboards",
+      "Design systems",
+      "Front-end code"
+    ],
+    "fill": "#FD521F",
+    "ink": "#02161E",
+    "art": "/assets/images/icons/service-ui-ux.svg",
+    "_todo": "TODO(adam): confirm the icon (reusing the old UI/UX icon)"
   },
   {
     "key": "brand-identity",
-    "num": "02",
+    "num": "03",
     "name": "Brand identity",
-    "desc": "A brand that captures your story, informs your audience, and looks real nice on a t-shirt.",
-    "long": "Branding is more than a logo, it’s a perception. Colors, fonts, messaging, photography, and yes, of course your logo all play into how your company is viewed in the world. I will work with you to create a brand that captures your story, informs your audience, and looks real nice on a t-shirt. The rest... is up to you.",
+    "desc": "A brand that tells your story and looks real nice on a t-shirt.",
+    "long": "A logo is a good start. A brand is everything around it: color, type, illustration, words, and how it holds up on a sign, a menu or a hat. I’ll build you one that feels like you, and show you how to use it.",
     "tags": [
-      "Logo design",
-      "Brand research",
-      "Moodboards",
+      "Logos",
       "Brand guides",
-      "Collateral"
+      "Illustration",
+      "Icons",
+      "Packaging",
+      "Apparel"
     ],
-    "fill": "#FD521F",
+    "fill": "#CEAC12",
     "ink": "#02161E",
     "art": "/assets/images/icons/service-brand-identity.svg"
   },
   {
-    "key": "graphic-design",
-    "num": "03",
-    "name": "Graphic design",
-    "desc": "T-shirts, album covers, campaign graphics, icons or a restaurant menu: let’s make them look beautiful.",
-    "long": "Design matters, plain and simple. When something looks good you get a certain feeling. Whether you need a t-shirt design, album cover, graphics for an upcoming marketing campaign, icons for your website, or a menu for your restaurant, let’s spread the feels and make them look beautiful.",
-    "tags": [
-      "Iconography",
-      "Typography",
-      "Marketing"
-    ],
-    "fill": "#CEAC12",
-    "ink": "#02161E",
-    "art": "/assets/images/icons/service-graphic-design.svg"
-  },
-  {
-    "key": "illustration",
+    "key": "creative-solutions",
     "num": "04",
-    "name": "Illustration",
-    "desc": "Photos sometimes don’t get the job done. An eye-catching illustration for your site or newsletter can.",
-    "long": "Photos sometimes don’t get the job done. An eye-catching illustration for your site or newsletter can.",
+    "name": "Creative solutions",
+    "desc": "You have an idea. I can bring it to life.",
+    "long": "Not everything fits in a box marked “website”. Maybe it’s a tool your team needs, or a product that only exists in your head. Tell me the problem. I’ll shape it, direct how it looks and feels, and make sure it’s easy to use from start to finish.",
     "tags": [
-      "Illustration",
-      "Iconography"
+      "Internal tools",
+      "New products",
+      "Art direction",
+      "Prototypes"
     ],
     "fill": "#043D3C",
     "ink": "#FDF9E7",
     "art": "/assets/images/icons/service-illustration.svg",
-    "_todo": "TODO(adam): Illustration back copy is a placeholder (it repeats the front line)"
+    "_todo": "TODO(adam): choose art for Creative solutions (reusing the old Illustration icon for now)"
   },
   {
-    "key": "design-auditing",
+    "key": "design-audit",
     "num": "05",
-    "name": "Design auditing",
-    "desc": "Some people call it OCD. I call it consistency. I find the pain points and how to fix them.",
-    "long": "Some people call it OCD. I call it consistency. Effective design will be easy to use, consistent in design, and will engage the end user. I look for pain points throughout your design and put together insight on how to address them.",
+    "name": "Design audit",
+    "desc": "Good product, but something’s off? I’ll find it.",
+    "long": "You already have a product. Now you want customers to love it. I go through it screen by screen, find where people get stuck, and give you a clear list of what to fix first. I can fix it too, if you’d like.",
     "tags": [
+      "Product review",
       "User testing",
-      "Design analysis",
-      "Consulting"
+      "Consistency",
+      "Action plan"
     ],
     "fill": "#B3AB88",
     "ink": "#02161E",
-    "art": "/assets/images/icons/service-design-auditing.svg"
+    "art": "/assets/images/icons/service-design-auditing.svg",
+    "_todo": "TODO(adam): confirm the icon (reusing the old Design auditing icon)"
   }
 ]

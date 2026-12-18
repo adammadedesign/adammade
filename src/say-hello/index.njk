@@ -1,14 +1,14 @@
 ---
 layout: layouts/base.njk
-title: Say hello · adammade
-description: Start a project with adammade, a freelance design studio in Chattanooga. Meet the maker, see the experience and read the FAQ.
+title: Say hello | adammade
+description: Got an interesting problem? Tell me what you’re working on and we’ll figure out the rest together.
 css: say-hello
 js: say-hello
 ---
 {%- set mottos = [
-  { n: '01', t: 'Overthinking kills progress', c: '#FD521F', back: 'Ship the first sketch, then make it better. Momentum beats perfect.' },
-  { n: '02', t: 'Be forever curious', c: '#CEAC12', back: 'Every project starts with questions. The best ideas hide in the answers.' },
-  { n: '03', t: 'Stoke the fire', c: '#2FB3AE', back: 'Keep the spark fed with side projects, new tools and fresh inspiration.' }
+  { n: '01', t: 'Overthinking kills progress', c: '#FD521F', back: 'Make the rough version. You can’t improve a blank page.' },
+  { n: '02', t: 'Be forever curious', c: '#CEAC12', back: 'Ask one more question than feels polite. That’s usually where the good idea is.' },
+  { n: '03', t: 'Stoke the fire', c: '#2FB3AE', back: 'Side projects, new tools, a long hike with the dog. It all ends up in the work.' }
 ] -%}
 {%- set plus %}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg>{% endset -%}
 <div class="page" id="top">
@@ -25,20 +25,21 @@ js: say-hello
 {% include "partials/roll-title.njk" %}
 </div>
 <div class="sh-side">
-<p class="sh-lead">Let's make something meaningful together. Simple as that.</p>
+<p class="sh-lead">Tell me what you’re working on. We’ll figure out the rest together.</p>
 <div class="sh-soc">{% include "partials/socials.njk" %}</div>
 </div>
 </div>
-{#- TODO(adam): set the step colours in the Typeform theme (#03252A, #043D3C, #0B6664, then #FD521F on the thank-you screen) so they match the design. -#}
-<div class="tf tf-embed" id="form" aria-label="Project enquiry form">
-<div class="tf-live" data-tf-live="{{ site.typeformId }}" data-tf-iframe-props="title=Project enquiry form"></div>
-<noscript><p class="tf-fallback"><a href="https://form.typeform.com/to/{{ site.typeformId }}">Open the project enquiry form</a></p></noscript>
+{#- TODO(adam): set the step colors in the Typeform theme (#03252A, #043D3C, #0B6664, then #FD521F on the thank-you screen) so they match the design. -#}
+<div class="tf tf-embed" id="form" aria-label="Your project form">
+<div class="tf-live" data-tf-live="{{ site.typeformId }}" data-tf-iframe-props="title=Your project form"></div>
+<noscript><p class="tf-fallback"><a href="https://form.typeform.com/to/{{ site.typeformId }}">Open the project form</a></p></noscript>
 </div>
 </section>
 
 <section id="about" class="sh-about" aria-label="Meet the maker">
 <div class="sh-pic" aria-roledescription="carousel" aria-label="Photos of Adam">
 {%- for p in photos %}
+{% if p._todo %}<!-- {{ p._todo }} -->{% endif %}
 {% img p.src, p.alt, { cls: ('on' if loop.first else ''), sizes: '(max-width: 767px) 100vw, 500px', attrs: 'style="' + p.pos + '" data-cap="' + p.cap + '"' } %}
 {%- endfor %}
 <button type="button" class="sh-pic-hit l" data-cursor="prev" aria-label="Previous photo"></button><button type="button" class="sh-pic-hit r" data-cursor="next" aria-label="Next photo"></button>
@@ -46,15 +47,15 @@ js: say-hello
 </div>
 <div>
 <p class="sh-eyebrow">Meet the maker</p>
-<h2 data-reveal style="--st: 0.03s"><span class="w" style="--i:0">adammade</span> <span class="w" style="--i:1">is</span> <span class="w" style="--i:2">a</span> <span class="w" style="--i:3">freelance</span> <span class="w" style="--i:4">design</span> <span class="w" style="--i:5">studio</span> <span class="w" style="--i:6">in</span> <span class="w o" style="--i:7">Chattanooga.</span></h2>
+<h2 data-reveal style="--st: 0.03s"><span class="w" style="--i:0">My</span> <span class="w" style="--i:1">name</span> <span class="w" style="--i:2">is</span> <span class="w" style="--i:3">Adam</span> <span class="w" style="--i:4">and</span> <span class="w" style="--i:5">I</span> <span class="w" style="--i:6">make</span> <span class="w o" style="--i:7">stuff.</span></h2>
 <div class="sh-bio">
-<p class="big">I believe good design makes for a better world, and my mission is to help great companies look even better.</p>
-<p>I'm a problem solver who loves turning tricky issues into beautiful user experiences. From tech giants to mom 'n' pops, the goal is always the same: make sure your web or brand experience sparkles.</p>
-<p>Why? Because when your stuff looks good, you feel good. And when you feel good, you do good. That's science.</p>
+<p class="big">adammade is my design studio in Chattanooga. I’ve been at this since 2012, for tech giants, mom ’n’ pops and plenty in between.</p>
+<p>I used to hand over a design and wish it luck. Now I take it all the way to live. The ideas are mine, and so are the years behind them. AI is a tool that helps me build them faster and dream bigger.</p>
+<p>When your stuff looks good, you feel good. When you feel good, you do good. That’s science.</p>
 </div>
 </div>
 </section>
-{#- TODO(adam): the three motto backs are placeholder copy from the design. -#}
+<!-- TODO(adam): approve or rewrite all three motto backs (drafted in COPY.md) -->
 <div class="mt-grid sh-mottos" aria-label="Mottos">
 {%- for m in mottos %}
 <button class="mt" type="button" data-cursor="button" style="--c: {{ m.c }}"><span class="mt-in"><span class="mt-f mt-front"><span class="tap-plus" aria-hidden="true">{{ plus | safe }}</span><i>{{ m.n }}</i><b>{{ m.t }}</b></span><span class="mt-f mt-back"><span class="tap-plus x" aria-hidden="true">{{ plus | safe }}</span><i>{{ m.n }} · {{ m.t }}</i><span>{{ m.back }}</span></span></span></button>
@@ -67,6 +68,7 @@ js: say-hello
 <div class="tl-row">
 <div class="tl-fill" aria-hidden="true"></div>
 {%- for c in experience %}
+{% if c._todo %}<!-- {{ c._todo }} -->{% endif %}
 {%- set toText = 'Present' if c.now else c.to %}
 <div class="tl-item" style="--k: {{ c.k }}">
 <div class="tl-node"><span class="tl-year">{{ c.from }}</span><span class="tl-dot"></span></div>
@@ -112,14 +114,15 @@ js: say-hello
 {%- set ti = loop.index0 %}
 <div class="faq-list" role="tabpanel" id="faq-panel-{{ ti }}" aria-labelledby="faq-tab-{{ ti }}"{% if not loop.first %} hidden{% endif %}>
 {%- for q in t.items %}
-<div class="faq-item{% if loop.first %} open{% endif %}"><button class="faq-q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faq-a-{{ ti }}-{{ loop.index0 }}" data-cursor="button"><span>{{ q.q }}</span><span class="faq-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.9" stroke-linecap="round"><path d="M8 2v12M2 8h12"></path></svg></span></button><div class="faq-a" id="faq-a-{{ ti }}-{{ loop.index0 }}"><div><p>{{ q.a }}</p></div></div></div>
+{% if q._todo %}<!-- {{ q._todo }} -->{% endif %}
+<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-{{ ti }}-{{ loop.index0 }}" data-cursor="button"><span>{{ q.q }}</span><span class="faq-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.9" stroke-linecap="round"><path d="M8 2v12M2 8h12"></path></svg></span></button><div class="faq-a" id="faq-a-{{ ti }}-{{ loop.index0 }}"><div><p>{{ q.a }}</p></div></div></div>
 {%- endfor %}
 </div>
 {%- endfor %}
 </section>
 
 <section id="shop" class="sh-shop" aria-label="Shop">
-<div class="sh-sec-head"><h2 class="sec-h rise-h" data-reveal><span class="w" style="--i:0">Shop</span></h2><p>adammade products and other designed goods.</p></div>
+<div class="sh-sec-head"><h2 class="sec-h rise-h" data-reveal><span class="w" style="--i:0">Shop</span></h2><p>Things I made that you can own.</p></div>
 <div class="shop-grid">
 <a class="shop-card" data-cursor="view" href="https://nativemade.co/" target="_blank" rel="noopener">{% img '/assets/images/shared/nativemade-shop-link.jpg', 'Skateboarder in a NativeMade tee and cap in front of a mural', { sizes: '(max-width: 860px) 100vw, 50vw' } %}<div class="shop-info"><p class="shop-name">NativeMade</p><span class="shop-go"><span style="background: #FD521F"><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span>Shop now</span></div></a>
 <a class="shop-card" data-cursor="view" href="https://cottonbureau.com/people/adam-tetzlaff" target="_blank" rel="noopener">{% img '/assets/images/shared/device.jpg', "Adam's Cotton Bureau shop on a tablet and phone", { sizes: '(max-width: 860px) 100vw, 50vw' } %}<div class="shop-info"><p class="shop-name">Cotton Bureau</p><span class="shop-go"><span style="background: #CEAC12"><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#02161E" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span>Shop now</span></div></a>
