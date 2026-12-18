@@ -66,12 +66,10 @@ js: say-hello
 <div class="sh-sec-head"><h2 class="sec-h rise-h" data-reveal><span class="w" style="--i:0">Experience</span></h2></div>
 <div class="tl-vp">
 <div class="tl-row">
-<div class="tl-fill" aria-hidden="true"></div>
 {%- for c in experience %}
 {% if c._todo %}<!-- {{ c._todo }} -->{% endif %}
 {%- set toText = 'Present' if c.now else c.to %}
 <div class="tl-item" style="--k: {{ c.k }}">
-<div class="tl-node"><span class="tl-year">{{ c.from }}</span><span class="tl-dot"></span></div>
 <div class="tl-card" data-cursor="plus" role="button" tabindex="0" aria-pressed="false" aria-label="{{ c.co }}, {{ c.role }}, {{ c.from }} to {{ toText }}. Show details.">
 <div class="tl-tilt"><div class="tl-flip">
 <div class="tl-face tl-front">
@@ -92,6 +90,9 @@ js: say-hello
 </div>
 {%- endfor %}
 </div>
+<div class="tl-rail" aria-hidden="true"><div class="tl-rail-in">
+{%- for c in experience %}<button class="tl-mark" type="button" tabindex="-1" data-i="{{ loop.index0 }}" style="--k: {{ c.k }}">{{ c.from }}</button>{% endfor -%}
+</div></div>
 </div>
 </section>
 
