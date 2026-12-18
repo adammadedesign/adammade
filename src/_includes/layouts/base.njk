@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta name="theme-color" content="#02161E">
+<link rel="icon" href="{{ '/assets/images/brand/am-badge-light.svg' | url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/italianplateno2extracondensed-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/italianplateno1expanded-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet">
+{%- for p in preload %}
+<link rel="preload" href="{{ p | url }}" as="image">
+{%- endfor %}
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
+<link rel="stylesheet" href="{{ '/assets/css/base.css' | url }}">
+<link rel="stylesheet" href="{{ ('/assets/css/' + css + '.css') | url }}">
+<script type="module" src="{{ ('/assets/js/pages/' + js + '.js') | url }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{ content | safe }}
+{% include "partials/cursor.njk" %}
+</body>
+</html>

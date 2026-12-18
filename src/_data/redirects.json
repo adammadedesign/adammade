@@ -1,0 +1,11 @@
+[
+  { "from": "/about/", "to": "/say-hello/#about" },
+  { "from": "/contact/", "to": "/say-hello/" },
+  { "from": "/faq/", "to": "/say-hello/#faq" },
+  { "from": "/shop/", "to": "/say-hello/#shop" },
+  { "from": "/services/", "to": "/#services" },
+  { "from": "/testimonials/", "to": "/#testimonials" },
+  { "from": "/work/exodus-corp/", "to": "/work/brown-academy/" },
+  { "from": "/work/logofolio/", "to": "/work/listerhill-credit-union/" },
+  { "from": "/work/sanctuary/", "to": "/work/ultracart/" }
+]

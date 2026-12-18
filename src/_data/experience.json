@@ -1,0 +1,110 @@
+[
+  {
+    "co": "Immerse",
+    "role": "Freelance product designer",
+    "from": "2025",
+    "to": "",
+    "now": true,
+    "img": "/assets/images/about/experience/immerse.jpg",
+    "k": "#2FB3AE",
+    "long": "Placeholder: a few lines on the product design work you are doing for Immerse.",
+    "tags": [
+      "Product design",
+      "UX/UI"
+    ],
+    "_todo": "TODO(adam): replace the placeholder What I did copy for Immerse"
+  },
+  {
+    "co": "CLT",
+    "role": "Freelance product designer",
+    "from": "2023",
+    "to": "2025",
+    "now": false,
+    "img": "/assets/images/about/experience/clt.jpg",
+    "k": "#FD521F",
+    "long": "Placeholder: a few lines on the product design work you did for CLT.",
+    "tags": [
+      "Product design",
+      "UX/UI"
+    ],
+    "_todo": "TODO(adam): replace the placeholder What I did copy for CLT"
+  },
+  {
+    "co": "Skuid",
+    "role": "Freelance designer",
+    "from": "2021",
+    "to": "2024",
+    "now": false,
+    "img": "/assets/images/about/experience/skuid.jpg",
+    "k": "#B3AB88",
+    "long": "Skuid helps teams build Salesforce apps with less code. I rebuilt their dated demo with a new layout, a fresh colour palette and a clear hierarchy, then kept going with social assets, marketing collateral and whatever else they needed.",
+    "tags": [
+      "Web design",
+      "Graphic design",
+      "Marketing"
+    ]
+  },
+  {
+    "co": "NativeMade",
+    "role": "Designer",
+    "from": "2016",
+    "to": "",
+    "now": true,
+    "img": "/assets/images/about/experience/nativemade.webp",
+    "k": "#CEAC12",
+    "long": "NativeMade is a billboard for Chattanooga: a piece of the city you get to bring with you. I design the brand, the website and the apparel that people wear and share with the world.",
+    "tags": [
+      "Branding",
+      "Web design",
+      "Apparel",
+      "Illustration"
+    ]
+  },
+  {
+    "co": "Ultracart",
+    "role": "UX/UI designer",
+    "from": "2014",
+    "to": "2021",
+    "now": false,
+    "img": "/assets/images/about/experience/ultracart.jpg",
+    "k": "#2FB3AE",
+    "long": "Worked alongside the Ultracart team for years to make their frontend and backend more user focused, and designed their new point of sale app: a simple, item-focused tool that talks straight to Ultracart inventory.",
+    "tags": [
+      "UX/UI",
+      "Web design",
+      "Point of sale"
+    ]
+  },
+  {
+    "co": "L2D",
+    "role": "Lead designer",
+    "from": "2012",
+    "to": "2021",
+    "now": false,
+    "img": "/assets/images/about/experience/l2d.webp",
+    "k": "#FD521F",
+    "long": "Placeholder: a few lines on leading design at L2D, the kinds of projects, teams and clients you worked with.",
+    "tags": [
+      "Branding",
+      "Web design",
+      "Art direction"
+    ],
+    "_todo": "TODO(adam): replace the placeholder What I did copy for L2D"
+  },
+  {
+    "co": "Baby Adam",
+    "role": "Let's not go back that far.",
+    "from": "1990",
+    "to": "Naptime",
+    "now": false,
+    "img": "/assets/images/about/experience/baby-placeholder.svg",
+    "k": "#CEAC12",
+    "long": "Early work included crayon murals on the living room wall. Reviews were mixed. Clients were mostly family.",
+    "tags": [
+      "Crayons",
+      "Naps",
+      "Finger painting"
+    ],
+    "_todo": "TODO(adam): add the baby photo (currently a dashed placeholder)"
+  }
+]

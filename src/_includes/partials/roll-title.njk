@@ -1,0 +1,9 @@
+{#- Big title with the letter-flip wave. Vars: rt.label, rt.words = [{ key, text, color }] -#}
+<div class="sh-hl">
+<h1 class="sh-h sh-roll" aria-label="{{ rt.label }}">
+{%- for w in rt.words -%}
+{%- set wi = loop.index0 -%}
+<span data-word="{{ w.key }}">{% for ch in w.text | list %}<span class="rl" style="--hc:{{ w.color }};--wd:{{ wi }}" aria-hidden="true"><span class="rl-i">{{ ch }}</span></span>{% endfor %}</span>{% if not loop.last %} {% endif %}
+{%- endfor -%}
+</h1>
+</div>

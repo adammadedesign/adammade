@@ -1,0 +1,14 @@
+{
+  "name": "adammade",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:root": "ELEVENTY_PATH_PREFIX=/ eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^6.0.4"
+  }
+}

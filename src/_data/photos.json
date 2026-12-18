@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/assets/images/about/photos/portrait.jpg",
+    "alt": "Adam smiling in front of a black and white mural",
+    "cap": "Adam Tetzlaff · Founder",
+    "pos": "object-position: 50% 30%",
+    "_todo": "TODO(adam): confirm photo caption"
+  },
+  {
+    "src": "/assets/images/about/photos/family-beach.jpg",
+    "alt": "Adam with his family on the beach at sunset",
+    "cap": "Family first",
+    "pos": "object-position: 50% 40%",
+    "_todo": "TODO(adam): confirm photo caption"
+  },
+  {
+    "src": "/assets/images/about/photos/bear.jpg",
+    "alt": "A dog in a swimming pool",
+    "cap": "The studio dog",
+    "pos": "object-position: 50% 30%",
+    "_todo": "TODO(adam): confirm photo caption"
+  },
+  {
+    "src": "/assets/images/about/photos/kayaking.jpg",
+    "alt": "Kayaking on the Tennessee River under the Walnut Street Bridge",
+    "cap": "Out on the Tennessee River",
+    "pos": "object-position: 62% 50%",
+    "_todo": "TODO(adam): confirm photo caption"
+  },
+  {
+    "src": "/assets/images/about/photos/avery-swing.jpg",
+    "alt": "A laughing kid on a swing",
+    "cap": "Weekend swing shifts",
+    "pos": "object-position: 50% 35%",
+    "_todo": "TODO(adam): confirm photo caption"
+  },
+  {
+    "src": "/assets/images/about/photos/drawing.jpg",
+    "alt": "Sketching ideas in a notebook",
+    "cap": "Sketch first, pixels later",
+    "pos": "object-position: 55% 50%",
+    "_todo": "TODO(adam): confirm photo caption"
+  }
+]

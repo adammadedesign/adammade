@@ -1,0 +1,82 @@
+[
+  {
+    "key": "ui-ux",
+    "num": "01",
+    "name": "UI/UX design",
+    "desc": "Your website or app doesn’t just need to look good, it also needs to be easy to use.",
+    "long": "How your customers interact with your product in the digital space is important. It can affect sales, engagement, and whether or not they will return. Your website or app doesn’t just need to look good, it also needs to be easy to use. I help make those complicated concepts simple, unique, and beautiful so your customers keep coming back.",
+    "tags": [
+      "Wireframing",
+      "Prototyping",
+      "Layouts",
+      "Sitemapping",
+      "Desktop",
+      "Mobile"
+    ],
+    "fill": "#0B6664",
+    "ink": "#FDF9E7",
+    "art": "/assets/images/icons/service-ui-ux.svg"
+  },
+  {
+    "key": "brand-identity",
+    "num": "02",
+    "name": "Brand identity",
+    "desc": "A brand that captures your story, informs your audience, and looks real nice on a t-shirt.",
+    "long": "Branding is more than a logo, it’s a perception. Colors, fonts, messaging, photography, and yes, of course your logo all play into how your company is viewed in the world. I will work with you to create a brand that captures your story, informs your audience, and looks real nice on a t-shirt. The rest... is up to you.",
+    "tags": [
+      "Logo design",
+      "Brand research",
+      "Moodboards",
+      "Brand guides",
+      "Collateral"
+    ],
+    "fill": "#FD521F",
+    "ink": "#02161E",
+    "art": "/assets/images/icons/service-brand-identity.svg"
+  },
+  {
+    "key": "graphic-design",
+    "num": "03",
+    "name": "Graphic design",
+    "desc": "T-shirts, album covers, campaign graphics, icons or a restaurant menu: let’s make them look beautiful.",
+    "long": "Design matters, plain and simple. When something looks good you get a certain feeling. Whether you need a t-shirt design, album cover, graphics for an upcoming marketing campaign, icons for your website, or a menu for your restaurant, let’s spread the feels and make them look beautiful.",
+    "tags": [
+      "Iconography",
+      "Typography",
+      "Marketing"
+    ],
+    "fill": "#CEAC12",
+    "ink": "#02161E",
+    "art": "/assets/images/icons/service-graphic-design.svg"
+  },
+  {
+    "key": "illustration",
+    "num": "04",
+    "name": "Illustration",
+    "desc": "Photos sometimes don’t get the job done. An eye-catching illustration for your site or newsletter can.",
+    "long": "Photos sometimes don’t get the job done. An eye-catching illustration for your site or newsletter can.",
+    "tags": [
+      "Illustration",
+      "Iconography"
+    ],
+    "fill": "#043D3C",
+    "ink": "#FDF9E7",
+    "art": "/assets/images/icons/service-illustration.svg",
+    "_todo": "TODO(adam): Illustration back copy is a placeholder (it repeats the front line)"
+  },
+  {
+    "key": "design-auditing",
+    "num": "05",
+    "name": "Design auditing",
+    "desc": "Some people call it OCD. I call it consistency. I find the pain points and how to fix them.",
+    "long": "Some people call it OCD. I call it consistency. Effective design will be easy to use, consistent in design, and will engage the end user. I look for pain points throughout your design and put together insight on how to address them.",
+    "tags": [
+      "User testing",
+      "Design analysis",
+      "Consulting"
+    ],
+    "fill": "#B3AB88",
+    "ink": "#02161E",
+    "art": "/assets/images/icons/service-design-auditing.svg"
+  }
+]

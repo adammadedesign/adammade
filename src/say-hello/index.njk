@@ -1,0 +1,133 @@
+---
+layout: layouts/base.njk
+title: Say hello · adammade
+description: Start a project with adammade, a freelance design studio in Chattanooga. Meet the maker, see the experience and read the FAQ.
+css: say-hello
+js: say-hello
+---
+{%- set mottos = [
+  { n: '01', t: 'Overthinking kills progress', c: '#FD521F', back: 'Ship the first sketch, then make it better. Momentum beats perfect.' },
+  { n: '02', t: 'Be forever curious', c: '#CEAC12', back: 'Every project starts with questions. The best ideas hide in the answers.' },
+  { n: '03', t: 'Stoke the fire', c: '#2FB3AE', back: 'Keep the spark fed with side projects, new tools and fresh inspiration.' }
+] -%}
+{%- set plus %}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg>{% endset -%}
+<div class="page" id="top">
+<div class="wrap">
+{%- set hdr = { form: true } %}
+{% include "partials/header.njk" %}
+<main id="main" tabindex="-1">
+
+<section id="say-hello" class="sh-hero" aria-label="Say hello">
+<div class="sh-toprow">
+<img class="sh-mail" src="{{ '/assets/images/3d/3d-mail.webp' | url }}" alt="" aria-hidden="true">
+<div>
+{%- set rt = { label: 'Say hello.', words: [{ key: 'say', text: 'SAY', color: '#2FB3AE' }, { key: 'hello', text: 'HELLO.', color: '#CEAC12' }] } %}
+{% include "partials/roll-title.njk" %}
+</div>
+<div class="sh-side">
+<p class="sh-lead">Let's make something meaningful together. Simple as that.</p>
+<div class="sh-soc">{% include "partials/socials.njk" %}</div>
+</div>
+</div>
+{#- TODO(adam): set the step colours in the Typeform theme (#03252A, #043D3C, #0B6664, then #FD521F on the thank-you screen) so they match the design. -#}
+<div class="tf tf-embed" id="form" aria-label="Project enquiry form">
+<div class="tf-live" data-tf-live="{{ site.typeformId }}"></div>
+<noscript><p class="tf-fallback"><a href="https://form.typeform.com/to/{{ site.typeformId }}">Open the project enquiry form</a></p></noscript>
+</div>
+</section>
+
+<section id="about" class="sh-about" aria-label="Meet the maker">
+<div class="sh-pic" aria-roledescription="carousel" aria-label="Photos of Adam">
+{%- for p in photos %}
+{% img p.src, p.alt, { cls: ('on' if loop.first else ''), sizes: '(max-width: 767px) 100vw, 500px', attrs: 'style="' + p.pos + '" data-cap="' + p.cap + '"' } %}
+{%- endfor %}
+<button type="button" class="sh-pic-hit l" data-cursor="prev" aria-label="Previous photo"></button><button type="button" class="sh-pic-hit r" data-cursor="next" aria-label="Next photo"></button>
+<span class="sh-pic-tag" aria-live="polite">{{ photos[0].cap }}</span>
+</div>
+<div>
+<p class="sh-eyebrow">Meet the maker</p>
+<h2 data-reveal style="--st: 0.03s"><span class="w" style="--i:0">adammade</span> <span class="w" style="--i:1">is</span> <span class="w" style="--i:2">a</span> <span class="w" style="--i:3">freelance</span> <span class="w" style="--i:4">design</span> <span class="w" style="--i:5">studio</span> <span class="w" style="--i:6">in</span> <span class="w o" style="--i:7">Chattanooga.</span></h2>
+<div class="sh-bio">
+<p class="big">I believe good design makes for a better world, and my mission is to help great companies look even better.</p>
+<p>I'm a problem solver who loves turning tricky issues into beautiful user experiences. From tech giants to mom 'n' pops, the goal is always the same: make sure your web or brand experience sparkles.</p>
+<p>Why? Because when your stuff looks good, you feel good. And when you feel good, you do good. That's science.</p>
+</div>
+</div>
+</section>
+{#- TODO(adam): the three motto backs are placeholder copy from the design. -#}
+<div class="mt-grid sh-mottos" aria-label="Mottos">
+{%- for m in mottos %}
+<button class="mt" type="button" data-cursor="button" style="--c: {{ m.c }}"><span class="mt-in"><span class="mt-f mt-front"><span class="tap-plus" aria-hidden="true">{{ plus | safe }}</span><i>{{ m.n }}</i><b>{{ m.t }}</b></span><span class="mt-f mt-back"><span class="tap-plus x" aria-hidden="true">{{ plus | safe }}</span><i>{{ m.n }} · {{ m.t }}</i><span>{{ m.back }}</span></span></span></button>
+{%- endfor %}
+</div>
+
+<section id="experience" class="sh-sec" aria-label="Experience">
+<div class="sh-sec-head"><h2 class="sec-h" data-reveal style="--st: 0.2s"><span class="w" style="--i:0">Experience</span></h2></div>
+<div class="tl-vp">
+<div class="tl-row">
+<div class="tl-fill" aria-hidden="true"></div>
+{%- for c in experience %}
+{%- set toText = 'Present' if c.now else c.to %}
+<div class="tl-item" style="--k: {{ c.k }}">
+<div class="tl-node"><span class="tl-year">{{ c.from }}</span><span class="tl-dot"></span></div>
+<div class="tl-card" data-cursor="plus" role="button" tabindex="0" aria-pressed="false" aria-label="{{ c.co }}, {{ c.role }}, {{ c.from }} to {{ toText }}. Show details.">
+<div class="tl-tilt"><div class="tl-flip">
+<div class="tl-face tl-front">
+<div class="tl-top"><span class="tl-dates">{{ c.from }} — {% if c.now %}<b class="tl-now"><i></i>Present</b>{% endif %}{{ c.to }}</span><span class="tap-plus" aria-hidden="true">{{ plus | safe }}</span></div>
+<h3 class="tl-co">{{ c.co }}</h3>
+<p class="tl-role">{{ c.role }}</p>
+<div class="tl-img">{% img c.img, '', { sizes: '400px', attrs: 'draggable="false"' } %}</div>
+</div>
+<div class="tl-face tl-back">
+<div class="tl-top"><span class="tl-dates">{{ c.from }} — {{ toText }}</span><span class="tap-plus x" aria-hidden="true">{{ plus | safe }}</span></div>
+<h3 class="tl-co">{{ c.co }}</h3>
+<p class="tl-label">What I did</p>
+<p class="tl-long">{{ c.long }}</p>
+<div class="tl-tags">{% for g in c.tags %}<span class="tl-tag">{{ g }}</span>{% endfor %}</div>
+</div>
+</div></div>
+</div>
+</div>
+{%- endfor %}
+</div>
+</div>
+</section>
+
+<section id="awards" class="aw-band" aria-label="Awards">
+<p class="aw-label">Awards &amp; recognition</p>
+<div class="mq">
+<div class="mq-track aw-track">{% include "svg/awards.njk" %}{% include "svg/awards.njk" %}</div>
+<div class="mq-track aw-track" aria-hidden="true">{% include "svg/awards.njk" %}{% include "svg/awards.njk" %}</div>
+</div>
+</section>
+
+<section id="faq" class="sh-sec sh-faq" aria-label="FAQ">
+<div class="sh-sec-head"><h2 class="sec-h" data-reveal style="--st: 0.2s"><span class="w" style="--i:0">FAQ</span></h2>
+<div class="faq-tabs" role="tablist" aria-label="FAQ topics">
+{%- for t in faq -%}
+<button class="faq-tab{% if loop.first %} on{% endif %}" type="button" role="tab" id="faq-tab-{{ loop.index0 }}" aria-controls="faq-panel-{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-cursor="button">{{ t.name }}</button>
+{%- endfor -%}
+</div></div>
+{%- for t in faq %}
+{%- set ti = loop.index0 %}
+<div class="faq-list" role="tabpanel" id="faq-panel-{{ ti }}" aria-labelledby="faq-tab-{{ ti }}"{% if not loop.first %} hidden{% endif %}>
+{%- for q in t.items %}
+<div class="faq-item{% if loop.first %} open{% endif %}"><button class="faq-q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faq-a-{{ ti }}-{{ loop.index0 }}" data-cursor="button"><span>{{ q.q }}</span><span class="faq-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.9" stroke-linecap="round"><path d="M8 2v12M2 8h12"></path></svg></span></button><div class="faq-a" id="faq-a-{{ ti }}-{{ loop.index0 }}"><div><p>{{ q.a }}</p></div></div></div>
+{%- endfor %}
+</div>
+{%- endfor %}
+</section>
+
+<section id="shop" class="sh-shop" aria-label="Shop">
+<div class="sh-sec-head"><h2 class="sec-h" data-reveal style="--st: 0.2s"><span class="w" style="--i:0">Shop</span></h2><p>adammade products and other designed goods.</p></div>
+<div class="shop-grid">
+<a class="shop-card" data-cursor="view" href="https://nativemade.co/" target="_blank" rel="noopener">{% img '/assets/images/shared/nativemade-shop-link.jpg', 'Skateboarder in a NativeMade tee and cap in front of a mural', { sizes: '(max-width: 860px) 100vw, 50vw' } %}<div class="shop-info"><p class="shop-name">NativeMade</p><span class="shop-go"><span style="background: #FD521F"><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span>Shop now</span></div></a>
+<a class="shop-card" data-cursor="view" href="https://cottonbureau.com/people/adam-tetzlaff" target="_blank" rel="noopener">{% img '/assets/images/shared/device.jpg', "Adam's Cotton Bureau shop on a tablet and phone", { sizes: '(max-width: 860px) 100vw, 50vw' } %}<div class="shop-info"><p class="shop-name">Cotton Bureau</p><span class="shop-go"><span style="background: #CEAC12"><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#02161E" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span>Shop now</span></div></a>
+</div>
+</section>
+</main>
+
+{%- set foot = { cta: "Still scrolling?\nLet's just talk.", btn: { href: '#form', label: 'Back to the form', lg: true, form: true, up: true } } %}
+{% include "partials/footer.njk" %}
+</div>
+</div>

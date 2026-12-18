@@ -1,0 +1,82 @@
+import path from "node:path";
+import Image from "@11ty/eleventy-img";
+
+// The preview lives at https://adammadedesign.github.io/adammade/ until launch.
+// After launch, build with ELEVENTY_PATH_PREFIX=/ (npm run build:root) to serve from the root.
+const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/adammade/";
+
+// Raster images (jpg/png) go through eleventy-img: two widths, WebP plus the original format.
+// GIFs, SVGs and the 3D WebP renders are copied as they are (animated GIFs must stay GIFs).
+const RASTER = /\.(jpe?g|png)$/i;
+const IMG_OPTS = {
+  widths: [800, 1600],
+  formats: ["webp", "auto"],
+  outputDir: "_site/assets/img/",
+  urlPath: path.posix.join(pathPrefix, "assets/img/"),
+  filenameFormat(id, src, width, format) {
+    const name = path.basename(src, path.extname(src));
+    return `${name}-${width}w.${format}`;
+  },
+};
+
+const escapeAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+export default function (eleventyConfig) {
+  eleventyConfig.setServerOptions({ domDiff: false });
+
+  for (const dir of ["fonts", "css", "js"]) {
+    eleventyConfig.addPassthroughCopy(`src/assets/${dir}`);
+  }
+  // Non-raster images are served as they are.
+  eleventyConfig.addPassthroughCopy("src/assets/images/**/*.{gif,svg,webp}");
+  eleventyConfig.addPassthroughCopy("src/assets/images/3d/wave.png");
+  eleventyConfig.addWatchTarget("src/assets/");
+
+  // {% img "/assets/images/x.jpg", "Alt text", { cls: "par", sizes: "100vw", eager: true, attrs: 'style="…"' } %}
+  eleventyConfig.addShortcode("img", function (src, alt, opts = {}) {
+    const cls = opts.cls ? ` class="${opts.cls}"` : "";
+    const extra = opts.attrs ? ` ${opts.attrs}` : "";
+    const loading = opts.eager ? ` fetchpriority="high"` : ` loading="lazy" decoding="async"`;
+    const altAttr = ` alt="${escapeAttr(alt)}"`;
+    if (!RASTER.test(src)) {
+      const u = path.posix.join(pathPrefix, src);
+      return `<img src="${u}"${altAttr}${cls}${loading}${extra}>`;
+    }
+    const file = path.join("src", src);
+    Image(file, IMG_OPTS); // generates files in the background
+    const meta = Image.statsSync(file, IMG_OPTS);
+    const fallbackFormat = Object.keys(meta).find((f) => f !== "webp");
+    const fallback = meta[fallbackFormat];
+    const big = fallback[fallback.length - 1];
+    const sizes = opts.sizes || "100vw";
+    const srcset = (list) => list.map((m) => m.srcset).join(", ");
+    return `<picture><source type="image/webp" srcset="${srcset(meta.webp)}" sizes="${sizes}"><img src="${big.url}" srcset="${srcset(fallback)}" sizes="${sizes}" width="${big.width}" height="${big.height}"${altAttr}${cls}${loading}${extra}></picture>`;
+  });
+
+  // Splits text into word spans for the data-reveal animation. "\n" becomes a <br>.
+  eleventyConfig.addFilter("words", function (text) {
+    let i = 0;
+    return String(text)
+      .split("\n")
+      .map((line) =>
+        line
+          .trim()
+          .split(/\s+/)
+          .map((w) => `<span class="w" style="--i:${i++}">${escapeAttr(w)}</span>`)
+          .join(" ")
+      )
+      .join("<br>");
+  });
+
+  eleventyConfig.addFilter("featured", (arr) => arr.filter((p) => p.featured).sort((a, b) => a.featured - b.featured));
+  eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
+  eleventyConfig.addFilter("pillBg", (ink) => (ink === "#02161E" ? "rgba(255,255,255,.24)" : "rgba(253,249,231,.14)"));
+  eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
+
+  return {
+    dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
+    templateFormats: ["njk", "md"],
+    htmlTemplateEngine: "njk",
+    pathPrefix,
+  };
+}

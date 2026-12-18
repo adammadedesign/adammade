@@ -1,0 +1,114 @@
+---
+layout: layouts/base.njk
+title: adammade · Strong design. Built to last.
+css: home
+js: home
+preload:
+  - /assets/images/3d/snow-island.webp
+  - /assets/images/3d/balls.webp
+---
+{%- set featured = projects | featured -%}
+<div class="page" id="page">
+<div class="wrap">
+<div class="hero-stack">
+<section id="top" class="intro" aria-label="Intro">
+<div class="intro-obj" aria-hidden="true">
+<div class="intro-par"><img src="{{ '/assets/images/3d/snow-island.webp' | url }}" alt="" fetchpriority="high"></div>
+<div class="intro-bpar"><img src="{{ '/assets/images/3d/balls.webp' | url }}" alt=""></div>
+</div>
+<div class="intro-w">
+<h1 class="hero-line" aria-label="Strong design. Built to last.">
+{%- set colsHero = ['#FD521F', '#CEAC12', '#2FB3AE', '#B3AB88', '#B3AB88'] -%}
+{%- set wi = 0 -%}
+{%- for ch in 'STRONG DESIGN. BUILT TO LAST.' | list -%}
+<span class="rl" style="--hc:{{ colsHero[wi if wi < 4 else 4] }};--wd:{{ wi }}" aria-hidden="true"><span class="rl-i">{{ ch }}</span></span>
+{%- if ch == ' ' %}{% set wi = wi + 1 %}{% endif -%}
+{%- endfor -%}
+</h1>
+</div>
+<a href="#main" class="scroll-cue" data-cursor="button" aria-label="Scroll to work"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg></span></a>
+</section>
+
+<div class="sheet">
+{%- set hdr = { id: 'work-start', cls: 'intro-head', logoHref: '#top' } %}
+{% include "partials/header.njk" %}
+<main id="main" tabindex="-1">
+<section id="about-intro" class="statement-sec" aria-label="About adammade">
+<p class="statement" data-reveal style="--st: 0.0056s">{{ "adammade is a freelance design studio based in Chattanooga, TN focusing on UI/UX design and branding. I believe that good design makes for a better world, and my mission is to help great companies look even better." | words | safe }}</p>
+</section>
+
+<section id="work" aria-label="Featured work">
+<div class="cols">
+{%- for c in featured %}
+<a class="col" data-cursor="view" data-col="{{ loop.index0 }}" aria-label="{{ c.cta }}: {{ c.name }}" href="{{ c.url | url }}" style="flex: {{ 6 if loop.first else 1 }} 1 0; background: {{ c.bg }}; color: {{ c.ink }}; --a: {{ 1 if loop.first else 0 }}; --b: {{ 1 if loop.first else 0 }}; --c: {{ 1 if loop.first else 0 }}">
+<span class="lc">
+<span class="lc-name">{{ c.name }}</span>
+<span class="lc-num">{{ c.num }}</span>
+</span>
+<div class="lo">
+<div class="lo-head">
+<div class="fade lo-tags">
+{%- for tg in c.colTags %}<span class="pill" style="background: {{ c.ink | pillBg }}">{{ tg }}</span>{% endfor -%}
+</div>
+<div class="mask"><p class="rise lo-name">{{ c.name }}</p></div>
+</div>
+<div class="reveal lo-cover">{% img c.cover, c.name + " project cover", { cls: "par", sizes: "(max-width: 600px) 100vw, 60vw" } %}</div>
+</div>
+</a>
+{%- endfor %}
+</div>
+<div class="more-row">
+<a class="btn btn-dark pill-btn more" data-cursor="button" href="{{ '/work/' | url }}"><span class="pb-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.8" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span><span class="roll"><span>View more work</span></span></a>
+</div>
+</section>
+
+<section aria-label="Clients" class="brands">
+<p class="brands-label">Brands I've designed for</p>
+<div class="mq">
+<div class="mq-track">
+{% include "svg/brands.njk" %}
+</div>
+<div class="mq-track" aria-hidden="true">
+{% include "svg/brands.njk" %}
+</div>
+</div>
+</section>
+
+<section id="services" aria-labelledby="services-h">
+<div class="services-head">
+<h2 id="services-h" class="services-h" data-reveal style="--st: 0.2s"><span class="w" style="--i:0">Services</span></h2>
+</div>
+<div class="arc" aria-roledescription="carousel" aria-label="Services">
+{%- for c in services %}
+<a class="arc-card" href="#{{ c.key }}" id="{{ c.key }}" data-cursor="view" data-arc="{{ loop.index0 }}" aria-label="{{ c.name }}" aria-expanded="false" style="transform: rotate({{ (loop.index0 - 2) * 12 }}deg); --cc: {{ c.fill }}; --ci: {{ c.ink }}; --tp: {{ c.ink | pillBg }}">
+<div class="arc-tilt"><div class="arc-flip">
+<div class="arc-face arc-front"><span class="tap-plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></span><div class="arc-meta"><span class="arc-num">{{ c.num }}</span><h3 style="color: {{ c.fill }}">{{ c.name }}</h3><p class="arc-desc">{{ c.desc }}</p></div>
+<div class="arc-art"><img src="{{ c.art | url }}" alt="" loading="lazy" width="150" height="150"></div></div>
+<div class="arc-face arc-back"><span class="tap-plus x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M8 2v12M2 8h12"></path></svg></span><span class="arc-num">{{ c.num }}</span><h3>{{ c.name }}</h3>{% if c._todo %}<!-- {{ c._todo }} -->{% endif %}<p>{{ c.long }}</p><div class="arc-tags">{% for t in c.tags %}<span class="arc-tag">{{ t }}</span>{% endfor %}</div></div>
+</div></div>
+</a>
+{%- endfor %}
+</div>
+<div class="statement-row">
+<p class="statement" data-reveal style="--st: 0.0056s">{{ "For almost a decade I've partnered with clients to help them more effectively communicate with their audiences through thoughtful design. Whether you are a large or small business I'm here to help you reach your goals." | words | safe }}</p>
+</div>
+</section>
+
+<section id="testimonials" aria-label="Testimonials">
+<div class="deck" data-cursor="shuffle">
+{%- for t in testimonials %}
+{% if t._todo %}<!-- {{ t._todo }} -->{% endif %}
+<figure class="tcard" data-t="{{ loop.index0 }}" style="background: {{ t.bg }}; color: {{ t.ink }}; --ink: {{ t.ink }}" aria-hidden="{{ 'false' if loop.first else 'true' }}"><p class="tq">“{{ t.q }}”</p><p class="tw">{{ t.who }} <span>· {{ t.co }}</span></p></figure>
+{%- endfor %}
+<span class="tcount" aria-live="polite">01 / {{ testimonials.length | pad2 }}</span>
+<button class="shuffle" type="button" data-cursor="button" aria-label="Next testimonial"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v4.5h-4.5"></path></svg></button>
+</div>
+</section>
+</main>
+
+{%- set foot = { cta: "Let's make something meaningful together.\nSimple as that.", st: '0.0286s', btn: { href: ('/say-hello/' | url), lg: true } } %}
+{% include "partials/footer.njk" %}
+</div>
+</div>
+</div>
+</div>

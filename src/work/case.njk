@@ -1,0 +1,101 @@
+---
+layout: layouts/base.njk
+css: case
+js: case
+pagination:
+  data: projects
+  size: 1
+  alias: p
+permalink: "{{ p.url }}"
+eleventyComputed:
+  title: "{{ p.name }} · adammade"
+  description: "{{ p.line }}"
+---
+{%- set c = p.case -%}
+{%- set dark = (p.ink == '#02161E') -%}
+{%- set nx = projects | find('slug', p.next) -%}
+{%- set nxDark = (nx.ink == '#02161E') -%}
+{%- set colIdx = (p.featured - 1) if p.featured else -1 -%}
+<div class="cs-root" id="top" data-col="{{ colIdx }}" style="background: {{ p.bg }}; color: {{ p.ink }}; --cbg: {{ p.bg }}; --ink: {{ p.ink }}; --accent: {{ p.accent }}; --pill: {{ 'rgba(255,255,255,.24)' if dark else 'rgba(253,249,231,.14)' }}; --pill2: {{ 'rgba(255,255,255,.4)' if dark else 'rgba(253,249,231,.24)' }}; --line: {{ 'rgba(2,22,30,.2)' if dark else 'rgba(253,249,231,.2)' }}; --logoF: {{ 'brightness(0) opacity(.86)' if dark else 'none' }}">
+<div class="cs-wrap">
+{%- set hdr = { id: 'work-start', cls: 'intro-head', project: p } %}
+{% include "partials/header.njk" %}
+<main id="main" tabindex="-1">
+<section class="cs-hero" aria-label="{{ p.name }} case study">
+<div class="cs-hero-head">
+<div class="fade cs-kick-row"><span class="cs-kicker">{{ c.kicker }}</span></div>
+<div class="fade cs-pills">{% for t in c.tags %}<span class="cs-pill">{{ t }}</span>{% endfor %}</div>
+<div class="mask cs-title-mask"><h1 class="cs-title rise">{{ p.name }}</h1></div>
+</div>
+<div class="cs-cover reveal">{% img c.hero.src, c.hero.alt, { cls: 'par', eager: true, sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+</section>
+
+{%- if c.statement %}
+<section aria-label="Overview" class="cs-ov">
+<p class="cs-state" data-reveal style="--st: 0.012s">{{ c.statement | words | safe }}</p>
+{%- if c.live %}
+<a class="btn btn-dark cs-live" data-cursor="button" href="{{ c.live }}" target="_blank" rel="noopener"><span class="cs-live-ic"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.8" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"></path></svg></span><span class="roll"><span>View it live</span></span></a>
+{%- endif %}
+</section>
+{%- endif %}
+
+{%- for g in c.gallery %}
+<section class="cs-g" aria-label="{{ g.label }}">
+{%- for it in g.items %}
+{%- set gap = ' style="margin-bottom: 16px"' if not loop.last else '' %}
+{%- if it.type == 'full' %}
+<div class="cs-img" data-img data-par{{ gap | safe }}>{% img it.image.src, it.image.alt, { sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+{%- elif it.type == 'pair' %}
+<div class="cs-pair"{{ gap | safe }}>
+{%- for im in it.images %}
+<div class="cs-img" data-img data-par>{% img im.src, im.alt, { sizes: '(max-width: 767px) 100vw, 680px' } %}</div>
+{%- endfor %}
+</div>
+{%- elif it.type == 'stack' %}
+<div class="cs-stack"{{ gap | safe }}>
+{%- for im in it.images %}
+<div class="stk" style="top: {{ 120 + loop.index0 * 24 }}px"><div class="cs-img">{% img im.src, im.alt, { sizes: '(max-width: 1440px) 100vw, 1376px' } %}<span class="stk-cap">{{ im.cap }}</span></div></div>
+{%- endfor %}
+</div>
+{%- elif it.type == 'text' %}
+<p class="cs-note" data-reveal style="--st: 0.012s"{{ gap | safe }}>{{ it.text | words | safe }}</p>
+{%- endif %}
+{%- endfor %}
+</section>
+{%- endfor %}
+
+{%- if c.logos %}
+<section aria-label="All logos" class="lg-grid">
+{%- for l in c.logos %}
+<figure class="lg-card" data-img>{% img l.a, l.alt, { cls: 'lg-a', sizes: '(max-width: 767px) 50vw, 340px' } %}{% img l.b, '', { cls: 'lg-b', sizes: '(max-width: 767px) 50vw, 340px', attrs: 'aria-hidden="true"' } %}</figure>
+{%- endfor %}
+</section>
+{%- endif %}
+
+{%- if c.quote %}
+<section aria-label="Client review" class="cs-review">
+<figure class="cs-quote" data-img>
+<svg width="96" height="80" viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M0 40V24.6C0 10.9 6.3 2.7 18.9 0l2.4 5.2C14.4 7.4 11 11.6 10.7 18H20v22H0zm27.3 0V24.6C27.3 10.9 33.6 2.7 46.2 0l2.4 5.2C41.7 7.4 38.3 11.6 38 18h9.3v22h-20z"></path></svg>
+<blockquote><p>{{ c.quote.text }}</p></blockquote>
+<figcaption>{{ c.quote.who }} <span>· {{ c.quote.role }}</span></figcaption>
+</figure>
+</section>
+{%- endif %}
+
+<section class="cs-pull" aria-label="Next case study">
+<a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="background: {{ nx.bg }}; color: {{ nx.ink }}">
+<div class="cs-pull-inner"><div class="cs-pull-head">
+<div class="cs-pull-fade"><span class="cs-kicker">{{ nx.case.kicker }}</span></div>
+<div class="cs-pull-fade cs-pills">{% for t in nx.case.tags %}<span class="cs-pill" style="background: {{ 'rgba(255,255,255,.24)' if nxDark else 'rgba(253,249,231,.14)' }}">{{ t }}</span>{% endfor %}</div>
+<div class="mask"><p class="cs-title cs-pull-title">{{ nx.name }}</p></div>
+</div>
+<div class="cs-pull-cover">{% img nx.case.hero.src, '', { sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+</div>
+<div class="cs-pull-peek"><span class="cs-kicker cs-peek-k">Next</span><span class="cs-pull-name">{{ nx.name }}</span><span class="cs-pull-bar"><span></span></span><span class="cs-pull-hint">Keep scrolling</span></div>
+</a>
+</section>
+</main>
+</div>
+
+<div class="cs-open" aria-hidden="true"><div class="cs-open-shape" style="background: {{ p.bg }}"></div></div>
+</div>
