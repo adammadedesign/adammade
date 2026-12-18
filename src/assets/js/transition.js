@@ -1,17 +1,17 @@
-// Page swipe: clicking into a case study sends three colour bars up over the page
-// (orange, gold, then the project's colour). The case page opens covered and the bars
-// carry on up and away to reveal it. Links opt in with data-swipe="<colour>".
+// Page swipe: clicking into a case study sends a bar in the project's colour up over
+// the page. The case page opens covered, the bar carries on up and away, and the
+// hero content rises into place. Links opt in with data-swipe="<colour>".
 import { reduce } from './core.js';
 
 const KEY = 'am-swipe';
 const root = document.documentElement;
 const wrap = document.querySelector('.swipe');
-const STAGGER = 80, DUR = 560;
+const STAGGER = 0, DUR = 560;
 
 const setColour = (c) => { if (wrap && c) wrap.style.setProperty('--swipe-c', c); };
 
 // Arriving: the head script already marked the page as covered. Wait a beat for the
-// first paint, then let the bars leave, top one first.
+// first paint, then let the bar leave.
 export const swiping = root.classList.contains('swipe-in');
 if (swiping && wrap) {
   try { setColour(JSON.parse(sessionStorage.getItem(KEY) || '{}').c); } catch (err) { /* ignore */ }
