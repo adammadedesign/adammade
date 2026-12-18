@@ -373,8 +373,11 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .faq-a p{padding:0 20px 22px;font-size:15px}
 .tl-item{width:min(300px,80vw)}
 .tl-row{--pl:calc((100vw - min(300px,80vw)) / 2)}
-.tl-card{height:460px}
+.tl-card{height:500px}
 .tl-co{font-size:56px}
+.tl-back .tl-co{font-size:48px;margin-top:16px}
+.tl-label{margin:14px 0 6px}
+.tl-long{font-size:16px;line-height:1.45}
 .tl-tilt{transform:none !important}
 .shop-name{font-size:44px}
 .shop-info{left:20px;right:20px;bottom:20px;flex-direction:column;align-items:flex-start;gap:14px}
