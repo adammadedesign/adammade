@@ -1,6 +1,6 @@
 // Experience timeline: the cards sit on a curved drum with the active one front and centre,
-// and a date rail beside them (below on phones). Moving the cursor toward either side rolls
-// the drum that way, dragging spins it with momentum, and the centre card flips for details.
+// and a date rail beside them (below on phones). Dragging or swiping spins the drum with
+// momentum, clicking a side card or a date brings it to the centre, and the centre card flips.
 import { onFrame, reduce } from './core.js';
 import { cursor } from './cursor.js';
 
@@ -13,7 +13,7 @@ export function initTimeline() {
   const marks = [...vp.querySelectorAll('.tl-mark')];
   const n = items.length;
   const last = n - 1;
-  let pos = 0, vel = 0, target = 0, drag = null, just = false, inside = false, act = -1, flipped = -1, tiltEl = null, edge = 0;
+  let pos = 0, vel = 0, target = 0, drag = null, just = false, inside = false, act = -1, flipped = -1, tiltEl = null;
 
   const phone = () => vp.clientWidth <= 600;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -31,13 +31,9 @@ export function initTimeline() {
   };
   const go = (k) => { target = clamp(Math.round(k), 0, last); if (flipped !== -1 && flipped !== target) setFlip(-1); };
 
-  // Cursor near either side rolls the drum: the further out, the faster. The middle is calm,
-  // so the centre card can be hovered and clicked.
+  // Hovering only tilts the centre card; the drum itself moves by dragging.
   vp.addEventListener('mousemove', (e) => {
     inside = true;
-    const b = vp.getBoundingClientRect(), half = geo().w / 2 + 40;
-    const dx = e.clientX - (b.left + b.width / 2), room = b.width / 2 - half;
-    edge = Math.abs(dx) <= half || room <= 0 || phone() || drag ? 0 : Math.sign(dx) * Math.pow(clamp((Math.abs(dx) - half) / room, 0, 1), 1.1);
     const card = act >= 0 ? cards[act] : null, el = card && card.contains(e.target) ? card.querySelector('.tl-tilt') : null;
     if (tiltEl && tiltEl !== el) resetTilt();
     cursor.flip(!!(el && card.classList.contains('flip')));
@@ -46,17 +42,8 @@ export function initTimeline() {
     const px = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5), py = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
     el.style.setProperty('--ry', (px * 12).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
   });
-  vp.addEventListener('mouseleave', () => { inside = false; edge = 0; go(target); resetTilt(); cursor.flip(false); });
+  vp.addEventListener('mouseleave', () => { inside = false; resetTilt(); cursor.flip(false); });
   vp.addEventListener('dragstart', (e) => e.preventDefault());
-
-  // Sideways trackpad swipes turn it too; vertical scrolling is left to the page.
-  let wheelT = 0;
-  vp.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    e.preventDefault(); edge = 0;
-    target = clamp(target + e.deltaX / geo().gap, 0, last);
-    clearTimeout(wheelT); wheelT = setTimeout(() => { wheelT = 0; go(target); }, 140);
-  }, { passive: false });
 
   vp.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('.tl-mark')) return;
@@ -64,7 +51,7 @@ export function initTimeline() {
   });
   vp.addEventListener('pointermove', (e) => {
     const d = drag; if (!d) return; const dx = e.clientX - d.x0;
-    if (!d.moved && Math.abs(dx) > 6) { d.moved = true; edge = 0; resetTilt(); cursor.lock('drag'); vp.classList.add('dragging'); try { vp.setPointerCapture(d.id); } catch (err) { /* ignore */ } }
+    if (!d.moved && Math.abs(dx) > 6) { d.moved = true; resetTilt(); cursor.lock('drag'); vp.classList.add('dragging'); try { vp.setPointerCapture(d.id); } catch (err) { /* ignore */ } }
     if (!d.moved) return;
     const now = performance.now(), dt = Math.max(1, now - d.lt);
     d.v = d.v * 0.6 + ((e.clientX - d.lx) / dt) * 0.4; d.lx = e.clientX; d.lt = now;
@@ -104,9 +91,7 @@ export function initTimeline() {
   marks.forEach((m) => m.addEventListener('click', () => go(+m.dataset.i)));
 
   onFrame((now, dt) => {
-    // Edge rolling: up to six cards a second, settling on a card once the cursor eases off.
-    if (edge && !drag) target = clamp(target + edge * 6 * dt, 0, last);
-    else if (!drag && Math.abs(target - Math.round(target)) > 0.001 && !wheelT) target = Math.round(target);
+    if (!drag && Math.abs(target - Math.round(target)) > 0.001) target = Math.round(target);
     if (reduce) { pos = target; vel = 0; }
     else if (drag && drag.moved) { const np = pos + (target - pos) * (1 - Math.exp(-dt * 28)); vel = (np - pos) / dt; pos = np; }
     else {
@@ -144,7 +129,7 @@ export function initTimeline() {
       resetTilt();
       if (flipped !== -1 && flipped !== k) setFlip(-1);
     }
-    const still = !drag && !edge && Math.abs(target - pos) < 0.02;
+    const still = !drag && Math.abs(target - pos) < 0.02;
     if (still) vp.classList.add('still'); else { vp.classList.remove('still'); if (tiltEl) resetTilt(); }
   });
 }
