@@ -159,3 +159,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .site-head::before{content:"";position:absolute;top:0;bottom:-28px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(to bottom,var(--hdr-bg,var(--bg)) 0,var(--hdr-bg,var(--bg)) 68%,transparent);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:-1}
 .site-head.stuck::before{opacity:1}
 @media (prefers-reduced-motion:reduce){.site-head::before{transition:none}}
+/* Footer wordmark letter roll: a full 1em window so the tall caps aren't clipped */
+.foot-big .rl{height:1em}
+.foot-big .rl-i{line-height:1;text-shadow:0 1em var(--hc,var(--orange))}
+.foot-big .rl.on .rl-i{transform:translateY(-1em)}

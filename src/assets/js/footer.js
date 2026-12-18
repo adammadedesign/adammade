@@ -1,4 +1,6 @@
-// Giant ADAMMADE wordmark: sized to fill the content width exactly.
+// Giant ADAMMADE wordmark: sized to fill the content width exactly; letters roll to colour near the cursor.
+import { initLetterRoll } from './letter-roll.js';
+
 export function initFooter() {
   // Keep the copyright year current between deploys.
   const yr = document.querySelector(".foot-year");
@@ -21,9 +23,13 @@ export function initFooter() {
     ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     const m = ctx.measureText(txt);
     if (!m.fontBoundingBoxAscent) return;
-    const lh = parseFloat(cs.lineHeight), pt = parseFloat(cs.paddingTop);
-    const base = pt + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
-    const top = base - m.actualBoundingBoxAscent, bot = el.offsetHeight - (base + m.actualBoundingBoxDescent);
+    // Measure from the first letter's line box (the letters are split for the roll effect).
+    el.style.marginTop = el.style.marginBottom = '0px';
+    const li = el.querySelector('.rl-i') || el.firstElementChild;
+    const lr = li.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const lh = parseFloat(getComputedStyle(li).lineHeight) || lr.height;
+    const base = lr.top - er.top + (lh - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+    const top = base - m.actualBoundingBoxAscent, bot = er.height - (base + m.actualBoundingBoxDescent);
     el.style.marginTop = (-top).toFixed(1) + 'px'; el.style.marginBottom = (-bot).toFixed(1) + 'px';
     const g = Math.round(Math.min(88, Math.max(36, innerWidth * 0.06))) + 'px';
     p.style.marginTop = '0px'; p.style.paddingTop = g; p.style.paddingBottom = g;
@@ -32,4 +38,6 @@ export function initFooter() {
   fit(); setTimeout(fit, 400);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('resize', fit);
+  const letters = [...el.querySelectorAll('.rl')];
+  initLetterRoll(letters, () => el.getBoundingClientRect(), () => el.classList.contains('in'), () => letters[0].getBoundingClientRect().width * 1.3);
 }

@@ -2,7 +2,7 @@
 <footer id="contact" class="site-foot">
 <div class="foot">
 <div class="foot-cta-wrap"><div class="foot-cta"><div class="cta-art" aria-hidden="true"><img class="cta-l" src="{{ '/assets/images/3d/cta-left.webp' | url }}" alt="" loading="lazy"><img class="cta-r" src="{{ '/assets/images/3d/cta-right.webp' | url }}" alt="" loading="lazy"></div><p class="foot-cta-h" data-reveal style="--st: {{ foot.st or '0.05s' }}">{{ foot.cta | words | safe }}</p>{% set hb = foot.btn %}{% include "partials/hello-btn.njk" %}</div></div>
-<div class="foot-big-wrap"><p class="foot-big" data-reveal aria-hidden="true"><span>adammade</span></p></div>
+<div class="foot-big-wrap"><p class="foot-big" data-reveal aria-hidden="true"><span>{% set fcols = ["#FD521F","#CEAC12","#2FB3AE","#FD521F","#CEAC12","#2FB3AE","#FD521F","#CEAC12"] %}{% for ch in "adammade" %}<span class="rl" style="--hc:{{ fcols[loop.index0] }}"><span class="rl-i">{{ ch }}</span></span>{% endfor %}</span></p></div>
 <div class="foot-bottom"><span>© <span class="foot-year">{{ year }}</span> adammade · Chattanooga, TN</span><a class="foot-logo" href="#top" data-cursor="button" aria-label="Back to top"><img src="{{ '/assets/images/brand/am-badge-light.svg' | url }}" alt="" width="96" height="96" loading="lazy"></a><div class="foot-soc">{% include "partials/socials.njk" %}</div></div>
 </div>
 </footer>

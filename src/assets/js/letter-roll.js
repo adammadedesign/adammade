@@ -2,10 +2,11 @@
 import { pointer, onFrame, reduce } from './core.js';
 
 // letters: .rl spans; area(): the box the cursor must be in; active(): extra condition
-export function initLetterRoll(letters, area, active = () => true) {
+// radius: how far from the cursor letters roll (px), or a function returning it
+export function initLetterRoll(letters, area, active = () => true, radius = 120) {
   if (!letters.length || reduce) return;
-  const R = 120;
   onFrame(() => {
+    const R = typeof radius === 'function' ? radius() : radius;
     let live = pointer.pm && performance.now() - pointer.lastMove < 2500 && active();
     if (live) { const b = area(); live = pointer.tx >= b.left && pointer.tx <= b.right && pointer.ty >= b.top && pointer.ty <= b.bottom; }
     for (const el of letters) {
