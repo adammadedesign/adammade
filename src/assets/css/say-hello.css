@@ -400,3 +400,7 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .tl-now i{width:6px;height:6px;margin-top:-2px}
 .tl-vp.still .tl-card.act .tl-front .tl-dates,.tl-back .tl-dates{background:rgba(2,22,30,.12);color:var(--bg)}
 .sh-eyebrow::before{display:none}
+/* Section titles rise in with the same springy word-up as the homepage hero */
+.rise-h[data-reveal] .w{opacity:0;transform:translateY(100%);transition:none}
+.rise-h[data-reveal].in .w{animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){.rise-h[data-reveal] .w{opacity:1;transform:none;animation:none}}
