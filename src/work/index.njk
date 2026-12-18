@@ -19,7 +19,7 @@ js: work
 <p class="sh-lead">Every project, newest first. The homepage has the highlights. This is the whole shelf.</p>
 <div class="faq-tabs wg-tabs" role="toolbar" aria-label="Filter projects">
 {%- for c in cats -%}
-<button class="faq-tab{% if loop.first %} on{% endif %}" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-cursor="button" data-filter="{{ c[0] }}">{{ c[1] }}<span class="wg-n" data-count="{{ c[0] }}"></span></button>
+<button class="faq-tab{% if loop.first %} on{% endif %}" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-cursor="button" data-filter="{{ c[0] }}"><span class="roll"><span>{{ c[1] }}</span></span><span class="wg-n" data-count="{{ c[0] }}"></span></button>
 {%- endfor -%}
 </div>
 </div>
