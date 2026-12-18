@@ -1,6 +1,5 @@
 import { pointer, onFrame, reduce } from '../core.js';
 import '../cursor.js';
-import '../header.js';
 import '../transition.js';
 import { initReveal } from '../reveal.js';
 import { initFooter } from '../footer.js';
