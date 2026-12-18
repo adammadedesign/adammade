@@ -981,8 +981,8 @@
         "Illustration"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/alt-route-meals.jpg",
-        "alt": "Alt Route Meals project cover"
+        "src": "/assets/images/work/alt-route-meals/logo-image.jpeg",
+        "alt": "Alt Route Meals wordmark over a hiker on a rocky ridge at sunrise"
       },
       "statement": "High quality trail meals designed to fuel exploration call for a brand that is up for the adventure.",
       "gallery": [
@@ -1029,19 +1029,6 @@
                   "altTodo": true
                 }
               ]
-            }
-          ]
-        },
-        {
-          "label": "Alt Route Meals",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/alt-route-meals/logo-image.jpeg",
-                "alt": "Alt Route Meals: project image 5",
-                "altTodo": true
-              }
             }
           ]
         },
