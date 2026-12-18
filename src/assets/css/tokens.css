@@ -19,7 +19,7 @@
 @font-face{font-family:"IP Expanded";src:url(../fonts/italianplateno1expanded-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IP Expanded";src:url(../fonts/italianplateno1expanded-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 html{-webkit-text-size-adjust:100%}
-.page{min-height:100vh;background:var(--bg);color:var(--off-white);font-family:'IP Expanded',system-ui,sans-serif;font-size:16px;line-height:1.55}
+.page{min-height:100vh;overflow-x:clip;background:var(--bg);color:var(--off-white);font-family:'IP Expanded',system-ui,sans-serif;font-size:16px;line-height:1.55}
 .wrap{max-width:1440px;margin:0 auto;padding:0 32px;box-sizing:border-box}
 picture{display:contents}
 .skip{position:absolute;left:16px;top:-60px;z-index:2000;padding:12px 18px;border-radius:999px;background:var(--off-white);color:var(--bg);font-weight:500}

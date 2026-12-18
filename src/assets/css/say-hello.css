@@ -385,3 +385,12 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .foot-bottom{padding:16px 20px 0}
 .fsoc{padding:0 12px}
 }
+/* ---------- Typeform embed inside the form card ---------- */
+.tf-embed{padding:0;min-height:600px}
+.tf-live{flex:1;display:flex;flex-direction:column;min-height:600px}
+.tf-live>*,.tf-live .tf-v1-widget{flex:1;display:flex;flex-direction:column;width:100%;min-height:600px;height:auto !important}
+.tf-live iframe{display:block;flex:1;width:100%;min-height:600px;border:0;border-radius:inherit}
+.tf-fallback{margin:auto;padding:44px;font-size:18px}
+.tf-fallback a{color:var(--off-white);text-decoration:underline}
+@media (max-width:600px){.tf-embed,.tf-live,.tf-live>*,.tf-live .tf-v1-widget,.tf-live iframe{min-height:520px}}
+.faq-list[hidden]{display:none}
