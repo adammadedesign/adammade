@@ -26,17 +26,8 @@ export function initArc() {
     const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
     el.style.setProperty('--ry', (px * 12).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
   };
-  arc.addEventListener('mousemove', (e) => {
-    tilt(e);
-    if (drag) return; const r = arc.getBoundingClientRect();
-    const cx = r.left + r.width / 2, half = 215, x = e.clientX;
-    if (Math.abs(x - cx) <= half) { zone = 'band'; wait = false; return; }
-    if (wait) return;
-    const side = x < cx ? 'L' : 'R';
-    if (zone !== side) { zone = side; k0 = T; entry = side === 'L' ? cx - half : cx + half; steps = 0; }
-    steps = Math.max(steps, 1 + Math.floor(Math.abs(x - entry) / 170));
-    T = k0 + (side === 'L' ? -steps : steps);
-  });
+  // The cards only move by dragging (or keys and clicks); hovering just tilts the card.
+  arc.addEventListener('mousemove', (e) => { tilt(e); });
   arc.addEventListener('mouseleave', () => { zone = null; wait = false; tilt({ target: arc }); });
   arc.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x0: e.clientX, t0: T, lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId }; });
   arc.addEventListener('pointermove', (e) => {
