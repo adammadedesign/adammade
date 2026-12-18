@@ -23,7 +23,7 @@
     "cta": "View case study",
     "accent": "#2FB3AE",
     "case": {
-      "kicker": "Case study 04 · 2023",
+      "kicker": "Case study · 2023",
       "tags": [
         "Branding"
       ],
@@ -31,7 +31,7 @@
         "src": "/assets/images/work/covers/studioscopic.jpg",
         "alt": "StudioScopic logo and wordmark on a purple gradient"
       },
-      "statement": "We revamped StudioScopic's brand with a sleek, modern style to better communicate their 3D, animation, and visual production services.",
+      "statement": "I revamped StudioScopic's brand with a sleek, modern style to better communicate their 3D, animation, and visual production services.",
       "live": "https://www.studioscopicimagery.com/",
       "gallery": [
         {
@@ -84,7 +84,7 @@
               "images": [
                 {
                   "src": "/assets/images/work/studioscopic/ss-5.jpg",
-                  "alt": "StudioScopic colour palette: Sunrise, Orange Peel, Golden Hour, Purple Haze, Storm"
+                  "alt": "StudioScopic color palette: Sunrise, Orange Peel, Golden Hour, Purple Haze, Storm"
                 },
                 {
                   "src": "/assets/images/work/studioscopic/ss-6.jpg",
@@ -145,7 +145,7 @@
     "cta": "View case study",
     "accent": "#2FB3AE",
     "case": {
-      "kicker": "Case study 01 · 2022",
+      "kicker": "Case study · 2022",
       "tags": [
         "Design audit",
         "UI/UX",
@@ -171,7 +171,7 @@
           ]
         },
         {
-          "label": "Components and colour",
+          "label": "Components and color",
           "items": [
             {
               "type": "pair",
@@ -182,7 +182,7 @@
                 },
                 {
                   "src": "/assets/images/work/self-walk-imaging/selfwalk-3.jpeg",
-                  "alt": "Self Walk colour palette: Bone, Charleston Green, Eerie Black, Rust and Orange"
+                  "alt": "Self Walk color palette: Bone, Charleston Green, Eerie Black, Rust and Orange"
                 }
               ]
             }
@@ -248,7 +248,7 @@
       "quote": {
         "text": "Highly recommend Adam! He did an amazing job with our designs and is gifted in explaining his train of thought and overall vision for the project. He nailed every timeline we set and we could not be happier with the results. Look no further than adammade.",
         "who": "Matt Henley",
-        "role": "Founder, Self Walk"
+        "role": "Founder, Self Walk Imaging"
       }
     },
     "prev": "logos",
@@ -260,8 +260,8 @@
     "year": "2022",
     "tags": [
       "Branding",
-      "Web",
-      "Icons"
+      "Web design",
+      "Iconography"
     ],
     "cat": [
       "brand",
@@ -283,7 +283,7 @@
     "cta": "View case study",
     "accent": "#FD521F",
     "case": {
-      "kicker": "Case study 02 · 2022",
+      "kicker": "Case study · 2022",
       "tags": [
         "Branding",
         "Web design",
@@ -293,7 +293,7 @@
         "src": "/assets/images/shared/banner-v3.jpg",
         "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
       },
-      "statement": "Pie Hole Marketing needed a facelift... Well, more like a lip job. We helped them refresh their brand by modernizing their mark and leaning into the playfulness of their name.",
+      "statement": "Pie Hole Marketing needed a facelift... Well, more like a lip job. I helped them refresh their brand by modernizing their mark and leaning into the playfulness of their name.",
       "live": "https://www.pieholemarketing.com/",
       "gallery": [
         {
@@ -350,7 +350,7 @@
                 },
                 {
                   "src": "/assets/images/work/pie-hole-marketing/selfwalk-colors.jpeg",
-                  "alt": "Pie Hole colour palette: Soda, Raisin Black, Denim, Light Denim, Sweet Tooth, Bubble Gum"
+                  "alt": "Pie Hole color palette: Soda, Raisin Black, Denim, Light Denim, Sweet Tooth, Bubble Gum"
                 }
               ]
             }
@@ -462,9 +462,9 @@
     "name": "NativeMade",
     "year": "2022",
     "tags": [
+      "Web design",
       "Branding",
-      "Web",
-      "Apparel"
+      "Illustration"
     ],
     "cat": [
       "brand",
@@ -486,7 +486,7 @@
     "cta": "View case study",
     "accent": "#CEAC12",
     "case": {
-      "kicker": "Case study 03 · 2022",
+      "kicker": "Case study · 2022",
       "tags": [
         "Web design",
         "Branding",
@@ -560,13 +560,13 @@
           ]
         },
         {
-          "label": "Colour palette",
+          "label": "Color palette",
           "items": [
             {
               "type": "full",
               "image": {
                 "src": "/assets/images/work/nativemade/nm-colors.jpeg",
-                "alt": "NativeMade colour palette: Rock City, Cardboard Hill, Chattanooga, Walnut Street"
+                "alt": "NativeMade color palette: Rock City, Cardboard Hill, Chattanooga, Walnut Street"
               }
             }
           ]
@@ -682,7 +682,7 @@
     "year": "2022",
     "tags": [
       "Branding",
-      "Packaging"
+      "Package design"
     ],
     "cat": [
       "brand",
@@ -958,7 +958,8 @@
     "year": "2021",
     "tags": [
       "Branding",
-      "Packaging"
+      "Marketing",
+      "Illustration"
     ],
     "cat": [
       "brand",
@@ -1092,7 +1093,7 @@
         }
       ],
       "quote": {
-        "text": "...I wanted a more elevated, timeless and professional look. Adam was very receptive to what I was going for. I trusted his process and we ended with a final design that I am super happy with! Adam was a great communicator and he turned this project around in record time with a tight deadline. I would highly recommend him to anyone who is looking for the next level of their image. Keep up the great work Adam!",
+        "text": "I wanted a more elevated, timeless and professional look. Adam was very receptive to what I was going for. I trusted his process and we ended with a final design that I am super happy with!",
         "who": "Hope Westall",
         "role": "Founder, Alt Route Meals"
       }
@@ -1340,7 +1341,8 @@
     "name": "Brown Academy",
     "year": "2020",
     "tags": [
-      "Branding"
+      "Branding",
+      "Marketing"
     ],
     "cat": [
       "brand"
@@ -1454,8 +1456,9 @@
     "name": "Ultracart",
     "year": "2020",
     "tags": [
-      "Web",
-      "UI/UX"
+      "Web design",
+      "Marketing",
+      "Illustration"
     ],
     "cat": [
       "web",
@@ -1566,8 +1569,8 @@
     "name": "Listerhill Credit Union",
     "year": "2018",
     "tags": [
-      "Web",
-      "Icons"
+      "Web design",
+      "Iconography"
     ],
     "cat": [
       "web"
@@ -1681,9 +1684,7 @@
     "name": "Logos",
     "year": "Ongoing",
     "tags": [
-      "Marks",
-      "Badges",
-      "Wordmarks"
+      "Marks, badges and wordmarks"
     ],
     "cat": [
       "brand"

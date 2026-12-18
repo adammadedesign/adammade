@@ -158,3 +158,4 @@
 .cs-peek-k{opacity:.8}
 .cs-note{margin:96px 0;max-width:1100px;font-family:'League Gothic','IP Condensed',sans-serif;font-weight:400;font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:.4px;text-transform:uppercase}
 @media (max-width:600px){.cs-ov{padding-top:64px}.cs-review{padding-top:80px}.cs-note{margin:64px 0;font-size:30px}}
+.cs-root.cs-dark{--hdr-bg:var(--bg) !important}

@@ -22,6 +22,7 @@ html{-webkit-text-size-adjust:100%}
 .page{min-height:100vh;overflow-x:clip;background:var(--bg);color:var(--off-white);font-family:'IP Expanded',system-ui,sans-serif;font-size:16px;line-height:1.55}
 .wrap{max-width:1440px;margin:0 auto;padding:0 32px;box-sizing:border-box}
 picture{display:contents}
+picture>source{display:none}
 .skip{position:absolute;left:16px;top:-60px;z-index:2000;padding:12px 18px;border-radius:999px;background:var(--off-white);color:var(--bg);font-weight:500}
 .skip:focus{top:16px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

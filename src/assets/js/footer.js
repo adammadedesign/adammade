@@ -1,5 +1,8 @@
 // Giant ADAMMADE wordmark: sized to fill the content width exactly.
 export function initFooter() {
+  // Keep the copyright year current between deploys.
+  const yr = document.querySelector(".foot-year");
+  if (yr) yr.textContent = String(new Date().getFullYear());
   const el = document.querySelector('.foot-big');
   if (!el) return;
   const fit = () => {

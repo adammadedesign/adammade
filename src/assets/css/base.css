@@ -155,3 +155,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 .foot-bottom{padding:16px 20px 0}
 .fsoc{padding:0 12px}
 }
+/* Header backdrop: fades in once the sticky header is pinned and the page has scrolled */
+.site-head::before{content:"";position:absolute;top:0;bottom:-28px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(to bottom,var(--hdr-bg,var(--bg)) 0,var(--hdr-bg,var(--bg)) 68%,transparent);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:-1}
+.site-head.stuck::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.site-head::before{transition:none}}
