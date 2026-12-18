@@ -88,6 +88,9 @@ preload:
 </div></div>
 </a>
 {%- endfor %}
+<div class="arc-dots" role="group" aria-label="Choose a service">
+{%- for c in services %}<button class="arc-dot" type="button" data-i="{{ loop.index0 }}" aria-label="{{ c.name }}" data-cursor="button"></button>{% endfor -%}
+</div>
 </div>
 <div class="statement-row">
 <p class="statement" data-reveal style="--st: 0.0056s">{{ "I've been designing since 2012. Big company, small shop, idea on a napkin. If it's interesting, I'm in." | words | safe }}</p>

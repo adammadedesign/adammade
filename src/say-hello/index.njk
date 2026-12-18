@@ -69,7 +69,7 @@ js: say-hello
 {%- for c in experience %}
 {% if c._todo %}<!-- {{ c._todo }} -->{% endif %}
 {%- set toText = 'Present' if c.now else c.to %}
-<div class="tl-item" style="--k: {{ c.k }}">
+<div class="tl-item" style="--k: {{ c.k }}; --ki: {{ c.ki }}">
 <div class="tl-card" data-cursor="plus" role="button" tabindex="0" aria-pressed="false" aria-label="{{ c.co }}, {{ c.role }}, {{ c.from }} to {{ toText }}. Show details.">
 <div class="tl-tilt"><div class="tl-flip">
 <div class="tl-face tl-front">

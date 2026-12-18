@@ -16,6 +16,7 @@
 }
 /* "IP Condensed" renders Italian Plate No2 Extracondensed, as in the approved prototypes. */
 @font-face{font-family:"IP Condensed";src:url(../fonts/italianplateno2extracondensed-regular.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"League Gothic";src:url(../fonts/leaguegothic-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IP Expanded";src:url(../fonts/italianplateno1expanded-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IP Expanded";src:url(../fonts/italianplateno1expanded-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 html{-webkit-text-size-adjust:100%}
