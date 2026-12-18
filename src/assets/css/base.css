@@ -166,3 +166,10 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit}
 @media (prefers-reduced-motion:reduce){.swipe{display:none}}
 /* Tabs roll their label on hover, like the Say hello button */
 .faq-tab:hover .roll>span{transform:translateY(-1.4em)}
+/* Logo hover: the wordmark flips over to the AM badge from the footer, with a springy settle */
+.site-logo{perspective:600px}
+.logo-flip{position:relative;display:block;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.logo-flip>.logo-glass,.logo-flip>.logo-badge{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.logo-badge{position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%) rotateX(180deg)}
+.site-logo:hover .logo-flip,.site-logo:focus-visible .logo-flip{transform:rotateX(180deg)}
+@media (prefers-reduced-motion:reduce){.site-logo:hover .logo-flip,.site-logo:focus-visible .logo-flip{transform:none}}
