@@ -80,20 +80,6 @@ mts.forEach((m) => m.addEventListener('click', () => {
 
 initTimeline();
 
-// Awards marquee speeds up while the page scrolls past it.
-const band = document.querySelector('.aw-band');
-if (band) {
-  const anims = [];
-  band.querySelectorAll('.aw-track').forEach((el) => { if (el.getAnimations) anims.push(...el.getAnimations()); });
-  let last = null, v = 0, rate = 1, shown = 1;
-  onFrame(() => {
-    const top = band.getBoundingClientRect().top; const dy = last === null ? 0 : Math.abs(top - last); last = top;
-    v = v * 0.9 + dy * 0.1; const target = reduce ? 1 : 1 + Math.min(7, v * 0.35);
-    rate += (target - rate) * 0.15;
-    if (Math.abs(rate - shown) > 0.02) { shown = rate; anims.forEach((a) => { a.playbackRate = rate; }); }
-  });
-}
-
 // FAQ: tabs switch topics; one answer open at a time.
 const tabs = [...document.querySelectorAll('.faq-tab')];
 const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));

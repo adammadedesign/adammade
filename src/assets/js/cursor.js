@@ -33,7 +33,7 @@ if (el && finePointer) {
     const dx = pointer.tx - cx; vx = vx * 0.85 + dx * 0.15;
     const d = vx < -1.5 ? 'left' : vx > 1.5 ? 'right' : null;
     if (d && el.getAttribute('data-dir') !== d) el.setAttribute('data-dir', d);
-    cx += (pointer.tx - cx) * 0.22; cy += (pointer.ty - cy) * 0.22;
+    cx += (pointer.tx - cx) * 0.42; cy += (pointer.ty - cy) * 0.42;
     el.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
   });
 } else if (el) {

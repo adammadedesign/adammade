@@ -37,7 +37,7 @@ export function initTimeline() {
     inside = true;
     const b = vp.getBoundingClientRect(), half = geo().w / 2 + 40;
     const dx = e.clientX - (b.left + b.width / 2), room = b.width / 2 - half;
-    edge = Math.abs(dx) <= half || room <= 0 || phone() || drag ? 0 : Math.sign(dx) * Math.pow(clamp((Math.abs(dx) - half) / room, 0, 1), 1.4);
+    edge = Math.abs(dx) <= half || room <= 0 || phone() || drag ? 0 : Math.sign(dx) * Math.pow(clamp((Math.abs(dx) - half) / room, 0, 1), 1.1);
     const card = act >= 0 ? cards[act] : null, el = card && card.contains(e.target) ? card.querySelector('.tl-tilt') : null;
     if (tiltEl && tiltEl !== el) resetTilt();
     cursor.flip(!!(el && card.classList.contains('flip')));
@@ -104,13 +104,13 @@ export function initTimeline() {
   marks.forEach((m) => m.addEventListener('click', () => go(+m.dataset.i)));
 
   onFrame((now, dt) => {
-    // Edge rolling: up to four cards a second, settling on a card once the cursor eases off.
-    if (edge && !drag) target = clamp(target + edge * 4 * dt, 0, last);
+    // Edge rolling: up to six cards a second, settling on a card once the cursor eases off.
+    if (edge && !drag) target = clamp(target + edge * 6 * dt, 0, last);
     else if (!drag && Math.abs(target - Math.round(target)) > 0.001 && !wheelT) target = Math.round(target);
     if (reduce) { pos = target; vel = 0; }
     else if (drag && drag.moved) { const np = pos + (target - pos) * (1 - Math.exp(-dt * 28)); vel = (np - pos) / dt; pos = np; }
     else {
-      const w = 11, a = w * w * (target - pos) - 2 * w * vel; vel += a * dt; pos += vel * dt;
+      const w = 15, a = w * w * (target - pos) - 2 * w * vel; vel += a * dt; pos += vel * dt;
       if (Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.005) { pos = target; vel = 0; }
     }
 
