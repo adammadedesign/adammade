@@ -34,6 +34,7 @@ js: say-hello
 </section>
 
 <section id="about" class="sh-about" aria-label="Meet the maker">
+<div class="sh-pic-wrap">
 <div class="sh-pic" aria-roledescription="carousel" aria-label="Photos of Adam">
 {%- for p in photos %}
 {% if p._todo %}<!-- {{ p._todo }} -->{% endif %}
@@ -41,6 +42,10 @@ js: say-hello
 {%- endfor %}
 <button type="button" class="sh-pic-hit l" data-cursor="prev" aria-label="Previous photo"></button><button type="button" class="sh-pic-hit r" data-cursor="next" aria-label="Next photo"></button>
 <span class="sh-pic-tag" aria-live="polite">{{ photos[0].cap }}</span>
+</div>
+<div class="sh-pic-ind" role="group" aria-label="Choose a photo">
+{%- for p in photos %}<button type="button" class="sh-pic-dot{{ ' on' if loop.first }}" data-i="{{ loop.index0 }}" data-cursor="button" aria-label="Photo {{ loop.index }}: {{ p.cap }}"{{ ' aria-current="true"' if loop.first }}></button>{% endfor %}
+</div>
 </div>
 <div>
 <p class="sh-eyebrow">Meet the maker</p>

@@ -128,6 +128,14 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .sh-pic img.on{opacity:1;z-index:2;transform:scale(1);animation:picIn .9s cubic-bezier(.19,1,.22,1) both}
 @keyframes picIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.sh-pic img.on{animation:none}.sh-pic img{transition:none}}
+/* Dashes under the photo; the current photo's dash is white (same as the services cards). */
+.sh-pic-wrap{display:flex;flex-direction:column;align-items:center;gap:36px;min-width:0}
+.sh-pic-wrap .sh-pic{width:100%}
+.sh-pic-ind{display:flex;gap:6px}
+.sh-pic-dot{width:36px;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.sh-pic-dot::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:rgba(253,249,231,.18);transition:background .3s ease}
+.sh-pic-dot.on::before{background:var(--off-white)}
+.sh-pic-dot:focus-visible{outline:2px solid var(--off-white);outline-offset:2px;border-radius:4px}
 .sh-pic-hit{position:absolute;top:0;bottom:0;width:50%;z-index:2;border:0;padding:0;margin:0;background:transparent;cursor:pointer}
 .sh-pic-hit.l{left:0;cursor:w-resize}
 .sh-pic-hit.r{right:0;cursor:e-resize}
@@ -212,7 +220,7 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .sh-sec-head.sh-sec-head-c{justify-content:center;align-items:center;text-align:center}
 .sh-shop .sec-h{font-size:150px}
 @media (max-width:1100px){.sh-about{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px}.tf{padding:36px 28px 28px}.tf-help,.tf-act,.tf-ch,.tf-err{margin-left:0}.tf-in{width:100%;margin-left:0}.tf-q{font-size:22px}.sh-pic{--rz:-1.5deg}.mt{height:240px}.mt-front b{font-size:48px}.mt-back{font-size:18px}}
-@media (max-width:767px){.sh-about{grid-template-columns:1fr;gap:48px}.sh-toprow{flex-direction:column;align-items:flex-start;gap:24px}.sh-about{margin-top:112px}.sh-h{font-size:min(260px,24vw)}.sh-pic{max-width:440px}.mt-grid{grid-template-columns:1fr}.mt{height:180px}}
+@media (max-width:767px){.sh-about{grid-template-columns:1fr;gap:48px}.sh-toprow{flex-direction:column;align-items:flex-start;gap:24px}.sh-about{margin-top:112px}.sh-h{font-size:min(260px,24vw)}.sh-pic,.sh-pic-wrap{max-width:440px}.mt-grid{grid-template-columns:1fr}.mt{height:180px}}
 .tf-nav button.off{opacity:.45;cursor:default}
 /* --- interactive pass --- */
 .sh-roll{line-height:.9}
@@ -353,7 +361,7 @@ textarea.tf-in{resize:none;height:120px;font-size:22px}
 .tf-in{font-size:22px;width:100%;margin-left:0}
 .tf-help,.tf-act,.tf-ch,.tf-err{margin-left:0}
 .sh-about{margin-top:88px;gap:40px}
-.sh-pic{max-width:none;transform:none !important;border-radius:24px !important}
+.sh-pic{max-width:none;transform:none !important;border-radius:24px !important}.sh-pic-wrap{max-width:none}
 .sh-pic-tag{transform:none !important}
 .mt-grid,.mt-grid.sh-mottos{grid-template-columns:1fr !important;gap:12px;margin-top:56px}
 .mt-grid.sh-mottos{margin-top:96px}

@@ -48,15 +48,18 @@ const pic = document.querySelector('.sh-pic');
 if (pic) {
   const imgs = [...pic.querySelectorAll('img')];
   const tag = pic.querySelector('.sh-pic-tag');
+  const dots = [...document.querySelectorAll('.sh-pic-dot')];
   let i = 0, held = false, timer = 0;
   const go = (n) => {
     const nx = ((n % imgs.length) + imgs.length) % imgs.length; if (nx === i) return;
     imgs.forEach((im, k) => { im.classList.toggle('on', k === nx); im.classList.toggle('was', k === i); });
     i = nx; tag.textContent = imgs[i].dataset.cap;
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   };
   const kick = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!held) go(i + 1); }, 4200); };
   pic.querySelector('.sh-pic-hit.l').addEventListener('click', () => { go(i - 1); kick(); });
   pic.querySelector('.sh-pic-hit.r').addEventListener('click', () => { go(i + 1); kick(); });
+  dots.forEach((d) => d.addEventListener('click', () => { go(+d.dataset.i); kick(); }));
   pic.addEventListener('mouseenter', () => { held = true; });
   pic.addEventListener('mousemove', (e) => {
     if (reduce) return; const r = pic.getBoundingClientRect();
