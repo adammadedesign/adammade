@@ -822,19 +822,6 @@
               }
             }
           ]
-        },
-        {
-          "label": "Copper Caverns",
-          "items": [
-            {
-              "type": "full",
-              "image": {
-                "src": "/assets/images/work/copper-caverns/moonshine-bottles-1.jpeg",
-                "alt": "Copper Caverns: project image 11",
-                "altTodo": true
-              }
-            }
-          ]
         }
       ]
     },
@@ -1636,7 +1623,7 @@
         {
           "a": "/assets/images/logos/brown-academy.png",
           "alt": "Brown Academy seal logo",
-          "b": "/assets/images/logos/brown-academy-1.png"
+          "b": "/assets/images/logos/brown-academy-hover.png"
         },
         {
           "a": "/assets/images/logos/chipper-harbin-tattoo.png",
