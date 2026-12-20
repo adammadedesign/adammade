@@ -14,8 +14,11 @@ const IMG_OPTS = {
   outputDir: "_site/assets/img/",
   urlPath: path.posix.join(pathPrefix, "assets/img/"),
   filenameFormat(id, src, width, format) {
+    // The short id is a hash of the file's contents, so two files with the same name in
+    // different folders (covers/skuid.jpg, experience/skuid.jpg) never overwrite each other,
+    // and a replaced image gets a new URL instead of a stale cached copy.
     const name = path.basename(src, path.extname(src));
-    return `${name}-${width}w.${format}`;
+    return `${name}-${id.slice(0, 6)}-${width}w.${format}`;
   },
 };
 
