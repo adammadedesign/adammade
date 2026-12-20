@@ -111,13 +111,14 @@ export function initTimeline() {
       it.style.visibility = o < 0.02 ? 'hidden' : '';
     }
 
-    // Rail: the active date sits level with the centre; neighbours bow away along a curve.
+    // Rail (left on desktop, below on phones): the active date sits level with the centre;
+    // neighbours bow away from the cards along a curve.
     if (rail) {
       const vert = !phone(), stepPx = vert ? 64 : 76;
       rail.style.transform = vert ? 'translate3d(0,' + (-pos * stepPx).toFixed(1) + 'px,0)' : 'translate3d(' + (-pos * stepPx).toFixed(1) + 'px,0,0)';
       marks.forEach((m, i) => {
         const d = i - pos;
-        m.style.transform = vert ? 'translateX(' + (d * d * 5).toFixed(1) + 'px)' : 'translateY(' + (d * d * 2).toFixed(1) + 'px)';
+        m.style.transform = vert ? 'translateX(' + (-d * d * 5).toFixed(1) + 'px)' : 'translateY(' + (d * d * 2).toFixed(1) + 'px)';
         m.style.opacity = Math.max(0.12, 1 - Math.abs(d) * 0.22).toFixed(3);
       });
     }

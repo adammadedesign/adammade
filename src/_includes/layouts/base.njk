@@ -9,7 +9,7 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description or site.description }}">
 <meta name="theme-color" content="#02161E">
-<script>try{var s=JSON.parse(sessionStorage.getItem("am-swipe")||"null");if(s&&Date.now()-s.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("swipe-in")}catch(e){}</script>
+<script>try{var s=JSON.parse(sessionStorage.getItem("am-swipe")||"null");if(s&&Date.now()-s.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("swipe-in");if(s.c)document.documentElement.style.setProperty("--swipe-c",s.c)}}catch(e){}</script>
 <link rel="icon" href="{{ '/assets/images/brand/am-badge-light.svg' | url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/italianplateno2extracondensed-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/italianplateno1expanded-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
