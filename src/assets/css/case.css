@@ -80,7 +80,7 @@
 .stk .cs-img img{transform:none}
 .stk .cs-img{box-shadow:0 -24px 60px rgba(2,22,30,.28)}
 .stk-cap{position:absolute;left:24px;bottom:22px;z-index:2;padding:10px 16px 8px;border-radius:999px;background:rgba(2,22,30,.72);color:var(--off-white);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.cs-quote{position:relative;margin:0;color:inherit;padding:72px 0 64px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+.cs-quote{position:relative;margin:0;color:inherit;padding:48px 0 48px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
 .cs-quote svg{color:var(--accent)}
 .cs-quote blockquote{margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.35;font-weight:500;max-width:1000px;margin-inline:auto}
 .cs-quote figcaption{font-size:14px;font-weight:500}
