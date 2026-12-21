@@ -18,7 +18,12 @@ js: work
 {%- set rt = { label: 'All work', words: [{ key: 'all', text: 'ALL', color: '#FD521F' }, { key: 'work', text: 'WORK', color: '#2FB3AE' }] } %}
 <div>
 {% include "partials/roll-title.njk" %}
-<p class="wl-line">Brands, sites and products made for people I like working with.</p>
+{#- Years count up from 2012 by themselves (worked out at build, then again in the browser). -#}
+<ul class="wl-stats" aria-label="At a glance">
+<li class="wl-stat"><b data-since="2012">{{ build.year - 2012 }}</b><span>Years designing</span></li>
+<li class="wl-stat"><b>4</b><span>Awards won</span></li>
+<li class="wl-stat"><b>{{ projects | length }}</b><span>Case studies</span></li>
+</ul>
 </div>
 </div></div></div>
 <div class="wl-track" role="list">

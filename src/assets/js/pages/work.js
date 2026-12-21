@@ -12,6 +12,7 @@ const stage = document.querySelector('.wl-stage');
 const track = document.querySelector('.wl-track');
 const cards = [...track.querySelectorAll('.wl-card')];
 const dots = [...document.querySelectorAll('.wl-dot')];
+document.querySelectorAll('[data-since]').forEach((b) => { b.textContent = String(new Date().getFullYear() - Number(b.dataset.since)); });
 const hl = document.querySelector('.sh-hl');
 if (hl) initLetterRoll([...hl.querySelectorAll('.rl')], () => { const b = hl.getBoundingClientRect(); return { left: b.left - 20, right: b.right + 20, top: b.top - 10, bottom: b.bottom + 10 }; });
 
