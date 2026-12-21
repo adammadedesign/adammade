@@ -1,46 +1,46 @@
 ---
 layout: layouts/base.njk
 title: All work · adammade
-description: Every adammade project, newest first.
+description: Every adammade project, one after another.
 css: work
 js: work
 ---
-{%- set cats = [['all', 'All'], ['brand', 'Branding'], ['web', 'Web'], ['product', 'Product'], ['pack', 'Packaging']] -%}
-{%- set spans = [[6, 580], [6, 580], [12, 680], [6, 580], [6, 580], [12, 680], [6, 580], [6, 580], [12, 680], [3, 440], [3, 440], [3, 440], [3, 440]] -%}
-<div class="page" id="top">
+<div class="page wl" id="top">
+<div class="wl-headbar">
 <div class="wrap">
 {%- set hdr = {} %}
 {% include "partials/header.njk" %}
-<main id="main" tabindex="-1">
-<section id="all-work" class="wg-hero" aria-label="All work">
+</div>
+</div>
+<main id="main" tabindex="-1" class="wl-stage" aria-label="All work">
+<div class="wl-intro"><div class="wrap"><div class="wl-row">
+<img class="wl-obj" src="{{ '/assets/images/3d/3d-kettlebells.webp' | url }}" alt="" aria-hidden="true">
 {%- set rt = { label: 'All work', words: [{ key: 'all', text: 'ALL', color: '#FD521F' }, { key: 'work', text: 'WORK', color: '#2FB3AE' }] } %}
+<div>
 {% include "partials/roll-title.njk" %}
-<div class="wg-side">
-<p class="sh-lead">Every project, newest first. The homepage has the highlights. This is the whole shelf.</p>
-<div class="faq-tabs wg-tabs" role="toolbar" aria-label="Filter projects">
-{%- for c in cats -%}
-<button class="faq-tab{% if loop.first %} on{% endif %}" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-cursor="button" data-filter="{{ c[0] }}"><span class="roll"><span>{{ c[1] }}</span></span><span class="wg-n" data-count="{{ c[0] }}"></span></button>
-{%- endfor -%}
+{#- Years count up from 2012 by themselves (worked out at build, then again in the browser). -#}
+<ul class="wl-stats" aria-label="At a glance">
+<li class="wl-stat"><b data-since="2012">{{ build.year - 2012 }}</b><span>Years designing</span></li>
+<li class="wl-stat"><b>4</b><span>Awards won</span></li>
+<li class="wl-stat"><b>{{ projects | length }}</b><span>Case studies</span></li>
+</ul>
 </div>
-</div>
-</section>
-
-<section class="wg" aria-label="Projects">
+</div></div></div>
+<div class="wl-track" role="list">
 {%- for p in projects %}
-{%- set sp = spans[loop.index0] or [4, 480] %}
-<a class="wg-card{% if sp[0] >= 12 %} big{% elif sp[0] <= 3 %} small{% endif %}" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" data-cat="{{ p.cat | join(' ') }}" style="--k: {{ p.k }}; --span: {{ sp[0] }}; --h: {{ sp[1] }}px" aria-label="{{ p.name }}, {{ p.year }}">
-<div class="wg-tilt">
-<div class="wg-meta">
-<div class="wg-pills">{% for g in p.tags %}<span class="wg-pill">{{ g }}</span>{% endfor %}</div>
-<h3 class="wg-name">{{ p.name }}</h3>
+<a class="wl-card" role="listitem" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" draggable="false" style="--cc: {{ p.bg }}; --ci: {{ p.ink }}">
+<div class="wl-tilt">
+<div class="wl-meta">
+<div class="wl-pills">{% for g in p.tags %}<span class="wl-pill">{{ g }}</span>{% endfor %}</div>
+<h2 class="wl-name">{{ p.name }}</h2>
 </div>
-<div class="wg-img">{% img p.cover, "", { sizes: "(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 1376px", attrs: 'draggable="false"' } %}</div>
+<div class="wl-img">{% img p.cover, "", { sizes: "(max-width: 767px) 90vw, 1100px", attrs: 'draggable="false"' } %}</div>
 </div>
 </a>
 {%- endfor %}
-</section>
-</main>
-{%- set foot = { cta: "Like what you see?\nLet's make the next one.", btn: { href: ('/say-hello/' | url), lg: true } } %}
-{% include "partials/footer.njk" %}
 </div>
+<div class="wl-ind" role="group" aria-label="Choose a case study">
+{%- for p in projects %}<button type="button" class="wl-dot{{ ' on' if loop.first }}" data-i="{{ loop.index0 }}" data-cursor="button" aria-label="{{ loop.index }} of {{ projects | length }}: {{ p.name }}"{{ ' aria-current="true"' if loop.first }}></button>{% endfor -%}
+</div>
+</main>
 </div>
