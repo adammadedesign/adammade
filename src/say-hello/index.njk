@@ -64,11 +64,13 @@ js: say-hello
 {%- endfor %}
 </div>
 
+{#- Cards marked "hidden": true in experience.json are left out. #}
+{%- set xp = experience | rejectattr("hidden") %}
 <section id="experience" class="sh-sec" aria-label="My work experience">
 <div class="sh-sec-head sh-sec-head-c"><h2 class="sec-h rise-h" data-reveal><span class="w" style="--i:0">My</span> <span class="w" style="--i:1">Work</span> <span class="w" style="--i:2">Experience</span></h2></div>
 <div class="tl-vp">
 <div class="tl-row">
-{%- for c in experience %}
+{%- for c in xp %}
 {% if c._todo %}<!-- {{ c._todo }} -->{% endif %}
 {%- set toText = 'Present' if c.now else c.to %}
 <div class="tl-item" style="--k: {{ c.k }}; --ki: {{ c.ki }}">
@@ -93,7 +95,7 @@ js: say-hello
 {%- endfor %}
 </div>
 <div class="tl-rail" aria-hidden="true"><div class="tl-rail-in">
-{%- for c in experience %}<button class="tl-mark" type="button" tabindex="-1" data-i="{{ loop.index0 }}" style="--k: {{ c.k }}">{{ c.from }}</button>{% endfor -%}
+{%- for c in xp %}<button class="tl-mark" type="button" tabindex="-1" data-i="{{ loop.index0 }}" style="--k: {{ c.k }}">{{ c.from }}</button>{% endfor -%}
 </div></div>
 </div>
 </section>

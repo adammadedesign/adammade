@@ -118,6 +118,7 @@
       "Finger painting"
     ],
     "_todo": "TODO(adam): add the baby photo (currently a dashed placeholder)",
-    "ki": "#02161E"
+    "ki": "#02161E",
+    "hidden": true
   }
 ]
