@@ -5,12 +5,15 @@ import Image from "@11ty/eleventy-img";
 // After launch, build with ELEVENTY_PATH_PREFIX=/ (npm run build:root) to serve from the root.
 const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/adammade/";
 
-// Raster images (jpg/png) go through eleventy-img: two widths, WebP plus the original format.
+// Raster images (jpg/png) go through eleventy-img: 800, 1600 and the full source width
+// (WebP plus the original format), at a high quality so full-width heroes stay crisp.
 // GIFs, SVGs and the 3D WebP renders are copied as they are (animated GIFs must stay GIFs).
 const RASTER = /\.(jpe?g|png)$/i;
 const IMG_OPTS = {
-  widths: [800, 1600],
+  widths: [800, 1600, "auto"],  // "auto" = the source's own width, so a 1720px export isn't shrunk to 1600 and stretched back up
   formats: ["webp", "auto"],
+  sharpWebpOptions: { quality: 90 },
+  sharpJpegOptions: { quality: 88, mozjpeg: true },
   outputDir: "_site/assets/img/",
   urlPath: path.posix.join(pathPrefix, "assets/img/"),
   filenameFormat(id, src, width, format) {

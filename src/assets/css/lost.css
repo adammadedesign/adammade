@@ -1,0 +1,20 @@
+/* 404: the stairs float behind the title, with the home hero's balls drifting on top. */
+html,body{height:100%}
+.lost-stage{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;outline:0}
+.lost-obj{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.lost-par,.lost-bpar{grid-area:1/1;will-change:transform}
+.lost-par img{display:block;height:min(84vh,900px);width:auto;max-width:none;filter:brightness(.55);animation:lostFloat 9s ease-in-out infinite}
+.lost-bpar{position:relative;height:min(94vh,1000px);aspect-ratio:1258/1107}
+.lost-bpar img{position:absolute;left:-9.38%;top:-15.36%;width:121.14%;max-width:none;height:auto;filter:brightness(.8);animation:lostFloatB 6s ease-in-out infinite}
+@keyframes lostFloat{0%,100%{translate:0 -8px}50%{translate:0 8px}}
+@keyframes lostFloatB{0%,100%{translate:0 10px}50%{translate:0 -14px}}
+.lost-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 32px}
+.lost-h{margin:0;display:flex;flex-wrap:wrap;justify-content:center;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:400;font-size:min(270px,15vw);line-height:.9;letter-spacing:0;text-transform:uppercase;color:var(--off-white);column-gap:.22em;filter:drop-shadow(0 4px 14px rgba(2,22,30,.55))}
+.lost-w{display:flex;white-space:nowrap}
+.lost-h .rl{display:inline-block;overflow:hidden;--hc:var(--orange)}
+.rl-i{display:block;text-shadow:0 .9em var(--hc);transition:transform .55s cubic-bezier(.77,0,.18,1)}
+.lost-p{margin:40px 0 0;max-width:580px;font-size:22px;line-height:1.4;color:var(--off-white)}
+.lost-btn{margin-top:48px;font-size:18px;padding:6px 40px 6px 6px;gap:32px}
+.lost-btn .hi{width:56px;height:56px;background:var(--teal)}
+@media (max-width:600px){.lost-h{font-size:min(120px,22vw)}.lost-p{font-size:18px}.lost-par img{height:auto;width:110vw}.lost-par{margin:0 -5vw}.lost-bpar{height:auto;width:130vw;margin:0 -15vw}}
+@media (prefers-reduced-motion:reduce){.lost-par img,.lost-bpar img{animation:none}.rl-i{transition:none}}

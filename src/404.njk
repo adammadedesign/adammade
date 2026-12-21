@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+title: You look a little lost · adammade
+description: The page you're looking for doesn't exist or has been moved.
+css: lost
+js: lost
+preload:
+  - /assets/images/3d/404-stairs.webp
+  - /assets/images/3d/balls.webp
+---
+{#- GitHub Pages serves this for any address that doesn't exist. The stairs drift with the
+    pointer and the balls float on top, the same way as the home hero. -#}
+<div class="page lost" id="page">
+<main id="main" class="lost-stage" tabindex="-1">
+<div class="lost-obj" aria-hidden="true">
+<div class="lost-par"><img src="{{ '/assets/images/3d/404-stairs.webp' | url }}" alt="" fetchpriority="high"></div>
+<div class="lost-bpar"><img src="{{ '/assets/images/3d/balls.webp' | url }}" alt=""></div>
+</div>
+<div class="lost-copy">
+<h1 class="lost-h" aria-label="You look a little lost">
+{%- for w in ['YOU', 'LOOK', 'A', 'LITTLE', 'LOST'] -%}
+<span class="lost-w" aria-hidden="true">{%- for ch in w | list -%}<span class="rl"><span class="rl-i">{{ ch }}</span></span>{%- endfor -%}</span>
+{%- endfor -%}
+</h1>
+<p class="lost-p">It's not your fault. The page you are looking for doesn't exist or has been moved.</p>
+<a class="btn btn-dark hb lost-btn" data-cursor="button" href="{{ '/' | url }}"><span class="hi"><svg class="hi-chev" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span><span class="roll"><span>Go Home</span></span></a>
+</div>
+</main>
+</div>

@@ -1171,7 +1171,7 @@
       "web"
     ],
     "k": "#0B6664",
-    "cover": "/assets/images/work/covers/intended-link.jpg",
+    "cover": "/assets/images/work/intended-link/intended-link-hero.jpg",
     "line": "Share messages and files securely, and secretly.",
     "url": "/work/intended-link/",
     "bg": "#0B6664",
@@ -1184,8 +1184,8 @@
         "Web design"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/intended-link.jpg",
-        "alt": "Intended Link project cover"
+        "src": "/assets/images/work/intended-link/intended-link-hero.jpg",
+        "alt": "Intended Link \"Securely Share Your Secrets\" screens on a grid of navy cards with teal and purple paths"
       },
       "statement": "With Intended Link you can easily share messages and files securely and secretly.",
       "gallery": [
@@ -1258,7 +1258,7 @@
       "brand"
     ],
     "k": "#B3AB88",
-    "cover": "/assets/images/work/covers/brown-academy.jpg",
+    "cover": "/assets/images/work/brown-academy/brown-academy-hero.jpg",
     "line": "Playful but professional for a STEM school in Chattanooga.",
     "url": "/work/brown-academy/",
     "bg": "#B3AB88",
@@ -1272,8 +1272,8 @@
         "Marketing"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/brown-academy.jpg",
-        "alt": "Brown Academy project cover"
+        "src": "/assets/images/work/brown-academy/brown-academy-hero.jpg",
+        "alt": "Brown Academy students cheering beside their competition robot, under a purple wash with the Brown Academy mark"
       },
       "statement": "Brown Academy is a STEM school in Chattanooga, TN. They wanted something playful, but professional to convey where the school was headed.",
       "gallery": [
