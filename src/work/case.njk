@@ -27,7 +27,7 @@ eleventyComputed:
 <div class="fade cs-pills">{% for t in c.tags %}<span class="cs-pill">{{ t }}</span>{% endfor %}</div>
 <div class="mask cs-title-mask"><h1 class="cs-title rise">{{ p.name }}</h1></div>
 </div>
-<div class="cs-cover reveal">{% img c.hero.src, c.hero.alt, { cls: 'par', eager: true, sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+<div class="cs-cover reveal">{% img c.hero.src, c.hero.alt, { cls: 'par', eager: true, sizes: '(max-width: 1440px) 100vw, 1376px', attrs: ('style="object-position: ' + c.hero.pos + '"') if c.hero.pos else '' } %}</div>
 </section>
 
 {%- if c.statement %}

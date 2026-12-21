@@ -495,8 +495,9 @@
         "Illustration"
       ],
       "hero": {
-        "src": "/assets/images/shared/1-banner-image.jpg",
-        "alt": "Two friends in NativeMade tees above the Tennessee River Gorge"
+        "src": "/assets/images/work/nativemade/nativemade-hero.jpg",
+        "alt": "A friend laughing in a NativeMade TENN tee above the Tennessee River Gorge",
+        "pos": "22% 50%"
       },
       "statement": "NativeMade is my own brand, and a billboard for Chattanooga. It’s a piece of this city you get to take with you. A super soft time capsule, available in your size.",
       "live": "https://nativemade.co/",
