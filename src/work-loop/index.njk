@@ -19,11 +19,13 @@ description: Every adammade project in an endless loop.
 <div class="wl-track" role="list">
 {%- for p in projects %}
 <a class="wl-card" role="listitem" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" draggable="false" style="--cc: {{ p.bg }}; --ci: {{ p.ink }}">
+<div class="wl-tilt">
 <div class="wl-meta">
 <div class="wl-pills">{% for g in p.tags %}<span class="wl-pill">{{ g }}</span>{% endfor %}</div>
 <h2 class="wl-name">{{ p.name }}</h2>
 </div>
 <div class="wl-img">{% img p.cover, "", { sizes: "(max-width: 767px) 90vw, 1100px", attrs: 'draggable="false"' } %}</div>
+</div>
 </a>
 {%- endfor %}
 </div>

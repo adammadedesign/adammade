@@ -18,12 +18,17 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
 /* At rest the centred card is scaled to the content column's width with its top where Say hello's
    form starts; scrolling shrinks it to its loop size and lifts it to the middle. */
 .wl-track{position:absolute;left:50%;top:calc(50% + 28px);width:0;height:0;transform:translateY(calc((1 - var(--t,0)) * var(--peek,60vh))) scale(calc(1 + (var(--s0,1) - 1) * (1 - var(--t,0))));will-change:transform}
-.wl-card{--w:min(70vw,1080px);position:absolute;left:calc(var(--w) / -2);top:calc(min(66vh,640px) / -2);width:var(--w);height:min(66vh,640px);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;will-change:transform;-webkit-user-drag:none;
+.wl-card{--w:min(70vw,1080px);position:absolute;left:calc(var(--w) / -2);top:calc(min(66vh,640px) / -2);width:var(--w);height:min(66vh,640px);text-decoration:none;will-change:transform;-webkit-user-drag:none;
   /* dark like the My Services cards; the centred card fades to its project colour (--f, set in JS) */
   --cbg:color-mix(in srgb,var(--cc) calc(var(--f,0) * 100%),var(--aqua));
-  background:var(--aqua);color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),var(--pink-grey));box-shadow:inset 0 0 0 1px rgba(253,249,231,calc(.07 * (1 - var(--f,0))))}
-.wl-card::before{content:"";position:absolute;inset:0;background:var(--cc);opacity:var(--f,0);pointer-events:none}
-.wl-card:focus-visible{outline:3px solid var(--off-white);outline-offset:4px}
+  color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),var(--pink-grey))}
+/* the site's a:hover{color:inherit} would turn the text white */
+.wl-card:hover{color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),var(--pink-grey))}
+/* tilts toward the pointer, like the My Services cards */
+.wl-tilt{position:absolute;inset:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate;background:var(--aqua);box-shadow:inset 0 0 0 1px rgba(253,249,231,calc(.07 * (1 - var(--f,0))));transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.19,1,.22,1)}
+@media (prefers-reduced-motion:reduce){.wl-tilt{transform:none;transition:none}}
+.wl-tilt::before{content:"";position:absolute;inset:0;background:var(--cc);opacity:var(--f,0);pointer-events:none}
+.wl-card:focus-visible{outline:none}.wl-card:focus-visible .wl-tilt{outline:3px solid var(--off-white);outline-offset:4px}
 .wl-meta{position:relative;z-index:2;padding:24px 26px 0;pointer-events:none}
 .wl-pills{display:flex;flex-wrap:wrap;gap:6px}
 .wl-pill{display:inline-flex;align-items:center;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;border-radius:999px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,rgba(255,255,255,.24) calc(var(--f,0) * 100%),rgba(253,249,231,.14))}

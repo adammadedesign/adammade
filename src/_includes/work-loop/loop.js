@@ -83,6 +83,18 @@ addEventListener('keydown', (e) => {
   else if (k === 'Enter' && document.activeElement === document.body && vI > INTRO * 0.6) cards[centred].click();
 });
 
+// hover tilt toward the pointer, like the My Services cards (flat while dragging)
+let tiltEl = null;
+stage.addEventListener('mousemove', (e) => {
+  const card = e.target.closest && e.target.closest('.wl-card'); const el = card ? card.querySelector('.wl-tilt') : null;
+  if (tiltEl && tiltEl !== el) { tiltEl.style.setProperty('--rx', '0deg'); tiltEl.style.setProperty('--ry', '0deg'); }
+  tiltEl = el; if (!el || reduce) return;
+  if (drag && moved > 6) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); return; }
+  const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+  el.style.setProperty('--ry', (px * 8).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
+});
+stage.addEventListener('mouseleave', () => { if (tiltEl) { tiltEl.style.setProperty('--rx', '0deg'); tiltEl.style.setProperty('--ry', '0deg'); tiltEl = null; } });
+
 // a click after a drag does nothing; a click on a side card (or before the lift) brings it to the centre first
 cards.forEach((c, i) => c.addEventListener('click', (e) => {
   if (moved > 6) { e.preventDefault(); e.stopImmediatePropagation(); return; }
