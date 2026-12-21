@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: All work (loop draft) · adammade
+description: Every adammade project in an endless loop.
+---
+<div class="page wl" id="top">
+<div class="wl-headbar">
+<div class="wrap">
+{%- set hdr = {} %}
+{% include "partials/header.njk" %}
+</div>
+</div>
+<main id="main" tabindex="-1" class="wl-stage" aria-label="All work">
+<div class="wl-intro">
+{%- set rt = { label: 'All work', words: [{ key: 'all', text: 'ALL', color: '#FD521F' }, { key: 'work', text: 'WORK', color: '#2FB3AE' }] } %}
+{% include "partials/roll-title.njk" %}
+<p class="wl-hint"><span>Scroll</span><i aria-hidden="true"></i></p>
+</div>
+<div class="wl-track" role="list">
+{%- for p in projects %}
+<a class="wl-card" role="listitem" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" draggable="false" style="--cbg: {{ p.bg }}; background: {{ p.bg }}; color: {{ p.ink }}">
+<div class="wl-meta">
+<div class="wl-pills">{% for g in p.tags %}<span class="wl-pill">{{ g }}</span>{% endfor %}</div>
+<h2 class="wl-name">{{ p.name }}</h2>
+</div>
+<div class="wl-img">{% img p.cover, "", { sizes: "(max-width: 767px) 90vw, 1100px", attrs: 'draggable="false"' } %}</div>
+</a>
+{%- endfor %}
+</div>
+<div class="wl-count" aria-live="polite"><span class="wl-now">01</span> / {{ ("0" + (projects | length)) if (projects | length) < 10 else (projects | length) }} <span class="wl-cur-name"></span></div>
+</main>
+</div>
+<style>
+{% include "work-loop/loop.css" %}
+</style>
+<script type="module">
+{% include "work-loop/loop.js" %}
+</script>
