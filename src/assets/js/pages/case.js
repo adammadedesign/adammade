@@ -123,6 +123,7 @@ onFrame((now, dt) => {
 // ---- Scroll into the next case study ----
 if (pullEl && pullLink) {
   if (reduce) pullEl.classList.add('static');
+  const GO = 0.92;   // how much of the screen the next case study fills before it opens
   let pullP = -1, anim = null, done = false, lastPos = null, lastScrollT = 0;
   const animScroll = (by, dur, cb, locked) => {
     const fromY = scrollY, to = fromY + by, s0 = performance.now();
@@ -145,31 +146,7 @@ if (pullEl && pullLink) {
     const top = pullCover ? pullCover.getBoundingClientRect().top : null;
     try { sessionStorage.setItem('am-cs-arrive', JSON.stringify({ t: Date.now(), top })); } catch (err) { /* ignore */ }
   });
-  // At the page end, more scrolling fills the "keep scrolling" bar; a full bar opens the next
-  // case study. Let go early and the bar drains back.
-  const more = pullLink.querySelector('.cs-pull-more');
-  const PUSH = 520; let push = 0, pushT = 0, shown = -1, touchY = null, endT = 0;
-  const atEnd = () => scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
-  const addPush = (d) => {
-    // (the first moment at the end is ignored, so the momentum of the scroll that got here doesn't count)
-    if (done || anim || !atEnd() || pullP < 0.995 || performance.now() - endT < 450) return;
-    push = Math.max(0, push + d); pushT = performance.now();
-    if (push >= PUSH) { done = true; push = PUSH; pullLink.click(); }
-  };
-  if (!reduce) {
-    addEventListener('wheel', (e) => addPush(e.deltaY * (e.deltaMode === 1 ? 16 : 1)), { passive: true });
-    addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', (e) => { if (touchY === null) return; const y = e.touches[0].clientY; addPush((touchY - y) * 2.2); touchY = y; }, { passive: true });
-    addEventListener('touchend', () => { touchY = null; }, { passive: true });
-    addEventListener('keydown', (e) => { if (['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) addPush(PUSH / 3); });
-  }
-  onFrame((now, dt) => {
-    if (more) {
-      if (!done && push > 0 && now - pushT > 260) push = Math.max(0, push - PUSH * 1.6 * (dt || 0.016));
-      const k = push / PUSH, vis = pullP >= 0.97 ? 1 : 0;
-      if (vis && more.dataset.v !== '1') endT = now;
-      if (Math.abs(k - shown) > 0.002 || more.dataset.v !== String(vis)) { shown = k; more.dataset.v = vis; more.style.setProperty('--pu', k.toFixed(4)); }
-    }
+  onFrame((now) => {
     const r = pullEl.getBoundingClientRect(); const H = r.height || 1; const W = r.width || 1440;
     const vh = innerHeight || 900; const floor = Math.max(0, vh - H);
     // 1 when the block's top reaches the highest point it can (the page end)
@@ -182,19 +159,20 @@ if (pullEl && pullLink) {
       pullLink.style.setProperty('--pt', sm(0.35, 0.9).toFixed(4));
       pullLink.style.setProperty('--pc', sm(0.45, 0.95).toFixed(4));
       pullLink.style.setProperty('--pa', sm(0.4, 0.95).toFixed(4));
-      pullLink.style.setProperty('--po', (1 - sm(0.2, 0.55)).toFixed(4));
-      pullLink.style.setProperty('--pp', Math.min(1, p / 0.6).toFixed(4));
+      // the Next bar stays up the whole way and fills as the panel rises; a full bar opens the next case study
+      pullLink.style.setProperty('--pp', Math.min(1, p / GO).toFixed(4));
     }
     if (reduce || document.documentElement.scrollHeight <= vh + 1 || vh > 2400) return;
     const pos = scrollY;
     if (lastPos === null || Math.abs(pos - lastPos) > 0.5) { lastPos = pos; lastScrollT = now; }
     if (done && p < 0.5) done = false;
     if (anim || done) return;
-    if (p >= 0.6 && p < 0.998 && now - lastScrollT > 250) {
-      // most of the way up: finish the rise and stop at the page end. Moving on takes a
-      // deliberate extra push (below), so nobody lands on the next case study by accident.
-      animScroll(r.top - floor, 420, null, true);
-    } else if (p > 0.16 && p < 0.6 && now - lastScrollT > 500) {
+    if (p >= GO) {
+      // the panel almost fills the screen: finish the rise, then land on the next case study
+      // (locked: a trackpad's momentum keeps sending wheel events, which used to cancel this)
+      done = true;
+      if (Math.abs(r.top - floor) < 2) pullLink.click(); else animScroll(r.top - floor, 360, () => pullLink.click(), true);
+    } else if (p > 0.16 && now - lastScrollT > 700) {
       // stopped short: ease back to a small peek
       animScroll(r.top - floor - H * 0.88, 650);
     }
