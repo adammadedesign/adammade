@@ -15,6 +15,7 @@ const stack = document.querySelector('.cs-stack');
 const parEls = [...document.querySelectorAll('[data-par]')].map((f) => f.querySelector('img')).filter(Boolean);
 const pullEl = document.querySelector('.cs-pull');
 const pullLink = document.querySelector('.cs-pull-panel');
+const pullCover = document.querySelector('.cs-pull-cover');
 
 // The (x) in the header goes back to the work columns on the homepage.
 document.querySelectorAll('[data-to-work]').forEach((a) => a.addEventListener('click', () => {
@@ -23,13 +24,13 @@ document.querySelectorAll('[data-to-work]').forEach((a) => a.addEventListener('c
 
 // How we got here: from a homepage column (grow that column), from the previous
 // case study's pull panel (already in place), or a direct load (hero reveal only).
-let from = null, arrive = false;
+let from = null, arrive = false, arriveTop = null;
 try {
   const f = JSON.parse(sessionStorage.getItem('am-cs-from') || 'null');
   if (f && Date.now() - f.t < 4000) from = f;
   sessionStorage.removeItem('am-cs-from');
-  const t = Number(sessionStorage.getItem('am-cs-arrive') || 0);
-  if (t && Date.now() - t < 4000) arrive = true;
+  const a = JSON.parse(sessionStorage.getItem('am-cs-arrive') || 'null');
+  if (a && Date.now() - a.t < 4000) { arrive = true; arriveTop = a.top; }
   sessionStorage.removeItem('am-cs-arrive');
 } catch (err) { /* ignore */ }
 // Arrived behind the colour-bar swipe: no column grow, the hero reveals as the bars leave.
@@ -74,6 +75,13 @@ function start() {
 }
 if ('scrollRestoration' in history && (from || arrive || swiping)) { history.scrollRestoration = 'manual'; scrollTo(0, 0); }
 if (swiping && !reduce) { setVars(0, 0, 0); setTimeout(start, 380); } else start();
+// Landed from the previous case study's panel: start the hero exactly where that panel's
+// image was and settle it into place, so the handover has no jump.
+if (arrive && !reduce && typeof arriveTop === 'number' && hero.animate) {
+  const cv = document.querySelector('.cs-cover');
+  const dy = cv ? arriveTop - cv.getBoundingClientRect().top : 0;
+  if (Math.abs(dy) > 1 && Math.abs(dy) < 400) hero.animate([{ transform: 'translateY(' + dy.toFixed(1) + 'px)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.19,1,.22,1)' });
+}
 
 // Cover: pointer parallax like the homepage column cover.
 let ptx = 0, pty = 0, pxv = 0, pyv = 0;
@@ -124,7 +132,19 @@ if (pullEl && pullLink) {
     const step = (now) => { const k = Math.min(1, (now - s0) / dur); scrollTo(0, fromY + (to - fromY) * ease(k)); if (k < 1) anim = requestAnimationFrame(step); else { stop(); lastPos = scrollY; if (cb) cb(); } };
     anim = requestAnimationFrame(step);
   };
-  pullLink.addEventListener('click', () => { try { sessionStorage.setItem('am-cs-arrive', String(Date.now())); } catch (err) { /* ignore */ } });
+  const pullAt = () => { const r = pullEl.getBoundingClientRect(); return r.top - Math.max(0, (innerHeight || 900) - r.height); };
+  pullLink.addEventListener('click', (e) => {
+    // Clicked before it was fully pulled up: finish the rise (and the hero widening) first,
+    // then go, so the next page lands exactly where the panel left off.
+    const left = pullAt();
+    if (!reduce && left > 2 && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      e.preventDefault(); done = true;
+      animScroll(left, Math.min(900, 420 + left * 0.35), () => pullLink.click());
+      return;
+    }
+    const top = pullCover ? pullCover.getBoundingClientRect().top : null;
+    try { sessionStorage.setItem('am-cs-arrive', JSON.stringify({ t: Date.now(), top })); } catch (err) { /* ignore */ }
+  });
   onFrame((now) => {
     const r = pullEl.getBoundingClientRect(); const H = r.height || 1; const W = r.width || 1440;
     const vh = innerHeight || 900; const floor = Math.max(0, vh - H);
@@ -140,6 +160,8 @@ if (pullEl && pullLink) {
       pullLink.style.setProperty('--pa', sm(0.4, 0.95).toFixed(4));
       pullLink.style.setProperty('--po', (1 - sm(0.2, 0.55)).toFixed(4));
       pullLink.style.setProperty('--pp', Math.min(1, p / 0.6).toFixed(4));
+      // the cover widens from the content column out to the hero's 12px window margin
+      if (pullCover) { const gx = (Math.max(32, (W - 1440) / 2 + 32) - 12) * sm(0.5, 1); pullCover.style.marginLeft = pullCover.style.marginRight = (-gx).toFixed(1) + 'px'; }
     }
     if (reduce || document.documentElement.scrollHeight <= vh + 1 || vh > 2400) return;
     const pos = scrollY;
