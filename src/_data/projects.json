@@ -269,7 +269,7 @@
       "web"
     ],
     "k": "#FD521F",
-    "cover": "/assets/images/work/covers/piehole.jpg",
+    "cover": "/assets/images/work/pie-hole-marketing/billboard.jpg",
     "line": "A facelift, well, more like a lip job, for a playful marketing agency.",
     "url": "/work/pie-hole-marketing/",
     "featured": 2,
@@ -291,8 +291,8 @@
         "Iconography"
       ],
       "hero": {
-        "src": "/assets/images/shared/banner-v3.jpg",
-        "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
+        "src": "/assets/images/work/pie-hole-marketing/billboard.jpg",
+        "alt": "Pie Hole billboard on a city street"
       },
       "statement": "Pie Hole Marketing needed a facelift. Well, more like a lip job. I modernized the mark, built the brand around it and leaned all the way into the name.",
       "live": "https://www.pieholemarketing.com/",
@@ -424,13 +424,13 @@
           ]
         },
         {
-          "label": "Pie Hole billboard on a city street",
+          "label": "Pie Hole Marketing posters wheatpasted on a concrete wall",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/pie-hole-marketing/phm-14-1.jpeg",
-                "alt": "Pie Hole billboard on a city street"
+                "src": "/assets/images/shared/banner-v3.jpg",
+                "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
               }
             }
           ]
