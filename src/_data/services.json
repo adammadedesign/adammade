@@ -14,8 +14,7 @@
     ],
     "fill": "#0B6664",
     "ink": "#FDF9E7",
-    "art": "/assets/images/icons/service-graphic-design.svg",
-    "_todo": "TODO(adam): choose art for Websites (reusing the old Graphic design icon for now)"
+    "art": "/assets/images/icons/service-ui-ux.svg"
   },
   {
     "key": "apps-and-products",
@@ -32,8 +31,7 @@
     ],
     "fill": "#FD521F",
     "ink": "#02161E",
-    "art": "/assets/images/icons/service-ui-ux.svg",
-    "_todo": "TODO(adam): confirm the icon (reusing the old UI/UX icon)"
+    "art": "/assets/images/icons/service-graphic-design.svg"
   },
   {
     "key": "brand-identity",
