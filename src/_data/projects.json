@@ -269,7 +269,7 @@
       "web"
     ],
     "k": "#FD521F",
-    "cover": "/assets/images/work/covers/piehole.jpg",
+    "cover": "/assets/images/work/pie-hole-marketing/shut-your-pie-hole.jpg",
     "line": "A facelift, well, more like a lip job, for a playful marketing agency.",
     "url": "/work/pie-hole-marketing/",
     "featured": 2,
@@ -291,8 +291,8 @@
         "Iconography"
       ],
       "hero": {
-        "src": "/assets/images/shared/banner-v3.jpg",
-        "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
+        "src": "/assets/images/work/pie-hole-marketing/shut-your-pie-hole.jpg",
+        "alt": "Pie Hole homepage with the Shut your pie hole headline and a large lips illustration"
       },
       "statement": "Pie Hole Marketing needed a facelift. Well, more like a lip job. I modernized the mark, built the brand around it and leaned all the way into the name.",
       "live": "https://www.pieholemarketing.com/",
@@ -388,13 +388,13 @@
           ]
         },
         {
-          "label": "Pie Hole homepage with a large lips illustration",
+          "label": "Pie Hole billboard on a city street",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/pie-hole-marketing/phm-8-1.jpeg",
-                "alt": "Pie Hole homepage with a large lips illustration"
+                "src": "/assets/images/work/pie-hole-marketing/billboard.jpg",
+                "alt": "Pie Hole billboard on a city street"
               }
             }
           ]
@@ -424,13 +424,13 @@
           ]
         },
         {
-          "label": "Pie Hole billboard on a city street",
+          "label": "Pie Hole Marketing posters wheatpasted on a concrete wall",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/pie-hole-marketing/phm-14-1.jpeg",
-                "alt": "Pie Hole billboard on a city street"
+                "src": "/assets/images/shared/banner-v3.jpg",
+                "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
               }
             }
           ]
@@ -839,7 +839,7 @@
       "brand"
     ],
     "k": "#B3AB88",
-    "cover": "/assets/images/work/homeless-services-division/billboard.jpeg",
+    "cover": "/assets/images/work/homeless-services-division/billboard.jpg",
     "line": "A mark for the City of Chattanooga that shows people, housing and outreach.",
     "url": "/work/homeless-services-division/",
     "bg": "#B3AB88",
@@ -852,7 +852,7 @@
         "Branding"
       ],
       "hero": {
-        "src": "/assets/images/work/homeless-services-division/billboard.jpeg",
+        "src": "/assets/images/work/homeless-services-division/billboard.jpg",
         "alt": "Homeless Services Division billboard on a brick wall"
       },
       "statement": "The City of Chattanooga needed help creating a logo for the Homeless Services Division. They needed a mark that clearly communicated what services they provided. I worked alongside their team to build a logo that represented their three main types of outreach: serving people, providing housing, and community outreach.",
