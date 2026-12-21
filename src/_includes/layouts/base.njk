@@ -22,12 +22,8 @@
 {%- endfor %}
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/base.css' | url }}">
-{%- if css %}
 <link rel="stylesheet" href="{{ ('/assets/css/' + css + '.css') | url }}">
-{%- endif %}
-{%- if js %}
 <script type="module" src="{{ ('/assets/js/pages/' + js + '.js') | url }}"></script>
-{%- endif %}
 </head>
 <body>
 <div class="swipe" aria-hidden="true"><i></i></div>
