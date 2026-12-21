@@ -40,7 +40,7 @@ preload:
 <section id="work" aria-label="Featured work">
 <div class="cols">
 {%- for c in featured %}
-<a class="col" data-cursor="view" data-col="{{ loop.index0 }}" data-swipe="{{ c.bg }}" aria-label="{{ c.cta }}: {{ c.name }}" href="{{ c.url | url }}" style="flex: {{ 6 if loop.first else 1 }} 1 0; background: {{ c.bg }}; color: {{ c.ink }}; --a: {{ 1 if loop.first else 0 }}; --b: {{ 1 if loop.first else 0 }}; --c: {{ 1 if loop.first else 0 }}">
+<a class="col" data-cursor="view" data-col="{{ loop.index0 }}" data-swipe="{{ c.bg }}" aria-label="{{ c.cta }}: {{ c.name }}" href="{{ c.url | url }}" style="flex: {{ 6 if loop.first else 1 }} 1 0; background: {{ c.bg }}; --shc: {{ c.bg }}; color: {{ c.ink }}; --a: {{ 1 if loop.first else 0 }}; --b: {{ 1 if loop.first else 0 }}; --c: {{ 1 if loop.first else 0 }}">
 <span class="lc">
 <span class="lc-name">{{ c.name }}</span>
 <span class="lc-num">{{ c.num }}</span>

@@ -84,7 +84,7 @@ eleventyComputed:
 {%- endif %}
 
 <section class="cs-pull" aria-label="Next case study">
-<a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="background: {{ nx.bg }}; color: {{ nx.ink }}">
+<a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="--cbg: {{ nx.bg }}; background: {{ nx.bg }}; color: {{ nx.ink }}">
 <div class="cs-pull-inner"><div class="cs-pull-head">
 <div class="cs-pull-fade"><span class="cs-kicker">{{ nx.case.kicker }}</span></div>
 <div class="cs-pull-fade cs-pills">{% for t in nx.case.tags %}<span class="cs-pill" style="background: {{ 'rgba(255,255,255,.24)' if nxDark else 'rgba(253,249,231,.14)' }}">{{ t }}</span>{% endfor %}</div>
