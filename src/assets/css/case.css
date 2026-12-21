@@ -44,12 +44,14 @@
 .cs-back:hover .arrow{transform:translateX(-3px)}
 .cs-kicker{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .cs-pill{display:inline-flex;align-items:center;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;border-radius:999px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--pill)}
-.cs-title{margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(120px,17vw,252px);line-height:.84;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 6px 40px rgba(2,22,30,.2)}
+.cs-title{margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(120px,17vw,252px);line-height:.84;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 2px 6px color-mix(in srgb,var(--cbg) 35%,transparent),0 4px 28px color-mix(in srgb,var(--cbg) 45%,transparent)}
+/* Titles that sit over an image get a soft shadow in the card's own colour so they stay readable. */
 .cs-root{transition:background-color .7s cubic-bezier(.215,.61,.355,1),color .7s cubic-bezier(.215,.61,.355,1)}
 .cs-root.cs-dark{background-color:var(--bg) !important;color:var(--off-white) !important;--ink:var(--off-white) !important;--pill:rgba(253,249,231,.14) !important;--pill2:rgba(253,249,231,.24) !important;--line:rgba(253,249,231,.2) !important;--logoF:none !important}
 @media (prefers-reduced-motion:reduce){.cs-root{transition:none}}
 .cs-hero .mask{padding:56px 0 16px;margin:-56px 0 -16px}
-.cs-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);height:800px;border-radius:20px;overflow:hidden}
+/* The hero breaks out of the column and runs to 12px from the window edges; everything else stays in the column. */
+.cs-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);margin-left:calc(50% - 50vw + 12px);margin-right:calc(50% - 50vw + 12px);height:800px;border-radius:20px;overflow:hidden}
 /* Phones keep the window-based height (72% of the screen, 440px at least). */
 @media (max-width:767px){.cs-cover{height:min(72vh,760px);min-height:440px}}
 .cs-cover img{display:block;width:100%;height:100%;object-fit:cover}
@@ -130,7 +132,9 @@
 .cs-pull-inner{max-width:1440px;margin:0 auto;padding:128px 32px 0;box-sizing:border-box}
 .cs-pull-head{display:flex;flex-direction:column;gap:22px}
 .cs-pull .mask{position:relative;z-index:2}
-.cs-pull-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);height:min(72vh,760px);min-height:440px;border-radius:20px;overflow:hidden;clip-path:inset(calc((1 - var(--pa,1)) * 100%) 0 0 0 round 20px)}
+/* Same size, place and crop as the next page's hero, so landing on it is seamless. */
+.cs-pull-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);margin-left:calc(50% - 50vw + 12px);margin-right:calc(50% - 50vw + 12px);height:800px;border-radius:20px;overflow:hidden;clip-path:inset(calc((1 - var(--pa,1)) * 100%) 0 0 0 round 20px)}
+@media (max-width:767px){.cs-pull-cover{height:min(72vh,760px);min-height:440px}}
 .cs-pull-cover img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
 .cs-pull .mask{padding:56px 0 16px;margin:-56px 0 -16px}
 .cs-pull-title{display:block;transform:translateY(calc((1 - var(--pt,1)) * 110%))}

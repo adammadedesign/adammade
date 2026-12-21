@@ -129,7 +129,7 @@
       "product",
       "web"
     ],
-    "k": "#0B6664",
+    "k": "#CEAC12",
     "cover": "/assets/images/work/covers/selfwalk.jpg",
     "line": "Rethinking a virtual tour product into one cohesive experience.",
     "url": "/work/self-walk-imaging/",
@@ -140,10 +140,10 @@
       "UI/UX",
       "Product design"
     ],
-    "bg": "#0B6664",
-    "ink": "#FDF9E7",
+    "bg": "#B3AB88",
+    "ink": "#02161E",
     "cta": "View case study",
-    "accent": "#2FB3AE",
+    "accent": "#B3AB88",
     "case": {
       "kicker": "Case study · 2022",
       "tags": [
@@ -269,7 +269,7 @@
       "web"
     ],
     "k": "#FD521F",
-    "cover": "/assets/images/work/pie-hole-marketing/shut-your-pie-hole.jpg",
+    "cover": "/assets/images/shared/banner-v3.jpg",
     "line": "A facelift, well, more like a lip job, for a playful marketing agency.",
     "url": "/work/pie-hole-marketing/",
     "featured": 2,
@@ -291,8 +291,8 @@
         "Iconography"
       ],
       "hero": {
-        "src": "/assets/images/work/pie-hole-marketing/shut-your-pie-hole.jpg",
-        "alt": "Pie Hole homepage with the Shut your pie hole headline and a large lips illustration"
+        "src": "/assets/images/shared/banner-v3.jpg",
+        "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
       },
       "statement": "Pie Hole Marketing needed a facelift. Well, more like a lip job. I modernized the mark, built the brand around it and leaned all the way into the name.",
       "live": "https://www.pieholemarketing.com/",
@@ -388,13 +388,13 @@
           ]
         },
         {
-          "label": "Pie Hole billboard on a city street",
+          "label": "Pie Hole homepage with a large lips illustration",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/pie-hole-marketing/billboard.jpg",
-                "alt": "Pie Hole billboard on a city street"
+                "src": "/assets/images/work/pie-hole-marketing/shut-your-pie-hole.jpg",
+                "alt": "Pie Hole homepage with a large lips illustration"
               }
             }
           ]
@@ -424,13 +424,13 @@
           ]
         },
         {
-          "label": "Pie Hole Marketing posters wheatpasted on a concrete wall",
+          "label": "Pie Hole billboard on a city street",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/shared/banner-v3.jpg",
-                "alt": "Pie Hole Marketing posters wheatpasted on a concrete wall"
+                "src": "/assets/images/work/pie-hole-marketing/billboard.jpg",
+                "alt": "Pie Hole billboard on a city street"
               }
             }
           ]
@@ -495,8 +495,9 @@
         "Illustration"
       ],
       "hero": {
-        "src": "/assets/images/shared/1-banner-image.jpg",
-        "alt": "Two friends in NativeMade tees above the Tennessee River Gorge"
+        "src": "/assets/images/work/nativemade/nativemade-hero.jpg",
+        "alt": "A friend laughing in a NativeMade TENN tee above the Tennessee River Gorge",
+        "pos": "22% 50%"
       },
       "statement": "NativeMade is my own brand, and a billboard for Chattanooga. It’s a piece of this city you get to take with you. A super soft time capsule, available in your size.",
       "live": "https://nativemade.co/",
@@ -1561,7 +1562,7 @@
     "cat": [
       "brand"
     ],
-    "k": "#CEAC12",
+    "k": "#0B6664",
     "cover": "/assets/images/work/covers/logos.jpg",
     "line": "A running collection of marks, badges and wordmarks.",
     "url": "/logos/",
@@ -1570,10 +1571,10 @@
     "colTags": [
       "Marks, badges and wordmarks"
     ],
-    "bg": "#B3AB88",
-    "ink": "#02161E",
+    "bg": "#0B6664",
+    "ink": "#FDF9E7",
     "cta": "See all logos",
-    "accent": "#B3AB88",
+    "accent": "#2FB3AE",
     "case": {
       "kicker": "Logos · Ongoing",
       "tags": [

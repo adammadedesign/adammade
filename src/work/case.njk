@@ -27,7 +27,7 @@ eleventyComputed:
 <div class="fade cs-pills">{% for t in c.tags %}<span class="cs-pill">{{ t }}</span>{% endfor %}</div>
 <div class="mask cs-title-mask"><h1 class="cs-title rise">{{ p.name }}</h1></div>
 </div>
-<div class="cs-cover reveal">{% img c.hero.src, c.hero.alt, { cls: 'par', eager: true, sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+<div class="cs-cover reveal">{% img c.hero.src, c.hero.alt, { cls: 'par', eager: true, sizes: '100vw', attrs: ('style="object-position: ' + c.hero.pos + '"') if c.hero.pos else '' } %}</div>
 </section>
 
 {%- if c.statement %}
@@ -45,7 +45,7 @@ eleventyComputed:
 {%- for it in g.items %}
 {%- set gap = ' style="margin-bottom: 16px"' if not loop.last else '' %}
 {%- if it.type == 'full' %}
-<div class="cs-img" data-img data-par{{ gap | safe }}>{% img it.image.src, it.image.alt, { sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+<div class="cs-img" data-img data-par{{ gap | safe }}>{% img it.image.src, it.image.alt, { sizes: '100vw' } %}</div>
 {%- elif it.type == 'pair' %}
 <div class="cs-pair"{{ gap | safe }}>
 {%- for im in it.images %}
@@ -55,7 +55,7 @@ eleventyComputed:
 {%- elif it.type == 'stack' %}
 <div class="cs-stack"{{ gap | safe }}>
 {%- for im in it.images %}
-<div class="stk" style="top: {{ 120 + loop.index0 * 24 }}px"><div class="cs-img">{% img im.src, im.alt, { sizes: '(max-width: 1440px) 100vw, 1376px' } %}<span class="stk-cap">{{ im.cap }}</span></div></div>
+<div class="stk" style="top: {{ 120 + loop.index0 * 24 }}px"><div class="cs-img">{% img im.src, im.alt, { sizes: '100vw' } %}<span class="stk-cap">{{ im.cap }}</span></div></div>
 {%- endfor %}
 </div>
 {%- elif it.type == 'text' %}
@@ -84,13 +84,13 @@ eleventyComputed:
 {%- endif %}
 
 <section class="cs-pull" aria-label="Next case study">
-<a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="background: {{ nx.bg }}; color: {{ nx.ink }}">
+<a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="--cbg: {{ nx.bg }}; background: {{ nx.bg }}; color: {{ nx.ink }}">
 <div class="cs-pull-inner"><div class="cs-pull-head">
 <div class="cs-pull-fade"><span class="cs-kicker">{{ nx.case.kicker }}</span></div>
 <div class="cs-pull-fade cs-pills">{% for t in nx.case.tags %}<span class="cs-pill" style="background: {{ 'rgba(255,255,255,.24)' if nxDark else 'rgba(253,249,231,.14)' }}">{{ t }}</span>{% endfor %}</div>
 <div class="mask"><p class="cs-title cs-pull-title">{{ nx.name }}</p></div>
 </div>
-<div class="cs-pull-cover">{% img nx.case.hero.src, '', { sizes: '(max-width: 1440px) 100vw, 1376px' } %}</div>
+<div class="cs-pull-cover">{% img nx.case.hero.src, '', { sizes: '100vw', attrs: ('style="object-position: ' + nx.case.hero.pos + '"') if nx.case.hero.pos else '' } %}</div>
 </div>
 <div class="cs-pull-peek"><span class="cs-kicker cs-peek-k">Next</span><span class="cs-pull-name">{{ nx.name }}</span><span class="cs-pull-bar"><span></span></span><span class="cs-pull-hint">Keep scrolling</span></div>
 </a>

@@ -1,0 +1,46 @@
+/* Draft All work page: fixed header, one centred card, and scrolling moves sideways through
+   every case study in an endless loop. */
+html,body{overflow:hidden;height:100%;overscroll-behavior:none}
+.wl-headbar{position:fixed;top:0;left:0;right:0;z-index:900}
+.wl-headbar .site-head{position:relative}
+.wl-stage{position:fixed;inset:0;overflow:hidden;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+/* Same spots as Say hello: title row at 176px (112px on phones), the 3D object at 65% across and
+   halfway down the row, and the row as tall as Say hello's title plus socials. */
+.wl-intro{position:absolute;left:0;right:0;top:0;padding-top:176px;opacity:calc(1 - var(--t,0) * 1.25);pointer-events:none;will-change:transform,opacity}
+.wl-row{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.wl-row>*:not(.wl-obj){position:relative;z-index:1}
+.wl-obj{position:absolute;left:65%;top:50%;width:420px;height:auto;z-index:0;pointer-events:none;transform:translate(-50%,-50%);filter:brightness(.8);will-change:transform}
+.wl-intro .sh-hl{position:relative;display:block;width:max-content;max-width:100%;padding-bottom:86px}
+.sh-h{position:relative;z-index:1;margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:min(260px,17vw);white-space:nowrap;line-height:.9;text-transform:uppercase;color:var(--off-white)}
+.rl-i{display:block;text-shadow:0 .9em var(--hc,var(--orange));transition:transform .55s cubic-bezier(.77,0,.18,1)}
+.sh-roll .rl{animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.25s + var(--wd,0) * .125s)}
+@media (prefers-reduced-motion:reduce){.rl-i{transition:none}.sh-roll .rl{animation:none}}
+/* At rest the centred card is scaled to the content column's width with its top where Say hello's
+   form starts; scrolling shrinks it to its loop size and lifts it to the middle. */
+.wl-track{position:absolute;left:50%;top:calc(50% + 28px);width:0;height:0;transform:translateY(calc((1 - var(--t,0)) * var(--peek,60vh))) scale(calc(1 + (var(--s0,1) - 1) * (1 - var(--t,0))));will-change:transform}
+.wl-card{--w:min(70vw,1080px);position:absolute;left:calc(var(--w) / -2);top:calc(min(66vh,640px) / -2);width:var(--w);height:min(66vh,640px);text-decoration:none;will-change:transform;-webkit-user-drag:none;
+  /* dark like the My Services cards; the centred card fades to its project colour (--f, set in JS) */
+  --cbg:color-mix(in srgb,var(--cc) calc(var(--f,0) * 100%),var(--aqua));
+  color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),var(--pink-grey))}
+/* the site's a:hover{color:inherit} would turn the text white */
+.wl-card:hover{color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),var(--pink-grey))}
+/* tilts toward the pointer, like the My Services cards */
+.wl-tilt{position:absolute;inset:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate;background:var(--aqua);box-shadow:inset 0 0 0 1px rgba(253,249,231,calc(.07 * (1 - var(--f,0))));transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.19,1,.22,1)}
+@media (prefers-reduced-motion:reduce){.wl-tilt{transform:none;transition:none}}
+.wl-tilt::before{content:"";position:absolute;inset:0;background:var(--cc);opacity:var(--f,0);pointer-events:none}
+.wl-card:focus-visible{outline:none}.wl-card:focus-visible .wl-tilt{outline:3px solid var(--off-white);outline-offset:4px}
+.wl-meta{position:relative;z-index:2;padding:24px 26px 0;pointer-events:none}
+.wl-pills{display:flex;flex-wrap:wrap;gap:6px}
+.wl-pill{display:inline-flex;align-items:center;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;border-radius:999px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,rgba(255,255,255,.24) calc(var(--f,0) * 100%),rgba(253,249,231,.14))}
+.wl-name{position:relative;margin:12px 0 -.42em;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(56px,7vw,110px);line-height:.86;text-transform:uppercase;text-shadow:0 2px 6px color-mix(in srgb,var(--cbg) 35%,transparent),0 4px 28px color-mix(in srgb,var(--cbg) 45%,transparent)}
+.wl-img{position:relative;z-index:1;flex:1;margin:0 12px 12px;border-radius:16px;overflow:hidden;background:var(--bg)}
+.wl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + var(--z,0) * .05));pointer-events:none}
+.wl-count{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);opacity:calc(var(--t,0) * 2 - 1)}
+.wl-cur-name{margin-left:10px;color:var(--off-white)}
+@media (max-width:767px){
+  .wl-row{flex-direction:column;align-items:flex-start;gap:24px}
+    .wl-obj{display:none}
+  .sh-h{font-size:min(260px,24vw)}
+  .wl-card{--w:84vw;height:min(62vh,560px);top:calc(min(62vh,560px) / -2)}
+}
+@media (max-width:600px){.wl-intro{padding-top:112px}.sh-h{font-size:min(120px,27vw)}}
