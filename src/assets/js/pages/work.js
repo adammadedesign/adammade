@@ -3,7 +3,7 @@
 // arrow keys) moves sideways through the case studies. The row wraps, so it never ends.
 // When you stop, the nearest card eases to the centre.
 import { reduce, pointer } from '../core.js';
-import '../cursor.js';
+import { cursor } from '../cursor.js';
 import '../header.js';
 import '../transition.js';
 import { initLetterRoll } from '../letter-roll.js';
@@ -68,12 +68,13 @@ addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-  if (!drag.ax && moved > 6) drag.ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+  if (!drag.ax && moved > 6) { drag.ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; if (drag.ax === 'x') cursor.lock('drag'); }  // the two-arrow drag cursor, like the other sliders
   if (drag.ax === 'x') side(-dx * 1.4);
   else if (drag.ax === 'y') { if (dy < 0) down(-dy * 1.4); else if (dy > 0) up(dy * 1.4); }
 });
-addEventListener('pointerup', () => { drag = null; });
-addEventListener('pointercancel', () => { drag = null; });
+const endDrag = () => { if (drag && drag.ax === 'x') cursor.unlock(); drag = null; };
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
 
 // keys: Down/Space lift the card then step on; Up goes back to the title; Left/Right step
 addEventListener('keydown', (e) => {
@@ -97,7 +98,7 @@ stage.addEventListener('mousemove', (e) => {
 stage.addEventListener('mouseleave', () => { if (tiltEl) { tiltEl.style.setProperty('--rx', '0deg'); tiltEl.style.setProperty('--ry', '0deg'); tiltEl = null; } });
 
 // dashes: jump to that case study the short way round
-let shown = 0;
+let shown = -1;
 dots.forEach((d, i) => d.addEventListener('click', (e) => {
   e.stopPropagation();
   let k = ((i - centred) % N + N) % N; if (k > N / 2) k -= N;
@@ -149,6 +150,9 @@ function frame(t) {
   }
   if (shown !== centred) {
     shown = centred;
+    // the centred card opens (view cursor); side cards only get pulled over (drag cursor)
+    cards.forEach((c, k) => c.setAttribute('data-cursor', k === centred ? 'view' : 'drag'));
+    cursor.refresh();
     dots.forEach((d, k) => { d.classList.toggle('on', k === centred); if (k === centred) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   }
   requestAnimationFrame(frame);
