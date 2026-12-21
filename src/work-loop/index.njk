@@ -11,11 +11,11 @@ description: Every adammade project in an endless loop.
 </div>
 </div>
 <main id="main" tabindex="-1" class="wl-stage" aria-label="All work">
-<div class="wl-intro">
+<div class="wl-intro"><div class="wrap"><div class="wl-row">
+<img class="wl-obj" src="{{ '/assets/images/3d/3d-kettlebells.webp' | url }}" alt="" aria-hidden="true">
 {%- set rt = { label: 'All work', words: [{ key: 'all', text: 'ALL', color: '#FD521F' }, { key: 'work', text: 'WORK', color: '#2FB3AE' }] } %}
 {% include "partials/roll-title.njk" %}
-<p class="wl-hint"><span>Scroll</span><i aria-hidden="true"></i></p>
-</div>
+</div></div></div>
 <div class="wl-track" role="list">
 {%- for p in projects %}
 <a class="wl-card" role="listitem" href="{{ p.url | url }}" data-swipe="{{ p.bg }}" data-cursor="view" draggable="false" style="--cbg: {{ p.bg }}; background: {{ p.bg }}; color: {{ p.ink }}">

@@ -2,7 +2,7 @@
 // the title away and brings the cards up, then every bit of scrolling (wheel, trackpad, drag,
 // arrow keys) moves sideways through the case studies. The row wraps, so it never ends.
 // When you stop, the nearest card eases to the centre.
-import { reduce } from '{{ "/assets/js/core.js" | url }}';
+import { reduce, pointer } from '{{ "/assets/js/core.js" | url }}';
 import '{{ "/assets/js/cursor.js" | url }}';
 import '{{ "/assets/js/header.js" | url }}';
 import '{{ "/assets/js/transition.js" | url }}';
@@ -20,8 +20,16 @@ const N = cards.length;
 curName.textContent = cards[0].querySelector('.wl-name').textContent;
 const INTRO = 420;            // px of scrolling spent on the intro
 let step = 0, loop = 0;       // card pitch and one full lap, in px
-const measure = () => { const w = cards[0].offsetWidth; step = w + Math.max(24, Math.min(48, innerWidth * 0.03)); loop = step * N; };
-measure(); addEventListener('resize', () => { measure(); target = snapTo(target); });
+const obj = document.querySelector('.wl-obj');
+// At rest the cards sit low, their top edge just peeking up from the bottom of the screen.
+// Scrolling lifts the centred one to the middle and locks it there.
+const measure = () => {
+  const w = cards[0].offsetWidth; step = w + Math.max(24, Math.min(48, innerWidth * 0.03)); loop = step * N;
+  const H = innerHeight || 900, ch = cards[0].offsetHeight, cy = H / 2 + 28;
+  const peekTop = H - Math.max(110, H * 0.15);
+  document.documentElement.style.setProperty('--peek', Math.max(0, peekTop - (cy - ch / 2)).toFixed(0) + 'px');
+};
+measure(); addEventListener('load', measure); document.fonts && document.fonts.ready.then(measure); addEventListener('resize', () => { measure(); target = snapTo(target); });
 
 let target = 0, v = 0, lastInput = 0, snapping = false, centred = 0;
 const snapTo = (x) => (x <= INTRO * 0.5 ? 0 : INTRO + Math.round((x - INTRO) / step) * step);
@@ -65,7 +73,7 @@ cards.forEach((c, i) => c.addEventListener('click', (e) => {
 }, true));
 
 const wrap = (x) => ((x % loop) + loop * 1.5) % loop - loop / 2; // into [-loop/2, loop/2)
-let prev = 0;
+let prev = 0, mX = 0, mY = 0;
 function frame(t) {
   const dt = Math.min(64, t - prev || 16); prev = t;
   // once input stops, ease to the nearest card
@@ -86,6 +94,13 @@ function frame(t) {
     cards[i].style.setProperty('--z', (1 - n).toFixed(3));
     cards[i].tabIndex = n < 0.5 ? 0 : -1;
     if (Math.abs(x) < best) { best = Math.abs(x); centred = i; }
+  }
+  // the 3D object drifts with the pointer, like the mailbox on Say hello
+  if (obj && !reduce) {
+    const w = innerWidth || 1440, h = innerHeight || 900;
+    const gx = pointer.pm ? (pointer.tx / w - 0.5) * 2 : 0, gy = pointer.pm ? (pointer.ty / h - 0.5) * 2 : 0;
+    mX += (Math.sign(gx) * gx * gx * 22 - mX) * 0.06; mY += (Math.sign(gy) * gy * gy * 22 - mY) * 0.06;
+    obj.style.transform = 'translate(-50%,-50%) translate(' + mX.toFixed(2) + 'px,' + mY.toFixed(2) + 'px)';
   }
   const label = String(centred + 1).padStart(2, '0');
   if (now.textContent !== label) { now.textContent = label; curName.textContent = cards[centred].querySelector('.wl-name').textContent; }
