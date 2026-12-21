@@ -5,7 +5,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "build:root": "ELEVENTY_PATH_PREFIX=/ eleventy"
+    "build:preview": "ELEVENTY_PATH_PREFIX=/adammade/ eleventy"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
