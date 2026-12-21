@@ -706,20 +706,19 @@
         "Package design"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/copper-caverns.jpg",
-        "alt": "Copper Caverns project cover"
+        "src": "/assets/images/work/copper-caverns/copper-caverns---banner-cloth.jpg",
+        "alt": "Copper Caverns C mark printed on rippled copper-colored fabric"
       },
       "statement": "Branding and packaging for Chattanooga's favorite new distillery.",
       "gallery": [
         {
-          "label": "Copper Caverns",
+          "label": "Copper Caverns Distillery sign painted on a brick wall",
           "items": [
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/copper-caverns/copper-caverns---banner-cloth.jpg",
-                "alt": "Copper Caverns: project image 1",
-                "altTodo": true
+                "src": "/assets/images/work/covers/copper-caverns.jpg",
+                "alt": "Copper Caverns Distillery sign painted on a brick wall"
               }
             }
           ]

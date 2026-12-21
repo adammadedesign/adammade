@@ -11,9 +11,9 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
 .wl-row>*:not(.wl-obj){position:relative;z-index:1}
 .wl-obj{position:absolute;left:65%;top:50%;width:420px;height:auto;z-index:0;pointer-events:none;transform:translate(-50%,-50%);filter:brightness(.8);will-change:transform}
 .wl-intro .sh-hl{position:relative;display:block;width:max-content;max-width:100%}
-/* stats sit where Say hello's social icons are: 36px below the title, 50px tall */
-.wl-stats{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.wl-stat{height:50px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 18px 0 16px;border-radius:12px;background:var(--aqua);border:1px solid rgba(253,249,231,.07)}
+/* stats fill the space Say hello's social icons use (36px gap + 50px icons = 86px), as 22px + 64px pills */
+.wl-stats{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wl-stat{height:64px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 26px 0 24px;border-radius:12px;background:var(--aqua);border:1px solid rgba(253,249,231,.07)}
 .wl-stat b{font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:44px;line-height:1;padding-top:5px;color:var(--off-white)}
 .wl-stat:nth-child(1) b{color:var(--orange)}.wl-stat:nth-child(2) b{color:var(--gold)}.wl-stat:nth-child(3) b{color:var(--light-teal)}
 .wl-stat span{position:relative;top:1.5px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-grey);white-space:nowrap}
@@ -53,4 +53,4 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
   .sh-h{font-size:min(260px,24vw)}
   .wl-card{--w:84vw;height:min(62vh,560px);top:calc(min(62vh,560px) / -2)}
 }
-@media (max-width:600px){.wl-intro{padding-top:112px}.wl-stats{flex-wrap:nowrap;gap:6px}.wl-stat{flex:1 1 0;min-width:0;height:50px;gap:7px;padding:0 10px}.wl-stat b{font-size:26px}.wl-stat span{font-size:10px;line-height:1.15;white-space:normal}.sh-h{font-size:min(120px,27vw)}}
+@media (max-width:600px){.wl-intro{padding-top:112px}.wl-stats{flex-wrap:nowrap;gap:6px}.wl-stat{flex:1 1 0;min-width:0;height:64px;gap:7px;padding:0 10px}.wl-stat b{font-size:26px}.wl-stat span{font-size:10px;line-height:1.15;white-space:normal}.sh-h{font-size:min(120px,27vw)}}
