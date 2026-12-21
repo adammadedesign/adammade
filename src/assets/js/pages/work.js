@@ -34,6 +34,8 @@ const measure = () => {
   const top = rowBottom + (W <= 600 ? 40 : 104);           // Say hello's gap above its form
   const s0 = Math.max(1, (Math.min(W, 1440) - 64) / w);     // the content column's width
   document.documentElement.style.setProperty('--s0', s0.toFixed(4));
+  // the dashes sit halfway between the locked card's bottom edge and the bottom of the screen
+  document.documentElement.style.setProperty('--ind-y', ((cy + ch / 2 + H) / 2).toFixed(1) + 'px');
   document.documentElement.style.setProperty('--peek', (top - cy + ch * s0 / 2).toFixed(1) + 'px');
 };
 measure(); addEventListener('load', measure); document.fonts && document.fonts.ready.then(measure); addEventListener('resize', measure);
