@@ -11,13 +11,11 @@ import { initLetterRoll } from '../letter-roll.js';
 const stage = document.querySelector('.wl-stage');
 const track = document.querySelector('.wl-track');
 const cards = [...track.querySelectorAll('.wl-card')];
-const now = document.querySelector('.wl-now');
-const curName = document.querySelector('.wl-cur-name');
+const dots = [...document.querySelectorAll('.wl-dot')];
 const hl = document.querySelector('.sh-hl');
 if (hl) initLetterRoll([...hl.querySelectorAll('.rl')], () => { const b = hl.getBoundingClientRect(); return { left: b.left - 20, right: b.right + 20, top: b.top - 10, bottom: b.bottom + 10 }; });
 
 const N = cards.length;
-curName.textContent = cards[0].querySelector('.wl-name').textContent;
 // ---- Feel: tune these ----
 const INTRO = 760;        // px of scrolling from the title to the card locked in the middle (more = slower, longer lift)
 const SPEED = 0.85;       // how far the row moves per px of scrolling or dragging (lower = slower)
@@ -95,6 +93,15 @@ stage.addEventListener('mousemove', (e) => {
 });
 stage.addEventListener('mouseleave', () => { if (tiltEl) { tiltEl.style.setProperty('--rx', '0deg'); tiltEl.style.setProperty('--ry', '0deg'); tiltEl = null; } });
 
+// dashes: jump to that case study the short way round
+let shown = 0;
+dots.forEach((d, i) => d.addEventListener('click', (e) => {
+  e.stopPropagation();
+  let k = ((i - centred) % N + N) % N; if (k > N / 2) k -= N;
+  tI = INTRO; tP = snapP(tP) + k * step; lastInput = 0; snapping = false;
+}));
+dots.forEach((d) => d.addEventListener('pointerdown', (e) => e.stopPropagation()));
+
 // a click after a drag does nothing; a click on a side card (or before the lift) brings it to the centre first
 cards.forEach((c, i) => c.addEventListener('click', (e) => {
   if (moved > 6) { e.preventDefault(); e.stopImmediatePropagation(); return; }
@@ -137,8 +144,10 @@ function frame(t) {
     mX += (Math.sign(gx) * gx * gx * 22 - mX) * 0.06; mY += (Math.sign(gy) * gy * gy * 22 - mY) * 0.06;
     obj.style.transform = 'translate(-50%,-50%) translate(' + mX.toFixed(2) + 'px,' + mY.toFixed(2) + 'px)';
   }
-  const label = String(centred + 1).padStart(2, '0');
-  if (now.textContent !== label) { now.textContent = label; curName.textContent = cards[centred].querySelector('.wl-name').textContent; }
+  if (shown !== centred) {
+    shown = centred;
+    dots.forEach((d, k) => { d.classList.toggle('on', k === centred); if (k === centred) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

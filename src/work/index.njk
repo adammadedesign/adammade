@@ -31,6 +31,8 @@ js: work
 </a>
 {%- endfor %}
 </div>
-<div class="wl-count" aria-live="polite"><span class="wl-now">01</span> / {{ ("0" + (projects | length)) if (projects | length) < 10 else (projects | length) }} <span class="wl-cur-name"></span></div>
+<div class="wl-ind" role="group" aria-label="Choose a case study">
+{%- for p in projects %}<button type="button" class="wl-dot{{ ' on' if loop.first }}" data-i="{{ loop.index0 }}" data-cursor="button" aria-label="{{ loop.index }} of {{ projects | length }}: {{ p.name }}"{{ ' aria-current="true"' if loop.first }}></button>{% endfor -%}
+</div>
 </main>
 </div>
