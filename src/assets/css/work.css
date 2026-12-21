@@ -3,7 +3,7 @@
 html,body{overflow:hidden;height:100%;overscroll-behavior:none}
 .wl-headbar{position:fixed;top:0;left:0;right:0;z-index:900}
 .wl-headbar .site-head{position:relative}
-.wl-stage{position:fixed;inset:0;overflow:hidden;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.wl-stage{touch-action:none;position:fixed;inset:0;overflow:hidden;outline:none;touch-action:none;user-select:none;-webkit-user-select:none}
 /* Same spots as Say hello: title row at 176px (112px on phones), the 3D object at 65% across and
    halfway down the row, and the row as tall as Say hello's title plus socials. */
 .wl-intro{position:absolute;left:0;right:0;top:0;padding-top:176px;opacity:calc(1 - var(--t,0) * 1.25);pointer-events:none;will-change:transform,opacity}
