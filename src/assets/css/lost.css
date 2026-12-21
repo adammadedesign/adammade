@@ -3,6 +3,8 @@ html,body{height:100%}
 .lost-stage{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;outline:0}
 .lost-obj{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
 .lost-par,.lost-bpar{grid-area:1/1;will-change:transform}
+/* the solid artwork fills only the top 82% of the image (the rest is a faint shadow), so push it down to sit centred on screen */
+.lost-par{--sh:calc(min(94vh,1000px)*.091);margin:var(--sh) 0 calc(-1*var(--sh))}
 .lost-par img{display:block;height:min(94vh,1000px);width:auto;max-width:none;filter:brightness(.55);animation:lostFloat 9s ease-in-out infinite}
 .lost-bpar{position:relative;height:min(94vh,1000px);aspect-ratio:1258/1107}
 .lost-bpar img{position:absolute;left:-9.38%;top:-15.36%;width:121.14%;max-width:none;height:auto;filter:brightness(.8);animation:lostFloatB 6s ease-in-out infinite}
@@ -16,5 +18,5 @@ html,body{height:100%}
 .lost-p{margin:40px 0 0;max-width:580px;font-size:22px;line-height:1.4;color:var(--off-white)}
 .lost-btn{margin-top:48px;font-size:18px;padding:6px 40px 6px 6px;gap:32px}
 .lost-btn .hi{width:56px;height:56px;background:var(--teal)}
-@media (max-width:600px){.lost-h{font-size:min(120px,22vw)}.lost-p{font-size:18px}.lost-par img,.lost-bpar{height:auto;width:130vw}}
+@media (max-width:600px){.lost-h{font-size:min(120px,22vw)}.lost-p{font-size:18px}.lost-par img,.lost-bpar{height:auto;width:130vw}.lost-par{--sh:calc(130vw*1461/1834*.091)}}
 @media (prefers-reduced-motion:reduce){.lost-par img,.lost-bpar img{animation:none}.rl-i{transition:none}}
