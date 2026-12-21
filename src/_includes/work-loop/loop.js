@@ -18,7 +18,13 @@ if (hl) initLetterRoll([...hl.querySelectorAll('.rl')], () => { const b = hl.get
 
 const N = cards.length;
 curName.textContent = cards[0].querySelector('.wl-name').textContent;
-const INTRO = 420;            // px of scrolling spent on the intro
+// ---- Feel: tune these ----
+const INTRO = 760;        // px of scrolling from the title to the card locked in the middle (more = slower, longer lift)
+const SPEED = 0.85;       // how far the row moves per px of scrolling or dragging (lower = slower)
+const FOLLOW = 160;       // ms the motion trails your scrolling (higher = smoother and floatier, lower = tighter)
+const SNAP_WAIT = 320;    // ms of stillness before it settles onto a card (higher = less eager)
+const SNAP_EASE = 300;    // ms feel of that settle (higher = gentler)
+// ----
 let step = 0, loop = 0;       // card pitch and one full lap, in px
 const obj = document.querySelector('.wl-obj');
 // At rest the centred card lines up with Say hello's form (see loop.css).
@@ -41,9 +47,9 @@ measure(); addEventListener('load', measure); document.fonts && document.fonts.r
 let tI = 0, vI = 0, tP = 0, vP = 0, lastInput = 0, snapping = false, centred = 0;
 const snapP = (x) => Math.round(x / step) * step;
 const touch = () => { lastInput = performance.now(); snapping = false; };
-const down = (d) => { touch(); const room = INTRO - tI; if (d <= room) tI += d; else { tI = INTRO; tP += d - room; } };
-const up = () => { touch(); tI = 0; };
-const side = (d) => { if (tI < INTRO * 0.5) return; touch(); tI = INTRO; tP += d; };
+const down = (d) => { touch(); d *= SPEED; const room = INTRO - tI; if (d <= room) tI += d; else { tI = INTRO; tP += d - room; } };
+const up = (d) => { touch(); tI = Math.max(0, tI - d); };   // scrolling up rewinds the lift, like Say hello
+const side = (d) => { if (tI < INTRO * 0.5) return; touch(); tI = INTRO; tP += d * SPEED; };
 addEventListener('resize', () => { tP = snapP(tP); });
 
 stage.addEventListener('wheel', (e) => {
@@ -51,7 +57,7 @@ stage.addEventListener('wheel', (e) => {
   const m = e.deltaMode === 1 ? 32 : 1;
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) side(e.deltaX * m);
   else if (e.deltaY > 0) down(e.deltaY * m);
-  else if (e.deltaY < -2) up();
+  else if (e.deltaY < 0) up(-e.deltaY * m);
 }, { passive: false });
 
 // drag (mouse or touch): sideways pulls the row; upward is a scroll down, downward goes back up
@@ -63,7 +69,7 @@ addEventListener('pointermove', (e) => {
   drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
   if (!drag.ax && moved > 6) drag.ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
   if (drag.ax === 'x') side(-dx * 1.4);
-  else if (drag.ax === 'y') { if (dy < 0) down(-dy * 1.4); else if (dy > 3) up(); }
+  else if (drag.ax === 'y') { if (dy < 0) down(-dy * 1.4); else if (dy > 0) up(dy * 1.4); }
 });
 addEventListener('pointerup', () => { drag = null; });
 addEventListener('pointercancel', () => { drag = null; });
@@ -92,8 +98,8 @@ let prev = 0, mX = 0, mY = 0;
 function frame(t) {
   const dt = Math.min(64, t - prev || 16); prev = t;
   // once input stops, ease to the nearest card (and fully into or out of the intro)
-  if (!drag && !snapping && t - lastInput > 160) { tP = snapP(tP); tI = tI > INTRO * 0.5 ? INTRO : 0; snapping = true; }
-  const k = reduce ? 1 : 1 - Math.exp(-dt / (snapping ? 110 : 70));
+  if (!drag && !snapping && t - lastInput > SNAP_WAIT) { tP = snapP(tP); tI = tI > INTRO * 0.5 ? INTRO : 0; snapping = true; }
+  const k = reduce ? 1 : 1 - Math.exp(-dt / (snapping ? SNAP_EASE : FOLLOW));
   vI += (tI - vI) * k; if (Math.abs(tI - vI) < 0.05) vI = tI;
   vP += (tP - vP) * k; if (Math.abs(tP - vP) < 0.05) vP = tP;
 
