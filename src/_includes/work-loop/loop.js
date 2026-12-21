@@ -21,54 +21,69 @@ curName.textContent = cards[0].querySelector('.wl-name').textContent;
 const INTRO = 420;            // px of scrolling spent on the intro
 let step = 0, loop = 0;       // card pitch and one full lap, in px
 const obj = document.querySelector('.wl-obj');
-// At rest the cards sit low, their top edge just peeking up from the bottom of the screen.
-// Scrolling lifts the centred one to the middle and locks it there.
+// At rest the centred card lines up with Say hello's form (see loop.css).
 const measure = () => {
   const w = cards[0].offsetWidth; step = w + Math.max(24, Math.min(48, innerWidth * 0.03)); loop = step * N;
-  const H = innerHeight || 900, ch = cards[0].offsetHeight, cy = H / 2 + 28;
-  const peekTop = H - Math.max(110, H * 0.15);
-  document.documentElement.style.setProperty('--peek', Math.max(0, peekTop - (cy - ch / 2)).toFixed(0) + 'px');
+  const W = innerWidth || 1440, H = innerHeight || 900, ch = cards[0].offsetHeight, cy = H / 2 + 28;
+  const intro = document.querySelector('.wl-intro'), row = document.querySelector('.wl-row');
+  const rowBottom = intro.offsetTop + row.offsetTop + row.offsetHeight;
+  const top = rowBottom + (W <= 600 ? 40 : 104);           // Say hello's gap above its form
+  const s0 = Math.max(1, (Math.min(W, 1440) - 64) / w);     // the content column's width
+  document.documentElement.style.setProperty('--s0', s0.toFixed(4));
+  document.documentElement.style.setProperty('--peek', (top - cy + ch * s0 / 2).toFixed(1) + 'px');
 };
-measure(); addEventListener('load', measure); document.fonts && document.fonts.ready.then(measure); addEventListener('resize', () => { measure(); target = snapTo(target); });
+measure(); addEventListener('load', measure); document.fonts && document.fonts.ready.then(measure); addEventListener('resize', measure);
 
-let target = 0, v = 0, lastInput = 0, snapping = false, centred = 0;
-const snapTo = (x) => (x <= INTRO * 0.5 ? 0 : INTRO + Math.round((x - INTRO) / step) * step);
-const push = (d) => { target = Math.max(0, target + d); lastInput = performance.now(); snapping = false; };
+// Two positions: the intro (0 = title, INTRO = card locked in the middle) and the row (any
+// number of px; it wraps, so it runs forever both ways). Scrolling down finishes the intro and
+// then moves the row; scrolling up always goes back to the title. Sideways scrolling, dragging
+// and arrow keys move only the row, like the My Services cards.
+let tI = 0, vI = 0, tP = 0, vP = 0, lastInput = 0, snapping = false, centred = 0;
+const snapP = (x) => Math.round(x / step) * step;
+const touch = () => { lastInput = performance.now(); snapping = false; };
+const down = (d) => { touch(); const room = INTRO - tI; if (d <= room) tI += d; else { tI = INTRO; tP += d - room; } };
+const up = () => { touch(); tI = 0; };
+const side = (d) => { if (tI < INTRO * 0.5) return; touch(); tI = INTRO; tP += d; };
+addEventListener('resize', () => { tP = snapP(tP); });
 
-// wheel and trackpad: vertical and sideways both move the row
 stage.addEventListener('wheel', (e) => {
   e.preventDefault();
-  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  push(d * (e.deltaMode === 1 ? 32 : 1));
+  const m = e.deltaMode === 1 ? 32 : 1;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) side(e.deltaX * m);
+  else if (e.deltaY > 0) down(e.deltaY * m);
+  else if (e.deltaY < -2) up();
 }, { passive: false });
 
-// drag (mouse or touch): pull the row
+// drag (mouse or touch): sideways pulls the row; upward is a scroll down, downward goes back up
 let drag = null, moved = 0;
-stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; moved = 0; });
+stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, ax: null }; moved = 0; });
 addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
-  push(-(Math.abs(dx) > Math.abs(dy) ? dx : dy) * 1.4);
+  if (!drag.ax && moved > 6) drag.ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+  if (drag.ax === 'x') side(-dx * 1.4);
+  else if (drag.ax === 'y') { if (dy < 0) down(-dy * 1.4); else if (dy > 3) up(); }
 });
 addEventListener('pointerup', () => { drag = null; });
 addEventListener('pointercancel', () => { drag = null; });
 
-// keys: one card at a time; Enter opens the centred one
+// keys: Down/Space lift the card then step on; Up goes back to the title; Left/Right step
 addEventListener('keydown', (e) => {
   const k = e.key;
-  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); target = snapTo(Math.max(target, INTRO - step) + step); lastInput = 0; }
-  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); target = Math.max(0, snapTo(target - step)); lastInput = 0; }
-  else if (k === 'Enter' && document.activeElement === document.body && v > INTRO * 0.6) cards[centred].click();
+  if (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); if (tI < INTRO) tI = INTRO; else tP = snapP(tP) + step; lastInput = 0; }
+  else if (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); tI = 0; lastInput = 0; }
+  else if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); tI = INTRO; tP = snapP(tP) + (k === 'ArrowRight' ? step : -step); lastInput = 0; }
+  else if (k === 'Enter' && document.activeElement === document.body && vI > INTRO * 0.6) cards[centred].click();
 });
 
-// a click after a drag does nothing; a click on a side card brings it to the centre first
+// a click after a drag does nothing; a click on a side card (or before the lift) brings it to the centre first
 cards.forEach((c, i) => c.addEventListener('click', (e) => {
   if (moved > 6) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-  if (i !== centred || Math.abs(v - target) > 4) {
+  if (i !== centred || Math.abs(vP - tP) > 4 || tI < INTRO) {
     e.preventDefault(); e.stopImmediatePropagation();
     let d = ((i - centred) % N + N) % N; if (d > N / 2) d -= N;
-    target = snapTo(target) + d * step; if (target < INTRO) target = INTRO; lastInput = 0;
+    tI = INTRO; tP = snapP(tP) + d * step; lastInput = 0;
   }
 }, true));
 
@@ -76,22 +91,24 @@ const wrap = (x) => ((x % loop) + loop * 1.5) % loop - loop / 2; // into [-loop/
 let prev = 0, mX = 0, mY = 0;
 function frame(t) {
   const dt = Math.min(64, t - prev || 16); prev = t;
-  // once input stops, ease to the nearest card
-  if (!drag && !snapping && t - lastInput > 160) { target = snapTo(target); snapping = true; }
+  // once input stops, ease to the nearest card (and fully into or out of the intro)
+  if (!drag && !snapping && t - lastInput > 160) { tP = snapP(tP); tI = tI > INTRO * 0.5 ? INTRO : 0; snapping = true; }
   const k = reduce ? 1 : 1 - Math.exp(-dt / (snapping ? 110 : 70));
-  v += (target - v) * k; if (Math.abs(target - v) < 0.05) v = target;
+  vI += (tI - vI) * k; if (Math.abs(tI - vI) < 0.05) vI = tI;
+  vP += (tP - vP) * k; if (Math.abs(tP - vP) < 0.05) vP = tP;
 
-  const intro = Math.min(1, v / INTRO); const ti = intro * intro * (3 - 2 * intro);
+  const intro = Math.min(1, vI / INTRO); const ti = intro * intro * (3 - 2 * intro);
   document.documentElement.style.setProperty('--t', ti.toFixed(4));
-  const pos = Math.max(0, v - INTRO);
+  const pos = vP;
   let best = 1e9;
   for (let i = 0; i < N; i++) {
     const x = wrap(i * step - pos);
     const n = Math.min(1, Math.abs(x) / step);          // 0 centred, 1 one card away
     const s = 1 - n * 0.12, o = 1 - Math.min(1, Math.abs(x) / step) * 0.45;
     cards[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + s.toFixed(4) + ')';
-    cards[i].style.opacity = o.toFixed(3);
+    cards[i].style.opacity = (o * (1 - (1 - ti) * Math.min(1, n * 3))).toFixed(3); // side cards wait for the lift
     cards[i].style.setProperty('--z', (1 - n).toFixed(3));
+    const f = Math.max(0, 1 - n * 1.6) * ti; cards[i].style.setProperty('--f', (f * f * (3 - 2 * f)).toFixed(3));
     cards[i].tabIndex = n < 0.5 ? 0 : -1;
     if (Math.abs(x) < best) { best = Math.abs(x); centred = i; }
   }
