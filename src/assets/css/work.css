@@ -14,9 +14,9 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
 /* stats sit where Say hello's social icons are: 36px below the title, 50px tall */
 .wl-stats{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .wl-stat{height:50px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 18px 0 16px;border-radius:12px;background:var(--aqua);border:1px solid rgba(253,249,231,.07)}
-.wl-stat b{font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:34px;line-height:1;padding-top:4px;color:var(--off-white)}
-.wl-stat:nth-child(1) b{color:var(--light-teal)}.wl-stat:nth-child(2) b{color:var(--gold)}.wl-stat:nth-child(3) b{color:var(--orange)}
-.wl-stat span{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-grey);white-space:nowrap}
+.wl-stat b{font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:44px;line-height:1;padding-top:5px;color:var(--off-white)}
+.wl-stat:nth-child(1) b{color:var(--orange)}.wl-stat:nth-child(2) b{color:var(--gold)}.wl-stat:nth-child(3) b{color:var(--light-teal)}
+.wl-stat span{position:relative;top:1.5px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-grey);white-space:nowrap}
 .sh-h{position:relative;z-index:1;margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:min(260px,17vw);white-space:nowrap;line-height:.9;text-transform:uppercase;color:var(--off-white)}
 .rl-i{display:block;text-shadow:0 .9em var(--hc,var(--orange));transition:transform .55s cubic-bezier(.77,0,.18,1)}
 .sh-roll .rl{animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.25s + var(--wd,0) * .125s)}
