@@ -129,7 +129,7 @@
       "product",
       "web"
     ],
-    "k": "#0B6664",
+    "k": "#CEAC12",
     "cover": "/assets/images/work/covers/selfwalk.jpg",
     "line": "Rethinking a virtual tour product into one cohesive experience.",
     "url": "/work/self-walk-imaging/",
@@ -140,10 +140,10 @@
       "UI/UX",
       "Product design"
     ],
-    "bg": "#0B6664",
-    "ink": "#FDF9E7",
+    "bg": "#B3AB88",
+    "ink": "#02161E",
     "cta": "View case study",
-    "accent": "#2FB3AE",
+    "accent": "#B3AB88",
     "case": {
       "kicker": "Case study · 2022",
       "tags": [
@@ -1562,7 +1562,7 @@
     "cat": [
       "brand"
     ],
-    "k": "#CEAC12",
+    "k": "#0B6664",
     "cover": "/assets/images/work/covers/logos.jpg",
     "line": "A running collection of marks, badges and wordmarks.",
     "url": "/logos/",
@@ -1571,10 +1571,10 @@
     "colTags": [
       "Marks, badges and wordmarks"
     ],
-    "bg": "#B3AB88",
-    "ink": "#02161E",
+    "bg": "#0B6664",
+    "ink": "#FDF9E7",
     "cta": "See all logos",
-    "accent": "#B3AB88",
+    "accent": "#2FB3AE",
     "case": {
       "kicker": "Logos · Ongoing",
       "tags": [
