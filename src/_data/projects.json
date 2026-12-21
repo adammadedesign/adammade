@@ -1050,7 +1050,7 @@
       "product"
     ],
     "k": "#CEAC12",
-    "cover": "/assets/images/work/covers/skuid.jpg",
+    "cover": "/assets/images/work/skuid/skuid-grid.jpg",
     "line": "A cleaner demo, a fresh palette and a clear hierarchy for a low-code platform.",
     "url": "/work/skuid/",
     "bg": "#CEAC12",
@@ -1063,8 +1063,8 @@
         "Web design"
       ],
       "hero": {
-        "src": "/assets/images/work/covers/skuid.jpg",
-        "alt": "Skuid project cover"
+        "src": "/assets/images/work/skuid/skuid-grid.jpg",
+        "alt": "Skuid Opportunity List dashboards in purple and teal, tilted in a grid"
       },
       "statement": "Skuid provides tools that allow users to create Salesforce apps faster all while using less code. Their current demo solution looked dated and inconsistent so I worked up a new layout, a fresh color palette, and a cohesive hierarchy across buttons and fonts.",
       "live": "https://www.skuid.com/",
@@ -1075,9 +1075,8 @@
             {
               "type": "full",
               "image": {
-                "src": "/assets/images/work/skuid/skuid-grid.jpg",
-                "alt": "Skuid: project image 1",
-                "altTodo": true
+                "src": "/assets/images/work/covers/skuid.jpg",
+                "alt": "Skuid Opportunity List dashboards on a purple background"
               }
             }
           ]
