@@ -132,9 +132,8 @@
 .cs-pull-inner{max-width:1440px;margin:0 auto;padding:128px 32px 0;box-sizing:border-box}
 .cs-pull-head{display:flex;flex-direction:column;gap:22px}
 .cs-pull .mask{position:relative;z-index:2}
-/* Same height and crop as the next page's hero but column width; on click it grows out to the
-   hero's 12px window margin (case.js), so landing on the next page is seamless. */
-.cs-pull-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);height:800px;border-radius:20px;overflow:hidden;clip-path:inset(calc((1 - var(--pa,1)) * 100%) 0 0 0 round 20px)}
+/* Same size, place and crop as the next page's hero, so landing on it is seamless. */
+.cs-pull-cover{position:relative;z-index:1;margin-top:clamp(-96px,-6.4vw,-56px);margin-left:calc(50% - 50vw + 12px);margin-right:calc(50% - 50vw + 12px);height:800px;border-radius:20px;overflow:hidden;clip-path:inset(calc((1 - var(--pa,1)) * 100%) 0 0 0 round 20px)}
 @media (max-width:767px){.cs-pull-cover{height:min(72vh,760px);min-height:440px}}
 .cs-pull-cover img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
 .cs-pull .mask{padding:56px 0 16px;margin:-56px 0 -16px}

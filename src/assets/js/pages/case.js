@@ -132,7 +132,6 @@ if (pullEl && pullLink) {
     const step = (now) => { const k = Math.min(1, (now - s0) / dur); scrollTo(0, fromY + (to - fromY) * ease(k)); if (k < 1) anim = requestAnimationFrame(step); else { stop(); lastPos = scrollY; if (cb) cb(); } };
     anim = requestAnimationFrame(step);
   };
-  let growing = false;
   const pullAt = () => { const r = pullEl.getBoundingClientRect(); return r.top - Math.max(0, (innerHeight || 900) - r.height); };
   pullLink.addEventListener('click', (e) => {
     // Clicked before it was fully pulled up: finish the rise (and the hero widening) first,
@@ -143,20 +142,9 @@ if (pullEl && pullLink) {
       animScroll(left, Math.min(900, 420 + left * 0.35), () => pullLink.click(), true);
       return;
     }
-    if (growing) { e.preventDefault(); return; }
     const top = pullCover ? pullCover.getBoundingClientRect().top : null;
     try { sessionStorage.setItem('am-cs-arrive', JSON.stringify({ t: Date.now(), top })); } catch (err) { /* ignore */ }
-    // Going in: the image, still at the content column's width, slowly grows out to the
-    // hero's 12px window margin, then the next page opens with its hero in the same place.
-    if (reduce || !pullCover || !pullCover.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const gx = Math.max(32, ((innerWidth || 1440) - 1440) / 2 + 32) - 12;
-    if (gx < 1) return;
-    e.preventDefault(); growing = true;
-    const href = pullLink.href;
-    const g = pullCover.animate([{ marginLeft: '0px', marginRight: '0px' }, { marginLeft: -gx + 'px', marginRight: -gx + 'px' }], { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    g.onfinish = () => { location.href = href; };
   });
-  addEventListener('pageshow', (ev) => { if (ev.persisted) { growing = false; done = false; pullCover && pullCover.getAnimations().forEach((a) => a.cancel()); } });
   onFrame((now) => {
     const r = pullEl.getBoundingClientRect(); const H = r.height || 1; const W = r.width || 1440;
     const vh = innerHeight || 900; const floor = Math.max(0, vh - H);
