@@ -124,14 +124,15 @@ onFrame((now, dt) => {
 if (pullEl && pullLink) {
   if (reduce) pullEl.classList.add('static');
   let pullP = -1, anim = null, done = false, lastPos = null, lastScrollT = 0;
-  const animScroll = (by, dur, cb) => {
+  const animScroll = (by, dur, cb, locked) => {
     const fromY = scrollY, to = fromY + by, s0 = performance.now();
     const ease = (x) => 1 - Math.pow(1 - x, 3);
     const stop = () => { if (anim) { cancelAnimationFrame(anim); anim = null; } removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
-    stop(); addEventListener('wheel', stop, { passive: true }); addEventListener('touchstart', stop, { passive: true });
+    stop(); if (!locked) { addEventListener('wheel', stop, { passive: true }); addEventListener('touchstart', stop, { passive: true }); }
     const step = (now) => { const k = Math.min(1, (now - s0) / dur); scrollTo(0, fromY + (to - fromY) * ease(k)); if (k < 1) anim = requestAnimationFrame(step); else { stop(); lastPos = scrollY; if (cb) cb(); } };
     anim = requestAnimationFrame(step);
   };
+  let growing = false;
   const pullAt = () => { const r = pullEl.getBoundingClientRect(); return r.top - Math.max(0, (innerHeight || 900) - r.height); };
   pullLink.addEventListener('click', (e) => {
     // Clicked before it was fully pulled up: finish the rise (and the hero widening) first,
@@ -139,12 +140,23 @@ if (pullEl && pullLink) {
     const left = pullAt();
     if (!reduce && left > 2 && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
       e.preventDefault(); done = true;
-      animScroll(left, Math.min(900, 420 + left * 0.35), () => pullLink.click());
+      animScroll(left, Math.min(900, 420 + left * 0.35), () => pullLink.click(), true);
       return;
     }
+    if (growing) { e.preventDefault(); return; }
     const top = pullCover ? pullCover.getBoundingClientRect().top : null;
     try { sessionStorage.setItem('am-cs-arrive', JSON.stringify({ t: Date.now(), top })); } catch (err) { /* ignore */ }
+    // Going in: the image, still at the content column's width, slowly grows out to the
+    // hero's 12px window margin, then the next page opens with its hero in the same place.
+    if (reduce || !pullCover || !pullCover.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const gx = Math.max(32, ((innerWidth || 1440) - 1440) / 2 + 32) - 12;
+    if (gx < 1) return;
+    e.preventDefault(); growing = true;
+    const href = pullLink.href;
+    const g = pullCover.animate([{ marginLeft: '0px', marginRight: '0px' }, { marginLeft: -gx + 'px', marginRight: -gx + 'px' }], { duration: 900, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    g.onfinish = () => { location.href = href; };
   });
+  addEventListener('pageshow', (ev) => { if (ev.persisted) { growing = false; done = false; pullCover && pullCover.getAnimations().forEach((a) => a.cancel()); } });
   onFrame((now) => {
     const r = pullEl.getBoundingClientRect(); const H = r.height || 1; const W = r.width || 1440;
     const vh = innerHeight || 900; const floor = Math.max(0, vh - H);
@@ -160,8 +172,6 @@ if (pullEl && pullLink) {
       pullLink.style.setProperty('--pa', sm(0.4, 0.95).toFixed(4));
       pullLink.style.setProperty('--po', (1 - sm(0.2, 0.55)).toFixed(4));
       pullLink.style.setProperty('--pp', Math.min(1, p / 0.6).toFixed(4));
-      // the cover widens from the content column out to the hero's 12px window margin
-      if (pullCover) { const gx = (Math.max(32, (W - 1440) / 2 + 32) - 12) * sm(0.5, 1); pullCover.style.marginLeft = pullCover.style.marginRight = (-gx).toFixed(1) + 'px'; }
     }
     if (reduce || document.documentElement.scrollHeight <= vh + 1 || vh > 2400) return;
     const pos = scrollY;
@@ -170,8 +180,10 @@ if (pullEl && pullLink) {
     if (anim || done) return;
     if (p >= 0.6) {
       // committed: finish the rise, then land on the next case study
+      // (locked: a trackpad's momentum keeps sending wheel events, which used to cancel this
+      // and leave the page stuck at the bottom instead of moving on)
       done = true;
-      animScroll(r.top - floor, 420, () => pullLink.click());
+      if (Math.abs(r.top - floor) < 2) pullLink.click(); else animScroll(r.top - floor, 420, () => pullLink.click(), true);
     } else if (p > 0.16 && now - lastScrollT > 500) {
       // stopped short: ease back to a small peek
       animScroll(r.top - floor - H * 0.88, 650);
