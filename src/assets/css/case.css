@@ -44,7 +44,7 @@
 .cs-back:hover .arrow{transform:translateX(-3px)}
 .cs-kicker{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .cs-pill{display:inline-flex;align-items:center;padding:7.25px calc(9.75px - .08em) 4.75px 9.75px;border-radius:999px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--pill)}
-.cs-title{margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(120px,17vw,252px);line-height:.84;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 2px 2px var(--cbg)}
+.cs-title{margin:0;font-family:'IP Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:clamp(120px,17vw,252px);line-height:.84;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 2px 6px color-mix(in srgb,var(--cbg) 55%,transparent),0 4px 28px color-mix(in srgb,var(--cbg) 70%,transparent)}
 /* Titles that sit over an image get a soft shadow in the card's own colour so they stay readable. */
 .cs-root{transition:background-color .7s cubic-bezier(.215,.61,.355,1),color .7s cubic-bezier(.215,.61,.355,1)}
 .cs-root.cs-dark{background-color:var(--bg) !important;color:var(--off-white) !important;--ink:var(--off-white) !important;--pill:rgba(253,249,231,.14) !important;--pill2:rgba(253,249,231,.24) !important;--line:rgba(253,249,231,.2) !important;--logoF:none !important}
