@@ -1,9 +1,9 @@
 import path from "node:path";
 import Image from "@11ty/eleventy-img";
 
-// The preview lives at https://adammadedesign.github.io/adammade/ until launch.
-// After launch, build with ELEVENTY_PATH_PREFIX=/ (npm run build:root) to serve from the root.
-const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/adammade/";
+// The site is served from the root of www.adammade.com. For a copy under a sub-folder
+// (like the old github.io/adammade/ preview), build with ELEVENTY_PATH_PREFIX=/adammade/.
+const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
 
 // Raster images (jpg/png) go through eleventy-img: 800, 1600 and the full source width
 // (WebP plus the original format), at a high quality so full-width heroes stay crisp.
