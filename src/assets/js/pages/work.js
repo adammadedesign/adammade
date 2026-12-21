@@ -63,16 +63,49 @@ stage.addEventListener('wheel', (e) => {
 
 // drag (mouse or touch): sideways pulls the row; upward is a scroll down, downward goes back up
 let drag = null, moved = 0;
-stage.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, ax: null }; moved = 0; });
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  drag = { x: e.clientX, y: e.clientY, id: e.pointerId, ax: null, touch: e.pointerType === 'touch', x0: e.clientX, y0: e.clientY, I0: tI, P0: tP, hist: [[performance.now(), e.clientX, e.clientY]] }; moved = 0;
+});
+// Phones: the card follows your finger, then a swipe settles one card over (or several for a
+// long drag). Up lifts the row into place, down goes back to the title. A vertical swipe never
+// slides the row sideways.
+const touchMove = (e) => {
+  const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  drag.hist.push([performance.now(), e.clientX, e.clientY]); if (drag.hist.length > 6) drag.hist.shift();
+  touch();
+  if (drag.ax === 'x') { tI = INTRO; tP = drag.P0 - dx; }
+  else if (drag.ax === 'y') tI = Math.min(INTRO, Math.max(0, drag.I0 - dy * 2.2));
+};
+const touchEnd = () => {
+  const h = drag.hist, a = h[0], b = h[h.length - 1], ms = Math.max(1, b[0] - a[0]);
+  const vx = (b[1] - a[1]) / ms, vy = (b[2] - a[2]) / ms;   // px per ms, the last few moves
+  if (drag.ax === 'x') {
+    const base = Math.round(drag.P0 / step) * step, dragged = (tP - base) / step;
+    let n = Math.round(dragged);
+    if (n === 0 && (Math.abs(dragged) > 0.18 || Math.abs(vx) > 0.35)) n = (dragged !== 0 ? dragged : -vx) > 0 ? 1 : -1;
+    tP = base + n * step;
+  } else if (drag.ax === 'y') {
+    const dy = b[2] - drag.y0;
+    tI = (vy < -0.3 || (Math.abs(vy) <= 0.3 && (dy < -30 ? true : dy > 30 ? false : drag.I0 >= INTRO * 0.5))) ? INTRO : 0;
+  }
+  lastInput = 0; snapping = true;
+};
 addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (drag.touch) {
+    drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (!drag.ax && moved > 8) drag.ax = Math.abs(e.clientX - drag.x0) > Math.abs(e.clientY - drag.y0) && tI >= INTRO * 0.5 ? 'x' : 'y';
+    if (drag.ax) touchMove(e);
+    return;
+  }
   drag.x = e.clientX; drag.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
   if (!drag.ax && moved > 6) { drag.ax = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; if (drag.ax === 'x') cursor.lock('drag'); }  // the two-arrow drag cursor, like the other sliders
   if (drag.ax === 'x') side(-dx * 1.4);
   else if (drag.ax === 'y') { if (dy < 0) down(-dy * 1.4); else if (dy > 0) up(dy * 1.4); }
 });
-const endDrag = () => { if (drag && drag.ax === 'x') cursor.unlock(); drag = null; };
+const endDrag = () => { if (drag && drag.touch && drag.ax) touchEnd(); else if (drag && drag.ax === 'x') cursor.unlock(); drag = null; };
 addEventListener('pointerup', endDrag);
 addEventListener('pointercancel', endDrag);
 
@@ -122,7 +155,7 @@ function frame(t) {
   const dt = Math.min(64, t - prev || 16); prev = t;
   // once input stops, ease to the nearest card (and fully into or out of the intro)
   if (!drag && !snapping && t - lastInput > SNAP_WAIT) { tP = snapP(tP); tI = tI > INTRO * 0.5 ? INTRO : 0; snapping = true; }
-  const k = reduce ? 1 : 1 - Math.exp(-dt / (snapping ? SNAP_EASE : FOLLOW));
+  const k = reduce ? 1 : 1 - Math.exp(-dt / (drag && drag.touch ? 45 : snapping ? SNAP_EASE : FOLLOW));  // a finger is followed closely
   vI += (tI - vI) * k; if (Math.abs(tI - vI) < 0.05) vI = tI;
   vP += (tP - vP) * k; if (Math.abs(tP - vP) < 0.05) vP = tP;
 
