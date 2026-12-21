@@ -146,6 +146,8 @@
 .cs-pull-hint{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .cs-pull.static .cs-pull-panel{clip-path:inset(0 32px 0 32px round 28px)}
 @media (max-width:860px){.cs-pull-peek{padding:0 40px}.cs-pull-name{font-size:32px}.cs-pull-hint{display:none}}
+/* phones: NEXT stacked above the project name, the line beside them */
+@media (max-width:767px){.cs-pull-peek{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:20px;row-gap:6px;align-content:center;padding:0 52px}.cs-peek-k{grid-area:1/1}.cs-pull-name{grid-area:2/1}.cs-pull-bar{grid-area:1/2/3/3;align-self:center}}
 /* phone: switcher floats at the bottom centre of the screen */
 @media (max-width:600px){.cs-sw{position:fixed;left:50%;top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:950;box-shadow:0 12px 32px rgba(2,22,30,.45)}}
 /* ---------- Layout pieces that were inline styles in the prototype ---------- */
