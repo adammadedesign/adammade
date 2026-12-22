@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#02161E">
 <script>try{var s=JSON.parse(sessionStorage.getItem("am-swipe")||"null");if(s&&Date.now()-s.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("swipe-in");if(s.c)document.documentElement.style.setProperty("--swipe-c",s.c)}}catch(e){}</script>
 {%- if themed %}
-<script>{# Mockup: opens in light mode until the toggle is used #}try{document.documentElement.dataset.theme=localStorage.getItem("am-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>{# Light only if the visitor chose it with the toggle; dark is the default #}try{if(localStorage.getItem("am-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 {%- endif %}
 <link rel="icon" href="{{ '/assets/images/brand/am-badge-light.svg' | url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/italianplateno2extracondensed-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
