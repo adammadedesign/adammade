@@ -28,7 +28,8 @@ preload:
 {%- endfor -%}
 </h1>
 <p class="lost-p">It's not your fault. The page you are looking for doesn't exist or has been moved.</p>
-<a class="btn btn-dark hb lost-btn" data-cursor="button" href="{{ '/' | url }}"><span class="hi"><svg class="hi-chev" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#FDF9E7" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span><span class="roll"><span>Go Home</span></span></a>
+{%- set hb = { href: '/' | url, label: 'Go Home' } %}
+<div class="lost-btn">{% include "partials/hello-btn.njk" %}</div>
 </div>
 </main>
 </div>
