@@ -71,7 +71,7 @@ export function initArc() {
         const cm = Math.abs(d) < 0.5 ? 'plus' : 'default';
         if (el.getAttribute('data-cursor') !== cm) el.setAttribute('data-cursor', cm);
         el.classList.toggle('on', Math.abs(d) < 0.5);
-        el.style.filter = 'brightness(' + (1 - ad * 0.2).toFixed(3) + ')';
+        el.style.filter = 'brightness(calc(1 - ' + (ad * 0.2).toFixed(3) + ' * var(--arc-dim, 1)))';
         // The card at the back of the ring fades out while it swaps sides.
         el.style.opacity = Math.min(1, Math.max(0, (n / 2 - Math.abs(d)) * 2)).toFixed(3);
         el.style.pointerEvents = Math.abs(d) > n / 2 - 0.3 ? 'none' : '';

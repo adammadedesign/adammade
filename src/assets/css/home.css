@@ -2,7 +2,7 @@
 .hero-stack{position:relative}
 .intro{position:sticky;top:0;z-index:0;height:100vh;min-height:640px;display:grid;place-items:center;overflow:visible}
 .intro-w{position:relative;z-index:1;width:100%}
-.sheet{position:relative;z-index:1;background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.35);margin:0 -32px;padding:0 32px}
+.sheet{position:relative;z-index:1;background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.35);margin:0 calc(50% - 50vw);padding:0 max(32px,calc(50vw - 688px))}
 .statement-sec{padding:72px 0 120px;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
 .statement{margin:0;max-width:1080px;font-family:'League Gothic','IP Condensed',sans-serif;font-weight:400;font-size:clamp(42px,5.2vw,74px);line-height:1.02;letter-spacing:.5px;text-transform:uppercase;color:var(--off-white)}
 .cols{display:flex;gap:10px;height:660px}
