@@ -43,7 +43,7 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
 .wl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.02 + var(--z,0) * .05));pointer-events:none}
 /* one dash per case study, like Meet the Maker on Say hello; the centred one is white */
 .wl-ind{position:absolute;left:50%;top:calc(var(--ind-y,95vh) - 12px);transform:translateX(-50%);width:min(calc(13 * 26px),calc(100% - 64px));display:flex;gap:6px;opacity:calc(var(--t,0) * 2 - 1);pointer-events:auto}
-.wl-dot{flex:1 1 0;max-width:20px;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.wl-dot{flex:1 1 0;max-width:20px;height:40px;margin:-8px 0;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .wl-dot::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:rgba(253,249,231,.18);transition:background .3s ease}
 .wl-dot.on::before{background:var(--off-white)}
 .wl-dot:focus-visible{outline:2px solid var(--off-white);outline-offset:2px;border-radius:4px}
@@ -53,4 +53,4 @@ html,body{overflow:hidden;height:100%;overscroll-behavior:none}
   .sh-h{font-size:min(260px,24vw)}
   .wl-card{--w:84vw;height:min(62vh,560px);top:calc(min(62vh,560px) / -2)}
 }
-@media (max-width:600px){.wl-intro{padding-top:112px}.wl-stats{flex-wrap:nowrap;gap:6px}.wl-stat{flex:1 1 0;min-width:0;height:64px;gap:7px;padding:0 10px}.wl-stat b{font-size:26px}.wl-stat span{font-size:10px;line-height:1.15;white-space:normal}.sh-h{font-size:min(120px,27vw)}}
+@media (max-width:600px){.wl-intro{padding-top:112px}.wl-stats{flex-wrap:nowrap;gap:6px}.wl-stat{flex:1 1 0;min-width:0;height:auto;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 13px}.wl-stat b{font-size:28px;padding-top:3px}.wl-stat span{top:0;font-size:12px;letter-spacing:.06em;line-height:1.2;white-space:normal}.sh-h{font-size:min(120px,27vw)}}

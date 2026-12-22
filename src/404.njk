@@ -20,8 +20,11 @@ preload:
 </div>
 <div class="lost-copy">
 <h1 class="lost-h" aria-label="You look a little lost">
+{#- word colours and entrance match the home hero -#}
+{%- set cols = ['#FD521F', '#CEAC12', '#2FB3AE', '#B3AB88', '#B3AB88'] -%}
 {%- for w in ['YOU', 'LOOK', 'A', 'LITTLE', 'LOST'] -%}
-<span class="lost-w" aria-hidden="true">{%- for ch in w | list -%}<span class="rl"><span class="rl-i">{{ ch }}</span></span>{%- endfor -%}</span>
+{%- set wi = loop.index0 -%}
+<span class="lost-w" aria-hidden="true">{%- for ch in w | list -%}<span class="rl" style="--hc:{{ cols[wi] }};--wd:{{ wi }}"><span class="rl-i">{{ ch }}</span></span>{%- endfor -%}</span>
 {%- endfor -%}
 </h1>
 <p class="lost-p">It's not your fault. The page you are looking for doesn't exist or has been moved.</p>
