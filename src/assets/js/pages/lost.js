@@ -1,5 +1,6 @@
 // 404: the stairs and balls drift with the pointer like the home hero; the title letters flip on hover.
 import '../cursor.js';
+import '../transition.js';
 import { pointer, onFrame, reduce } from '../core.js';
 import { initLetterRoll } from '../letter-roll.js';
 
