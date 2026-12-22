@@ -14,7 +14,7 @@ html,body{height:100%}
 .lost-h .rl{display:inline-block;overflow:hidden;animation:wordUp .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.25s + var(--wd,0) * .125s)}
 .rl-i{display:block;text-shadow:0 .9em var(--hc);transition:transform .55s cubic-bezier(.77,0,.18,1)}
 .lost-p{margin:40px 0 0;max-width:580px;font-size:22px;line-height:1.4;color:var(--off-white)}
-.lost-btn{margin-top:48px;font-size:18px;padding:6px 40px 6px 6px;gap:32px}
-.lost-btn .hi{width:56px;height:56px;background:var(--teal)}
+/* Go Home is the same pill as Say hello */
+.lost-btn{margin-top:48px}
 @media (max-width:600px){.lost-h{font-size:min(120px,22vw)}.lost-p{font-size:18px}.lost-par img{height:auto;width:110vw}.lost-par{margin:0 -5vw}.lost-bpar{height:auto;width:130vw;margin:0 -15vw}}
 @media (prefers-reduced-motion:reduce){.lost-par img,.lost-bpar img,.lost-h .rl{animation:none}.rl-i{transition:none}}
