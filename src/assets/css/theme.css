@@ -63,16 +63,17 @@ html[data-theme=light]{
 [data-theme=light] .cur [fill="#02161E"]{fill:var(--cream)}
 
 /* ---------- Toggle ----------
-   A circle with the mode you would switch to: gold with a sun in dark mode, dark teal with a
-   moon in light mode. Both turn orange on hover. */
+   A circle with the mode you would switch to: gold with a sun in dark mode (orange on hover);
+   the Say hello pill's dark navy with a moon in light mode, which reverses on hover. */
 .theme-toggle{position:fixed;right:24px;bottom:24px;z-index:890;width:52px;height:52px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;view-transition-name:theme-toggle;
-  background:#CEAC12;color:#02161E;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .3s,color .3s}
-[data-theme=light] .theme-toggle{background:#043D3C;color:#FDF9E7;box-shadow:0 0 0 2px rgba(253,249,231,.85),0 8px 24px rgba(74,62,20,.24)}
+  background:#CEAC12;color:#02161E;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .3s,color .3s,box-shadow .3s}
+[data-theme=light] .theme-toggle{background:#02161E;color:#FDF9E7;box-shadow:0 0 0 2px rgba(253,249,231,.85),0 8px 24px rgba(74,62,20,.24)}
 .theme-toggle svg{grid-area:1/1;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s}
 .tt-moon,[data-theme=light] .tt-sun{opacity:0;transform:rotate(90deg) scale(.5)}
 [data-theme=light] .tt-moon{opacity:1;transform:none}
-.theme-toggle.hold,[data-theme=light] .theme-toggle.hold{background:#FD521F;color:#02161E}
-@media (hover:hover){.theme-toggle:hover,[data-theme=light] .theme-toggle:hover{background:#FD521F;color:#02161E}}
+.theme-toggle.hold{background:#FD521F}
+[data-theme=light] .theme-toggle.hold{background:#FDF9E7;color:#02161E;box-shadow:0 8px 24px rgba(74,62,20,.3)}
+@media (hover:hover){.theme-toggle:hover{background:#FD521F}[data-theme=light] .theme-toggle:hover{background:#FDF9E7;color:#02161E;box-shadow:0 8px 24px rgba(74,62,20,.3)}}
 /* the new mode opens out from the button, which stays live on top so its icon can turn */
 ::view-transition-old(root),::view-transition-new(root),::view-transition-new(theme-toggle),::view-transition-group(theme-toggle){animation:none;mix-blend-mode:normal}
 ::view-transition-old(theme-toggle){display:none}
