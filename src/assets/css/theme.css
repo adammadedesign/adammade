@@ -16,7 +16,6 @@ html[data-theme=light]{
 [data-theme=light] .intro-obj .intro-par .for-light{display:block}
 [data-theme=light] .intro-obj .for-dark,[data-theme=light] .intro-obj .intro-bpar{visibility:hidden}
 [data-theme=light] .intro-obj img,[data-theme=light] .intro-obj .intro-bpar img{filter:none}
-[data-theme=light] .hero-line{filter:drop-shadow(0 0 5px rgba(253,249,231,.75)) drop-shadow(0 0 20px rgba(253,249,231,.6))}
 [data-theme=light] .scroll-lbl{color:#02161E}
 [data-theme=light] .scroll-cue:hover{background:#02161E}
 [data-theme=light] .sheet{box-shadow:0 -24px 60px rgba(74,62,20,.14)}
