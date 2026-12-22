@@ -5,10 +5,12 @@ const root = document.documentElement;
 const btn = document.querySelector('.theme-toggle');
 const meta = document.querySelector('meta[name=theme-color]');
 
+let past = false;  // scrolled past the hero
+
 const label = () => {
   const light = root.dataset.theme === 'light';
   btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  meta.content = light ? '#FDF9E7' : '#02161E';
+  meta.content = light && past ? '#FDF9E7' : '#02161E';  // the hero is dark in both modes
 };
 const flip = () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -18,6 +20,12 @@ const flip = () => {
 
 if (btn) {
   label();
+  // Show the button once the content covers the lower half of the hero.
+  new IntersectionObserver(([e]) => {
+    past = e.isIntersecting;
+    btn.classList.toggle('show', past);
+    label();
+  }, { rootMargin: '0px 0px -50% 0px' }).observe(document.querySelector('.sheet'));
   btn.addEventListener('click', () => {
     if (reduce || !document.startViewTransition) return flip();
     const r = btn.getBoundingClientRect();

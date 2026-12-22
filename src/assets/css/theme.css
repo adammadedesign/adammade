@@ -7,18 +7,12 @@ html[data-theme=light]{
   --pink-grey:#2B4348;  /* body text */
   --tan:#6B6344;        /* small labels */
   --cream:#FDF9E7;      /* fixed off-white, for things that sit on dark or colour */
-  background:var(--bg);color-scheme:light;
+  background:#02161E;color-scheme:light;  /* behind the page: matches the hero when you pull past the top */
 }
-/* hero: light mode uses the full original render (soft shadow and balls included), placed so
-   the island sits exactly where the dark one does. The dark layers stay in place, unseen, to size it. */
-.intro-obj .intro-par{position:relative}
-.intro-obj .intro-par .for-light{display:none;position:absolute;left:-35.49%;top:-40.29%;width:160.17% !important;height:auto !important;max-width:none}
-[data-theme=light] .intro-obj .intro-par .for-light{display:block}
-[data-theme=light] .intro-obj .for-dark,[data-theme=light] .intro-obj .intro-bpar{visibility:hidden}
-[data-theme=light] .intro-obj img,[data-theme=light] .intro-obj .intro-bpar img{filter:none}
-[data-theme=light] .scroll-lbl{color:#02161E}
-[data-theme=light] .scroll-cue:hover{background:#02161E}
-[data-theme=light] .sheet{box-shadow:0 -24px 60px rgba(74,62,20,.14)}
+/* hero: always dark. The original colours are put back inside it, and the page behind it is dark
+   because the hero fades out as the light content slides over. */
+[data-theme=light] .intro{--bg:#02161E;--aqua:#03252A;--off-white:#FDF9E7;--pink-grey:#EADEDB;--tan:#B3AB88;color:#FDF9E7}
+[data-theme=light] .page{background:#02161E}
 /* pills stay dark so they hold up over everything they scroll across */
 [data-theme=light] .btn-dark{background:var(--teal);box-shadow:inset -240px 0 #02161E;color:var(--cream)}
 [data-theme=light] .btn-dark:hover{box-shadow:inset 0 0 #02161E}
@@ -68,7 +62,10 @@ html[data-theme=light]{
    A circle with the mode you would switch to: off-white with a dark sun in
    dark mode, the Say hello pill's dark navy with an off-white moon in light mode. Both reverse on hover. */
 .theme-toggle{position:fixed;right:24px;bottom:24px;z-index:890;width:52px;height:52px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;view-transition-name:theme-toggle;
-  background:#FDF9E7;color:#02161E;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .3s,color .3s,box-shadow .3s}
+  background:#FDF9E7;color:#02161E;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(16px) scale(.8);
+  transition:background-color .3s,color .3s,box-shadow .3s,opacity .3s,transform .5s cubic-bezier(.16,1,.3,1),visibility 0s .3s}
+/* theme.js adds .show once the content has slid over the hero */
+.theme-toggle.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 [data-theme=light] .theme-toggle{background:#02161E;color:#FDF9E7;box-shadow:0 8px 24px rgba(74,62,20,.24)}
 .theme-toggle svg{grid-area:1/1;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s}
 .tt-moon,[data-theme=light] .tt-sun{opacity:0;transform:rotate(90deg) scale(.5)}
