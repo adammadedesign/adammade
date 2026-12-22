@@ -9,9 +9,12 @@ html[data-theme=light]{
   --cream:#FDF9E7;      /* fixed off-white, for things that sit on dark or colour */
   background:var(--bg);color-scheme:light;
 }
-/* hero: the island is cut out for a dark page, so light mode has its own copy */
-.intro-obj .intro-par .for-light,[data-theme=light] .intro-obj .intro-par .for-dark{display:none}
+/* hero: light mode uses the full original render (soft shadow and balls included), placed so
+   the island sits exactly where the dark one does. The dark layers stay in place, unseen, to size it. */
+.intro-obj .intro-par{position:relative}
+.intro-obj .intro-par .for-light{display:none;position:absolute;left:-35.49%;top:-40.29%;width:160.17% !important;height:auto !important;max-width:none}
 [data-theme=light] .intro-obj .intro-par .for-light{display:block}
+[data-theme=light] .intro-obj .for-dark,[data-theme=light] .intro-obj .intro-bpar{visibility:hidden}
 [data-theme=light] .intro-obj img,[data-theme=light] .intro-obj .intro-bpar img{filter:none}
 [data-theme=light] .hero-line{filter:drop-shadow(0 0 5px rgba(253,249,231,.75)) drop-shadow(0 0 20px rgba(253,249,231,.6))}
 [data-theme=light] .scroll-lbl{color:#02161E}
