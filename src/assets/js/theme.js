@@ -20,10 +20,10 @@ if (btn) {
   label();
   btn.addEventListener('click', () => {
     if (reduce || !document.startViewTransition) return flip();
-    const r = btn.querySelector('.tt-knob').getBoundingClientRect();
+    const r = btn.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    // hover drops out while the page is mid-transition, so hold the pill open until it is done
+    // hover drops out while the page is mid-transition, so hold the hover colour until it is done
     btn.classList.toggle('hold', btn.matches(':hover') && matchMedia('(hover:hover)').matches);
     const vt = document.startViewTransition(flip);
     vt.finished.finally(() => setTimeout(() => btn.classList.remove('hold'), 120));

@@ -63,31 +63,20 @@ html[data-theme=light]{
 [data-theme=light] .cur [fill="#02161E"]{fill:var(--cream)}
 
 /* ---------- Toggle ----------
-   A pill switch. The knob shows the mode you would switch to: sun on the left in dark mode,
-   moon on the right in light mode. On hover the pill grows to the left and names that mode. */
-.theme-toggle{--w:84px;--h:44px;--k:36px;position:fixed;right:24px;bottom:24px;z-index:890;width:var(--w);height:var(--h);padding:0;border:0;border-radius:999px;overflow:hidden;cursor:pointer;font:500 14px/1 'IP Expanded',system-ui,sans-serif;white-space:nowrap;view-transition-name:theme-toggle;
-  background:#043D3C;color:#FDF9E7;box-shadow:inset 0 0 0 1px rgba(253,249,231,.16),0 8px 24px rgba(0,0,0,.35);
-  transition:width .5s cubic-bezier(.16,1,.3,1),background-color .3s}
-[data-theme=light] .theme-toggle{background:#FDF9E7;color:#02161E;box-shadow:inset 0 0 0 1px rgba(2,22,30,.14),0 8px 24px rgba(74,62,20,.24)}
-.tt-knob{position:absolute;top:4px;left:4px;width:var(--k);height:var(--k);border-radius:50%;display:grid;place-items:center;background:#CEAC12;color:#02161E;transition:left .5s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}
-[data-theme=light] .tt-knob{left:calc(100% - var(--k) - 4px);background:#043D3C;color:#FDF9E7}
-.tt-knob svg{grid-area:1/1;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s}
+   A circle with the mode you would switch to: gold with a sun in dark mode, dark teal with a
+   moon in light mode. Both turn orange on hover. */
+.theme-toggle{position:fixed;right:24px;bottom:24px;z-index:890;width:52px;height:52px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;view-transition-name:theme-toggle;
+  background:#CEAC12;color:#02161E;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .3s,color .3s}
+[data-theme=light] .theme-toggle{background:#043D3C;color:#FDF9E7;box-shadow:0 0 0 2px rgba(253,249,231,.85),0 8px 24px rgba(74,62,20,.24)}
+.theme-toggle svg{grid-area:1/1;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .25s}
 .tt-moon,[data-theme=light] .tt-sun{opacity:0;transform:rotate(90deg) scale(.5)}
 [data-theme=light] .tt-moon{opacity:1;transform:none}
-.tt-txt{position:absolute;top:0;line-height:calc(var(--h) + 1px);opacity:0;transition:opacity .15s,transform .4s cubic-bezier(.16,1,.3,1)}
-.tt-to-light{left:52px;transform:translateX(-8px)}
-.tt-to-dark{right:52px;transform:translateX(8px)}
-.theme-toggle:focus-visible,.theme-toggle.hold{width:var(--open)}
-@media (hover:hover){.theme-toggle:hover{width:var(--open)}}
-.theme-toggle{--open:142px}
-html:not([data-theme=light]) .theme-toggle:is(:focus-visible,.hold) .tt-to-light,[data-theme=light] .theme-toggle:is(:focus-visible,.hold) .tt-to-dark{opacity:1;transform:none;transition-delay:.1s}
-@media (hover:hover){html:not([data-theme=light]) .theme-toggle:hover .tt-to-light,[data-theme=light] .theme-toggle:hover .tt-to-dark{opacity:1;transform:none;transition-delay:.1s}}
-/* only the cursor's dot over the switch, so its ring doesn't cut through the label */
-body:has(.theme-toggle:hover) .cur-ring{opacity:0 !important}
-/* the new mode opens out from the button, which stays live on top so its knob can slide */
+.theme-toggle.hold,[data-theme=light] .theme-toggle.hold{background:#FD521F;color:#02161E}
+@media (hover:hover){.theme-toggle:hover,[data-theme=light] .theme-toggle:hover{background:#FD521F;color:#02161E}}
+/* the new mode opens out from the button, which stays live on top so its icon can turn */
 ::view-transition-old(root),::view-transition-new(root),::view-transition-new(theme-toggle),::view-transition-group(theme-toggle){animation:none;mix-blend-mode:normal}
 ::view-transition-old(theme-toggle){display:none}
 /* keep the footer icons clear of the toggle */
-@media (min-width:861px) and (max-width:1680px){.foot-bottom .foot-soc{margin-right:88px}}
-@media (max-width:600px){.theme-toggle{right:16px;bottom:16px}.foot-bottom{padding-bottom:64px}}
+@media (min-width:861px) and (max-width:1620px){.foot-bottom .foot-soc{margin-right:64px}}
+@media (max-width:600px){.theme-toggle{right:16px;bottom:16px;width:48px;height:48px}.foot-bottom{padding-bottom:64px}}
 @media (prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle *{transition:none}}
