@@ -28,7 +28,7 @@ preload:
 {%- endfor -%}
 </h1>
 <p class="lost-p">It's not your fault. The page you are looking for doesn't exist or has been moved.</p>
-{%- set hb = { href: '/' | url, label: 'Go Home' } %}
+{%- set hb = { href: '/' | url, label: 'Go Home', home: true } %}
 <div class="lost-btn">{% include "partials/hello-btn.njk" %}</div>
 </div>
 </main>
