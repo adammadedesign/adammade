@@ -13,7 +13,10 @@ const label = () => {
   meta.content = light && past ? '#FDF9E7' : '#02161E';  // the hero is dark in both modes
 };
 const flip = () => {
+  root.classList.add('theme-flip');
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  void root.offsetWidth;  // apply the new colours before transitions come back on
+  root.classList.remove('theme-flip');
   try { localStorage.setItem('am-theme', root.dataset.theme); } catch (e) { /* private mode */ }
   label();
 };

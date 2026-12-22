@@ -1,4 +1,4 @@
-/* Light mode (home, Say hello, All work) and the light/dark toggle.
+/* Light mode (home, Say hello, All work, case studies) and the light/dark toggle.
    Dark is the original look and is untouched: every light rule sits under [data-theme=light]. */
 html[data-theme=light]{
   --bg:#FDF9E7;         /* page: the off-white used for type in dark mode */
@@ -95,6 +95,17 @@ html[data-theme=light]{
 [data-theme=light] .wl-pill{background:color-mix(in srgb,rgba(255,255,255,.24) calc(var(--f,0) * 100%),rgba(2,22,30,.08))}
 /* phones: the dashes make room for the toggle */
 @media (max-width:600px){.wl-ind{width:calc(100% - 152px);gap:4px}}
+
+/* ---------- Case studies ---------- */
+/* The hero keeps the project colour; past it the page fades to cream instead of navy. */
+[data-theme=light] .cs-root.cs-dark{--pill:rgba(2,22,30,.08) !important;--pill2:rgba(2,22,30,.14) !important;--line:rgba(2,22,30,.2) !important}
+[data-theme=light] .cs-sw{background:#02161E}
+[data-theme=light] .cs-sw a,[data-theme=light] .stk-cap{color:var(--cream)}
+[data-theme=light] .stk .cs-img{box-shadow:0 -24px 60px rgba(74,62,20,.2)}
+[data-theme=light] .lg-card{background:#03252A}  /* the logo files are drawn for a dark tile */
+[data-theme=light] .cs-quote svg{color:color-mix(in srgb,var(--accent) 80%,#02161E)}
+/* switch straight away: this page's slow colour fade would muddy the circle */
+.theme-flip .cs-root{transition:none}
 
 /* ---------- Toggle ----------
    A circle with the mode you would switch to: off-white with a dark sun in
