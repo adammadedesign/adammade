@@ -1,4 +1,4 @@
-/* Light mode (homepage mockup) and the light/dark toggle.
+/* Light mode (home, Say hello, All work) and the light/dark toggle.
    Dark is the original look and is untouched: every light rule sits under [data-theme=light]. */
 html[data-theme=light]{
   --bg:#FDF9E7;         /* page: the off-white used for type in dark mode */
@@ -7,12 +7,13 @@ html[data-theme=light]{
   --pink-grey:#2B4348;  /* body text */
   --tan:#6B6344;        /* small labels */
   --cream:#FDF9E7;      /* fixed off-white, for things that sit on dark or colour */
-  background:#02161E;color-scheme:light;  /* behind the page: matches the hero when you pull past the top */
+  background:var(--bg);color-scheme:light;
 }
+[data-theme=light][data-page=home]{background:#02161E}  /* matches the hero when you pull past the top */
 /* hero: always dark. The original colours are put back inside it, and the page behind it is dark
    because the hero fades out as the light content slides over. */
 [data-theme=light] .intro{--bg:#02161E;--aqua:#03252A;--off-white:#FDF9E7;--pink-grey:#EADEDB;--tan:#B3AB88;color:#FDF9E7}
-[data-theme=light] .page{background:#02161E}
+[data-theme=light][data-page=home] .page{background:#02161E}
 /* pills stay dark so they hold up over everything they scroll across */
 [data-theme=light] .btn-dark{background:var(--teal);box-shadow:inset -240px 0 #02161E;color:var(--cream)}
 [data-theme=light] .btn-dark:hover{box-shadow:inset 0 0 #02161E}
@@ -58,6 +59,43 @@ html[data-theme=light]{
 [data-theme=light] .cur [stroke="#02161E"]{stroke:var(--cream)}
 [data-theme=light] .cur [fill="#02161E"]{fill:var(--cream)}
 
+/* ---------- Say hello ---------- */
+[data-theme=light] .sh-mail,[data-theme=light] .wl-obj{filter:none}
+[data-theme=light] .tf{background:#03252A;color:var(--cream)}  /* the Typeform inside sets its own dark colours */
+[data-theme=light] .tf-fallback a{color:var(--cream)}
+[data-theme=light] .sh-about h2 .o,[data-theme=light] .tl-now{color:#11807B}
+[data-theme=light] .tl-now i{background:#11807B}
+[data-theme=light] .sh-pic-tag{color:var(--cream)}
+[data-theme=light] :is(.sh-pic-dot,.wl-dot)::before{background:rgba(2,22,30,.2)}
+[data-theme=light] :is(.sh-pic-dot,.wl-dot).on::before{background:#02161E}
+[data-theme=light] :is(.sh-eyebrow,.tl-front .tl-dates,.tl-top .tap-plus){background:rgba(2,22,30,.08)}
+[data-theme=light] .tl-vp.still .tl-card.act .tl-front .tap-plus,[data-theme=light] .tl-back .tap-plus{background:var(--bg)}
+[data-theme=light] .tl-face{box-shadow:0 0 0 1px rgba(2,22,30,.08),0 18px 44px rgba(74,62,20,.16)}
+[data-theme=light] .tl-rail-in::after{background:repeating-linear-gradient(to bottom,rgba(2,22,30,.25) 0 1px,transparent 1px 16px)}
+[data-theme=light] .mt-front,[data-theme=light] .mt-back .tap-plus{color:#02161E}
+[data-theme=light] .mt-back i{color:color-mix(in srgb,var(--c) 60%,#02161E)}
+[data-theme=light] .faq-item.open{background:#E8DDBA}
+[data-theme=light] .faq-q{box-shadow:inset 0 0 #E8DDBA}
+[data-theme=light] .faq-q:hover{box-shadow:inset 0 -100px #E8DDBA}
+[data-theme=light] .faq-item.open .faq-q:hover{box-shadow:inset 0 0 #E8DDBA}
+[data-theme=light] .shop-info{color:var(--cream)}
+[data-theme=light] .shop-go{color:#02161E}
+/* award logos: deeper on cream, like the client logos */
+[data-theme=light] .aw-track [fill="#2FB3AE"]{fill:#11807B}
+[data-theme=light] .aw-track [fill="#CEAC12"]{fill:#8F7600}
+[data-theme=light] .aw-track [fill="#FD521F"]{fill:#D93C0B}
+/* ---------- All work ---------- */
+/* full-strength titles, and the shadow only takes on the project colour (no light glow at rest) */
+[data-theme=light] .wl-name{color:color-mix(in srgb,var(--ci) calc(var(--f,0) * 100%),#02161E);text-shadow:0 2px 6px color-mix(in srgb,var(--cc) calc(35% * var(--f,0)),transparent),0 4px 28px color-mix(in srgb,var(--cc) calc(45% * var(--f,0)),transparent)}
+[data-theme=light] .wl-stat{border-color:rgba(2,22,30,.08)}
+[data-theme=light] .wl-stat:nth-child(1) b{color:#D93C0B}
+[data-theme=light] .wl-stat:nth-child(2) b{color:#8F7600}
+[data-theme=light] .wl-stat:nth-child(3) b{color:#11807B}
+[data-theme=light] .wl-tilt{box-shadow:inset 0 0 0 1px rgba(2,22,30,calc(.1 * (1 - var(--f,0))))}
+[data-theme=light] .wl-pill{background:color-mix(in srgb,rgba(255,255,255,.24) calc(var(--f,0) * 100%),rgba(2,22,30,.08))}
+/* phones: the dashes make room for the toggle */
+@media (max-width:600px){.wl-ind{width:calc(100% - 152px);gap:4px}}
+
 /* ---------- Toggle ----------
    A circle with the mode you would switch to: off-white with a dark sun in
    dark mode, the Say hello pill's dark navy with an off-white moon in light mode. Both reverse on hover. */
@@ -82,3 +120,4 @@ body:has(.theme-toggle:is(:hover,.hold)) .cur-ring{opacity:0 !important}
 @media (min-width:861px) and (max-width:1620px){.foot-bottom .foot-soc{margin-right:64px}}
 @media (max-width:600px){.theme-toggle{right:16px;bottom:16px;width:48px;height:48px}.foot-bottom{padding-bottom:64px}}
 @media (prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle *{transition:none}}
+@media (max-width:600px){[data-theme=light] .tl-rail-in::after{background:repeating-linear-gradient(to right,rgba(2,22,30,.25) 0 1px,transparent 1px 16px)}}

@@ -5,7 +5,7 @@ const root = document.documentElement;
 const btn = document.querySelector('.theme-toggle');
 const meta = document.querySelector('meta[name=theme-color]');
 
-let past = false;  // scrolled past the hero
+let past = false;  // past the dark hero (home only)
 
 const label = () => {
   const light = root.dataset.theme === 'light';
@@ -20,12 +20,12 @@ const flip = () => {
 
 if (btn) {
   label();
-  // Show the button once the content covers the lower half of the hero.
-  new IntersectionObserver(([e]) => {
-    past = e.isIntersecting;
-    btn.classList.toggle('show', past);
-    label();
-  }, { rootMargin: '0px 0px -50% 0px' }).observe(document.querySelector('.sheet'));
+  // Home: show the button once the content covers the lower half of the hero. Other pages: always.
+  const seen = (on) => { past = on; btn.classList.toggle('show', on); label(); };
+  const sheet = document.querySelector('.sheet');
+  if (sheet) new IntersectionObserver(([e]) => seen(e.isIntersecting), { rootMargin: '0px 0px -50% 0px' }).observe(sheet);
+  else seen(true);
+  btn.addEventListener('keydown', (e) => e.stopPropagation());  // All work uses Space and Enter to move the cards
   btn.addEventListener('click', () => {
     if (reduce || !document.startViewTransition) return flip();
     const r = btn.getBoundingClientRect();
