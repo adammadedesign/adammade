@@ -10,6 +10,9 @@
 <meta property="og:description" content="{{ description or site.description }}">
 <meta name="theme-color" content="#02161E">
 <script>try{var s=JSON.parse(sessionStorage.getItem("am-swipe")||"null");if(s&&Date.now()-s.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("swipe-in");if(s.c)document.documentElement.style.setProperty("--swipe-c",s.c)}}catch(e){}</script>
+{%- if css == 'home' %}
+<script>{# Mockup: opens in light mode until the toggle is used #}try{document.documentElement.dataset.theme=localStorage.getItem("am-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+{%- endif %}
 <link rel="icon" href="{{ '/assets/images/brand/am-badge-light.svg' | url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/italianplateno2extracondensed-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/italianplateno1expanded-regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
@@ -23,12 +26,19 @@
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
 <link rel="stylesheet" href="{{ '/assets/css/base.css' | url }}">
 <link rel="stylesheet" href="{{ ('/assets/css/' + css + '.css') | url }}">
+{%- if css == 'home' %}
+<link rel="stylesheet" href="{{ '/assets/css/theme.css' | url }}">
+<script type="module" src="{{ '/assets/js/theme.js' | url }}"></script>
+{%- endif %}
 <script type="module" src="{{ ('/assets/js/pages/' + js + '.js') | url }}"></script>
 </head>
 <body>
 <div class="swipe" aria-hidden="true"><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
 {{ content | safe }}
+{%- if css == 'home' %}
+<button class="theme-toggle" type="button" data-cursor="button" aria-label="Switch to dark mode"><svg class="tt-moon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.2 12.2.6.6 0 0 0-.7-.8z"></path></svg><svg class="tt-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path></svg></button>
+{%- endif %}
 {% include "partials/cursor.njk" %}
 </body>
 </html>
