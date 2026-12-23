@@ -476,16 +476,8 @@
     "cover": "/assets/images/work/covers/nativemade.jpg",
     "line": "A billboard for Chattanooga you get to wear.",
     "url": "/work/nativemade/",
-    "featured": 3,
-    "num": "03",
-    "colTags": [
-      "Web design",
-      "Branding",
-      "Illustration"
-    ],
     "bg": "#CEAC12",
     "ink": "#02161E",
-    "cta": "View case study",
     "accent": "#CEAC12",
     "case": {
       "kicker": "Case study · 2022",
@@ -1053,8 +1045,14 @@
     "cover": "/assets/images/work/skuid/skuid-grid.jpg",
     "line": "A cleaner demo, a fresh palette and a clear hierarchy for a low-code platform.",
     "url": "/work/skuid/",
+    "featured": 3,
+    "num": "03",
+    "colTags": [
+      "Web design"
+    ],
     "bg": "#CEAC12",
     "ink": "#02161E",
+    "cta": "View case study",
     "accent": "#CEAC12",
     "case": {
       "legacy": true,
