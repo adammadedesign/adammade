@@ -11,6 +11,9 @@
 <meta property="og:description" content="{{ description or site.description }}">
 <meta name="theme-color" content="#02161E">
 <script>try{var s=JSON.parse(sessionStorage.getItem("am-swipe")||"null");if(s&&Date.now()-s.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("swipe-in");if(s.c)document.documentElement.style.setProperty("--swipe-c",s.c)}}catch(e){}</script>
+{%- if css == 'case' %}
+<script>{# How the visitor got here sets what the case study loops through and where close goes: "home" (the homepage projects) or "all" (All work, and direct visits). Moving between case studies keeps it. #}(function(){var home="{{ '/' | url }}",key="am-cs-route",route="all",save=function(){try{sessionStorage.setItem(key,route)}catch(e){}};try{var r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin){if(r.pathname===home)route="home";else if(r.pathname!==home+"work/")route=sessionStorage.getItem(key)||"all"}}catch(e){}{% if not p.featured %}route="all";{% endif %}document.documentElement.dataset.route=route;save();addEventListener("pageshow",function(e){if(e.persisted)save()})})()</script>
+{%- endif %}
 {%- if themed %}
 <script>{# Light only if the visitor chose it with the toggle; dark is the default #}try{if(localStorage.getItem("am-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 {%- endif %}

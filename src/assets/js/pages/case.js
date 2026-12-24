@@ -13,9 +13,10 @@ const shape = document.querySelector('.cs-open-shape');
 const coverImg = document.querySelector('.cs-cover img');
 const stack = document.querySelector('.cs-stack');
 const parEls = [...document.querySelectorAll('[data-par]')].map((f) => f.querySelector('img')).filter(Boolean);
-const pullEl = document.querySelector('.cs-pull');
-const pullLink = document.querySelector('.cs-pull-panel');
-const pullCover = document.querySelector('.cs-pull-cover');
+// there can be two next panels, one per way in; base.njk marks the page with the one in use
+const pullEl = document.querySelector(`.cs-pull[data-route="${document.documentElement.dataset.route || 'all'}"]`);
+const pullLink = pullEl && pullEl.querySelector('.cs-pull-panel');
+const pullCover = pullEl && pullEl.querySelector('.cs-pull-cover');
 
 // The (x) in the header goes back to the work columns on the homepage.
 document.querySelectorAll('[data-to-work]').forEach((a) => a.addEventListener('click', () => {
