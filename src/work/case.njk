@@ -13,8 +13,6 @@ eleventyComputed:
 ---
 {%- set c = p.case -%}
 {%- set dark = (p.ink == '#02161E') -%}
-{%- set nx = projects | find('slug', p.next) -%}
-{%- set nxDark = (nx.ink == '#02161E') -%}
 {%- set colIdx = (p.featured - 1) if p.featured else -1 -%}
 <div class="cs-root" id="top" data-col="{{ colIdx }}" style="background: {{ p.bg }}; color: {{ p.ink }}; --cbg: {{ p.bg }}; --ink: {{ p.ink }}; --accent: {{ p.accent }}; --pill: {{ 'rgba(255,255,255,.24)' if dark else 'rgba(253,249,231,.14)' }}; --pill2: {{ 'rgba(255,255,255,.4)' if dark else 'rgba(253,249,231,.24)' }}; --line: {{ 'rgba(2,22,30,.2)' if dark else 'rgba(253,249,231,.2)' }}; --logoF: {{ 'brightness(0) opacity(.86)' if dark else 'none' }}">
 <div class="cs-wrap">
@@ -83,7 +81,11 @@ eleventyComputed:
 </section>
 {%- endif %}
 
-<section class="cs-pull" aria-label="Next case study">
+{#- One panel per way in, like the switcher in the header. #}
+{%- for route in (['all', 'home'] if p.featured else ['all']) %}
+{%- set nx = ((projects | featured) if route == 'home' else projects) | neighbour(p, 1) %}
+{%- set nxDark = (nx.ink == '#02161E') %}
+<section class="cs-pull" data-route="{{ route }}" aria-label="Next case study">
 <a class="cs-pull-panel" data-cursor="view" data-ready="true" href="{{ nx.url | url }}" aria-label="Next case study: {{ nx.name }}" style="--cbg: {{ nx.bg }}; background: {{ nx.bg }}; color: {{ nx.ink }}">
 <div class="cs-pull-inner"><div class="cs-pull-head">
 <div class="cs-pull-fade"><span class="cs-kicker">{{ nx.case.kicker }}</span></div>
@@ -95,6 +97,7 @@ eleventyComputed:
 <div class="cs-pull-peek"><span class="cs-kicker cs-peek-k">Next</span><span class="cs-pull-name">{{ nx.name }}</span><span class="cs-pull-bar"><span></span></span><span class="cs-pull-hint">Keep scrolling</span></div>
 </a>
 </section>
+{%- endfor %}
 </main>
 </div>
 

@@ -112,9 +112,7 @@
         "who": "Caleb Spykstra",
         "role": "Founder, StudioScopic"
       }
-    },
-    "prev": "nativemade",
-    "next": "logos"
+    }
   },
   {
     "slug": "self-walk-imaging",
@@ -251,9 +249,7 @@
         "role": "Founder, Self Walk Imaging"
       },
       "statementTodo": "TODO(adam): confirm the new Self Walk statement matches what happened"
-    },
-    "prev": "logos",
-    "next": "pie-hole-marketing"
+    }
   },
   {
     "slug": "pie-hole-marketing",
@@ -455,9 +451,7 @@
         "_todo": "TODO(adam): confirm the spelling Marco Rios"
       },
       "statementTodo": "TODO(adam): confirm the new Pie Hole statement matches what happened"
-    },
-    "prev": "self-walk-imaging",
-    "next": "nativemade"
+    }
   },
   {
     "slug": "nativemade",
@@ -667,9 +661,7 @@
           ]
         }
       ]
-    },
-    "prev": "pie-hole-marketing",
-    "next": "studioscopic"
+    }
   },
   {
     "slug": "copper-caverns",
@@ -816,9 +808,7 @@
           ]
         }
       ]
-    },
-    "prev": "listerhill-credit-union",
-    "next": "homeless-services-division"
+    }
   },
   {
     "slug": "homeless-services-division",
@@ -903,9 +893,7 @@
           ]
         }
       ]
-    },
-    "prev": "copper-caverns",
-    "next": "alt-route-meals"
+    }
   },
   {
     "slug": "alt-route-meals",
@@ -1026,9 +1014,7 @@
         "who": "Hope Westall",
         "role": "Founder, Alt Route Meals"
       }
-    },
-    "prev": "homeless-services-division",
-    "next": "skuid"
+    }
   },
   {
     "slug": "skuid",
@@ -1154,9 +1140,7 @@
           ]
         }
       ]
-    },
-    "prev": "alt-route-meals",
-    "next": "intended-link"
+    }
   },
   {
     "slug": "intended-link",
@@ -1240,9 +1224,7 @@
           ]
         }
       ]
-    },
-    "prev": "skuid",
-    "next": "brown-academy"
+    }
   },
   {
     "slug": "brown-academy",
@@ -1342,9 +1324,7 @@
           ]
         }
       ]
-    },
-    "prev": "intended-link",
-    "next": "ultracart"
+    }
   },
   {
     "slug": "ultracart",
@@ -1442,9 +1422,7 @@
           ]
         }
       ]
-    },
-    "prev": "brown-academy",
-    "next": "listerhill-credit-union"
+    }
   },
   {
     "slug": "listerhill-credit-union",
@@ -1544,9 +1522,7 @@
           ]
         }
       ]
-    },
-    "prev": "ultracart",
-    "next": "copper-caverns"
+    }
   },
   {
     "slug": "logos",
@@ -1773,8 +1749,6 @@
           "b": "/assets/images/logos/cafe-disco-4.png"
         }
       ]
-    },
-    "prev": "studioscopic",
-    "next": "self-walk-imaging"
+    }
   }
 ]

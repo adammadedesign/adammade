@@ -24,6 +24,8 @@
 .arc-card.on{color:var(--ci);border-color:transparent}
 /* ---------- case study switcher ---------- */
 .cs-sw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px;padding:4px;background:var(--aqua);border-radius:999px}
+/* only the switcher and next panel for the way the visitor came in (set in base.njk) */
+html:not([data-route=home]) [data-route=home],html[data-route=home] [data-route=all]{display:none}
 .cs-sw a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--dark-teal);color:var(--off-white);transition:background-color .2s}
 .cs-sw a:hover{background:var(--teal)}
 .cs-sw a:focus-visible{outline:3px solid var(--off-white);outline-offset:2px}

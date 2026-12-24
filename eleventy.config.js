@@ -75,7 +75,8 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("featured", (arr) => arr.filter((p) => p.featured).sort((a, b) => a.featured - b.featured));
-  eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
+  // The project before (-1) or after (1) this one in a list, wrapping round at the ends.
+  eleventyConfig.addFilter("neighbour", (arr, p, by) => arr[(arr.findIndex((x) => x.slug === p.slug) + by + arr.length) % arr.length]);
   eleventyConfig.addFilter("pillBg", (ink) => (ink === "#02161E" ? "rgba(255,255,255,.24)" : "rgba(253,249,231,.14)"));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
